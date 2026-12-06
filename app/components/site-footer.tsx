@@ -17,19 +17,17 @@ import { PROFILES } from '../data/profiles'
  */
 export function SiteFooter() {
   return (
-    <footer className="mt-[var(--space-section)] border-t border-border-subtle px-[var(--gutter)] py-8">
+    <footer className="site-footer mt-[var(--space-section)] px-[var(--gutter)] py-6">
       <div className="mx-auto flex max-w-[var(--width-wide)] flex-wrap items-center gap-x-6 gap-y-3">
         <nav className="flex flex-wrap gap-4">
           {PROFILES.map((p) => (
-            <a key={p.label} href={p.href} className="text-sm no-underline hover:underline">
+            <a key={p.label} href={p.href}>
               {p.label}
             </a>
           ))}
         </nav>
 
-        <Link to="/contact/" className="text-sm text-muted-foreground no-underline hover:text-foreground">
-          Contact
-        </Link>
+        <Link to="/contact/">Contact</Link>
       </div>
     </footer>
   )

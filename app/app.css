@@ -28,6 +28,11 @@
 /* Colour-wheel accent + page wash. After tokens.css: it overrides --accent-*. */
 @import './hue-cycle.css';
 
+/* The Dexel direction (ADR-0004, 2026 amendment): flat cycling paper, ink rules,
+   uppercase grotesque. After hue-cycle.css, because it reads --hue-shift and
+   re-aliases the neutral ramp. */
+@import './dexel.css';
+
 /* Component CSS. One file per component, imported here so ordering is explicit
    rather than dependent on module graph traversal. */
 @import './components/mode-toggle.css';
@@ -109,6 +114,17 @@
   font-family: 'Fraunces';
   src: url('/fonts/fraunces-latin-var.woff2') format('woff2');
   font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Archivo: the Dexel direction's display face. wdth + wght axes, so the heavy
+   all-caps titles can run slightly extended without a second file. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-latin-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-style: normal;
   font-display: swap;
 }

@@ -875,3 +875,66 @@ table: `document.documentElement.scrollWidth - clientWidth` is `0` at 375px on
 [AWK-43](https://linear.app/awkale/issue/AWK-43) seeds the Project entries, so it
 has never been measured. Five headers alone are 327px. When it seeds, measure it and
 give it a column set the same way — the module is generic over a table already.
+
+## Amendment — the Dexel direction (2026-12-06)
+
+The fireworks-and-colour-wheel amendment brought the old site's warmth back but kept
+the new site's neutral, safe skeleton. Alex then asked for the design to take
+inspiration from Walter Dexel's 1924–27 Kunstverein Jena announcements — letterpress
+cards in flat pink, orange, cream and teal, set in one bold all-caps grotesque, with
+heavy black rules, a single red bar, asymmetric layouts and type turned on its side.
+This is the direction that came out of that. Architecture is untouched; every change
+below is layer 1, plus markup and one new stylesheet (`app/dexel.css`).
+
+### The ground is the colour wheel
+
+Dexel's four card colours are four moments on the wheel `app/hue-cycle.css` already
+turns. So the 200s cycle now drives the **paper** as well as the accent: a flat
+`oklch(0.86 0.07 H)` ground, with the accent ramp sitting 55° of hue away from it so
+the one saturated bar always reads as a separate colour. The page-wide gradient wash
+from the previous amendment is removed — a gradient over flat paper would only dirty it.
+
+The neutral ramp (`--n-*`) is re-aliased onto mixes of paper and ink, not sand. Layer 2
+and every component follow without an edit, which is the hedge the third layer was
+built for. Radix `sand` is no longer imported by anything that matters; its import
+stays only because `preview/tokens.html` mirrors it.
+
+Dark mode inverts the roles: a deep ground in the same hue, and paper-coloured ink.
+
+### Ink, rules and capitals
+
+- **Type.** `--face-display` is now **Archivo** (OFL 1.1, self-hosted, one variable file
+  with weight and width axes) in weight 800, uppercase, slightly extended. Inter still
+  sets UI and tables; Fraunces still sets case-study prose, because long reading in a
+  heavy grotesque tires, and Dexel's own cards carry only a few words each.
+- **Rules.** Every `h1` carries a heavy ink bar beneath it; the masthead and colophon
+  are ruled off at 0.35rem; the archive table header is a 3px rule.
+- **Accent.** One bar per page: the red marker before the kicker, the current section's
+  underline in the nav, and the band on the home page. `--radius` is `0`.
+- **Home.** After the Macke card: a heavy vertical bar down the left with type turned on
+  its side, the name set very large, a full-width accent band carrying the counts, then
+  the directory as ruled lines of capitals that fill with the accent on hover.
+
+### Accessibility, and one rule that follows
+
+**The accent never carries text on paper.** At its lightest-safe step the accent reaches
+only about 3:1 on this ground, and the ground moves, so no fixed accent step can be
+promised. Links are therefore ink, heavy and underlined, and the accent arrives as a
+*fill behind* the word on hover with a near-black label (`--on-accent`, about 4.9:1 or
+better). `:visited` is still colour only, as required: ink pulled 30% toward paper.
+
+Measured at 15° steps around the whole wheel, light and dark: ink on paper ≥ 11.5:1,
+the lowest muted text ≥ 7.7:1, visited links ≥ 6:1, `--on-accent` on the accent ≥ 4.9:1.
+`--primary-strong` (the small-text fill used by the mode toggle and facet chips) dipped
+to 4.1:1 against white on the yellow-green stretch of the wheel, a flaw in the previous
+amendment that nobody could see at ember; it is pulled toward ink in light mode and now
+holds ≥ 5.1:1 everywhere. Cheatsheet syntax colours are pulled toward ink for the same
+reason.
+
+`prefers-reduced-motion` holds `--hue-shift` at 0, so the paper is the cream and the
+accent is ember: still, and legible.
+
+### Not done
+
+Retuning `preview/tokens.html` to the new ramp, and rotating the vertical text on the
+smallest screens (it is hidden below 48rem rather than reflowed).

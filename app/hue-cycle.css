@@ -8,7 +8,7 @@
    contrast ratios the ramp was built for hold at every point on the wheel.
 
    One animated number, --hue-shift, in degrees. Everything accent-coloured
-   follows it, because everything reads --accent-* through layer 2.
+   AND the paper follows it, because everything reads --accent-* through layer 2.
 
    steps(400) over 200s is one repaint every half second (~0.9deg) rather than
    sixty a second: the page has ~600-row tables, and a continuous custom-property
@@ -53,17 +53,6 @@
   --accent-12: oklch(0.9069 0.0505 calc(41.1 + var(--hue-shift)));
 }
 
-/* A wash of the current hue behind everything, and a rule across the top, so the
-   shift is visible even on a page that is mostly neutral text. Fixed, behind
-   content, never intercepts input. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--accent-9), var(--accent-9)) top / 100% 4px no-repeat,
-    radial-gradient(70rem 40rem at 8% -10%, color-mix(in oklch, var(--accent-9) 20%, transparent), transparent 70%),
-    radial-gradient(55rem 35rem at 105% 15%, color-mix(in oklch, var(--accent-9) 10%, transparent), transparent 70%);
-}
+/* The page-wide wash that used to sit here is gone. The Dexel direction makes the
+   whole ground the cycling colour — flat paper, see dexel.css — so a gradient on
+   top of it would only dirty it. */

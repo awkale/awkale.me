@@ -13,6 +13,7 @@ self-hosting rights — different licences, and the paths do not blend.
 
 | File | Family | Source | Licence |
 | --- | --- | --- | --- |
+| `archivo-latin-var.woff2` | Archivo (wdth + wght) | Fontsource, from Omnibus-Type/Archivo | OFL 1.1 |
 | `fraunces-latin-var.woff2` | Fraunces | Google Fonts | OFL 1.1 |
 | `inter-latin-var.woff2` | Inter | Google Fonts | OFL 1.1 |
 | `jetbrains-mono-latin-var.woff2` | JetBrains Mono | Google Fonts | OFL 1.1 |
