@@ -25,6 +25,9 @@
    anything they declare. */
 @import './tokens.css';
 
+/* Colour-wheel accent + page wash. After tokens.css: it overrides --accent-*. */
+@import './hue-cycle.css';
+
 /* Component CSS. One file per component, imported here so ordering is explicit
    rather than dependent on module graph traversal. */
 @import './components/mode-toggle.css';
