@@ -16,17 +16,27 @@ const files = import.meta.glob<string>('../content/cheatsheets/*.txt', {
   eager: true,
 })
 
-/** Index order. A slug here without a file (or a file without a slug) fails the test. */
+/**
+ * `lang` is a Shiki language. The command sheets are shell-style (command, then a
+ * `#` comment), so they share `shellscript`; Terminal is shortcut tables, which no
+ * grammar fits, so it stays `text`.
+ *
+ * Index order. A slug here without a file (or a file without a slug) fails the test. */
 const ORDER = [
-  { slug: 'bash', title: 'Bash', note: 'A shell scripting tour, with the comments in Italian.' },
-  { slug: 'git', title: 'Git', note: 'Everyday commands, grouped by what you are doing.' },
-  { slug: 'homebrew', title: 'Homebrew', note: 'Install, upgrade and link packages.' },
-  { slug: 'javascript', title: 'JavaScript', note: 'Language basics, scope, closures and prototypes.' },
-  { slug: 'terminal', title: 'Terminal', note: 'Shortcuts and core commands.' },
-  { slug: 'vim', title: 'Vim', note: 'Quitting, editing, inserting, deleting and yanking.' },
+  { slug: 'bash', lang: 'shellscript', title: 'Bash', note: 'A shell scripting tour, with the comments in Italian.' },
+  { slug: 'git', lang: 'shellscript', title: 'Git', note: 'Everyday commands, grouped by what you are doing.' },
+  { slug: 'homebrew', lang: 'shellscript', title: 'Homebrew', note: 'Install, upgrade and link packages.' },
+  {
+    slug: 'javascript',
+    lang: 'javascript',
+    title: 'JavaScript',
+    note: 'Language basics, scope, closures and prototypes.',
+  },
+  { slug: 'terminal', lang: 'text', title: 'Terminal', note: 'Shortcuts and core commands.' },
+  { slug: 'vim', lang: 'shellscript', title: 'Vim', note: 'Quitting, editing, inserting, deleting and yanking.' },
 ] as const
 
-export type Cheatsheet = { slug: string; title: string; note: string; body: string }
+export type Cheatsheet = { slug: string; title: string; note: string; lang: string; body: string }
 
 export const cheatsheets: Cheatsheet[] = ORDER.map((sheet) => {
   const body = files[`../content/cheatsheets/${sheet.slug}.txt`]
