@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-import { type Burst, createBurst, easeOutExpo, isDone } from '../lib/fireworks'
+import { type Burst, TONES, createBurst, easeOutExpo, isDone } from '../lib/fireworks'
 
 import './fireworks.css'
 
@@ -24,6 +24,7 @@ export function Fireworks() {
     let bursts: Burst[] = []
     let raf = 0
     let dpr = 1
+    let tones: string[] = []
 
     const resize = () => {
       dpr = window.devicePixelRatio || 1
@@ -46,7 +47,7 @@ export function Fireworks() {
           ctx.beginPath()
           ctx.arc(b.x, b.y, b.ringRadius * easeOutExpo(ringT), 0, Math.PI * 2)
           ctx.lineWidth = 6 * (1 - easeOutExpo(ringT))
-          ctx.strokeStyle = `oklch(0.7 0.17 ${b.particles[0].hue})`
+          ctx.strokeStyle = tones[b.particles[0].tone]
           ctx.stroke()
           ctx.globalAlpha = 1
         }
@@ -57,7 +58,7 @@ export function Fireworks() {
           if (r > 0.1) {
             ctx.beginPath()
             ctx.arc(p.x0 + p.dx * t, p.y0 + p.dy * t, r, 0, Math.PI * 2)
-            ctx.fillStyle = `oklch(0.72 0.17 ${p.hue})`
+            ctx.fillStyle = tones[p.tone]
             ctx.fill()
           }
         }
@@ -70,9 +71,12 @@ export function Fireworks() {
     const onPointerDown = (e: PointerEvent) => {
       if (reduced.matches || (e.pointerType === 'mouse' && e.button !== 0)) return
       const root = document.documentElement
-      const shift = parseFloat(getComputedStyle(root).getPropertyValue('--hue-shift')) || 0
-      const rem = parseFloat(getComputedStyle(root).fontSize)
-      bursts.push(createBurst(e.clientX, e.clientY, 39.7 + shift, rem, performance.now()))
+      // Read at the click, not once: the accent is on a different Radix scale every
+      // ~18s, and a burst should be the colour the page is now.
+      const style = getComputedStyle(root)
+      tones = TONES.map((step) => style.getPropertyValue(`--accent-${step}`).trim())
+      const rem = parseFloat(style.fontSize)
+      bursts.push(createBurst(e.clientX, e.clientY, rem, performance.now()))
       if (!raf) raf = requestAnimationFrame(frame)
     }
 

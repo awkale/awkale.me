@@ -22,7 +22,7 @@
    below is authored once instead of once per mode — N blocks for N themes
    rather than 2N. Import pairs; the -dark file only defines the .dark case.
 
-   ← YOURS. sand because it is the warm neutral that suits Fraunces. Stock
+   ← YOURS. sand because it is the warm neutral that suits Harfang. Stock
    alternatives: slate · gray · mauve · olive · sage.                        */
 @import '@radix-ui/colors/sand.css';
 @import '@radix-ui/colors/sand-dark.css';
@@ -32,62 +32,58 @@
    destructive variant and would otherwise resolve to an undefined variable. */
 @import '@radix-ui/colors/red.css';
 @import '@radix-ui/colors/red-dark.css';
+
+/* ACCENT: stock Radix only. `orange` is the default; the rest are the scales the
+   colour wheel (hue-cycle.css) steps through. Every one is a Radix scale at its
+   own values — nothing on this site is a bespoke colour. They were picked for one
+   property: ink (black-a12) on step 9 clears 4.5:1, which rules out plum, purple,
+   violet, iris and indigo. Each pair self-swaps under .dark, like sand above. */
+@import '@radix-ui/colors/orange.css';
+@import '@radix-ui/colors/orange-dark.css';
+@import '@radix-ui/colors/tomato.css';
+@import '@radix-ui/colors/tomato-dark.css';
+@import '@radix-ui/colors/crimson.css';
+@import '@radix-ui/colors/crimson-dark.css';
+@import '@radix-ui/colors/pink.css';
+@import '@radix-ui/colors/pink-dark.css';
+@import '@radix-ui/colors/blue.css';
+@import '@radix-ui/colors/blue-dark.css';
+@import '@radix-ui/colors/cyan.css';
+@import '@radix-ui/colors/cyan-dark.css';
+@import '@radix-ui/colors/teal.css';
+@import '@radix-ui/colors/teal-dark.css';
+@import '@radix-ui/colors/green.css';
+@import '@radix-ui/colors/green-dark.css';
+@import '@radix-ui/colors/lime.css';
+@import '@radix-ui/colors/lime-dark.css';
+@import '@radix-ui/colors/yellow.css';
+@import '@radix-ui/colors/yellow-dark.css';
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/amber-dark.css';
+
+/* The fixed ink/orange ground of the home page (black-a12).
+   Alpha scales are the one Radix scale whose value does not change with the mode. */
+@import '@radix-ui/colors/black-alpha.css';
 /* preview/tokens.html cannot resolve a bare package specifier, so it declares its
    own CDN copies of whichever pair is active here. Swap the scale in BOTH places
    or the specimen silently shows the old neutral. */
 
-/* The bespoke accent ramp, generated to Radix's 12-step shape from #E05822 —
-   the old site's accent — which sits at step 9 EXACTLY
-   (OKLCH L 0.6313 C 0.1814 H 39.66). Radix's own custom-scale generator emits
-   this same shape, so replacing this with a stock scale, or regenerating it from
-   a different hue, is a layer-1-only change: layer 2 and every component above
-   it are untouched. That hedge is the entire reason the third layer exists.
+/* A theme is which Radix scale fills the accent role — nothing more. A second
+   theme is another [data-theme] block of exactly these lines. The wheel in
+   hue-cycle.css animates these same five variables. Step roles, fixed by Radix:
 
-   Step roles are fixed by Radix and worth knowing before you retune:
      1  app background        7  border / focus ring
      2  subtle background     8  hover border
-     3  component background  9  SOLID  ← the brand colour lives here
+     3  component background  9  SOLID  ← the accent lives here
      4  hover component      10  hover solid
-     5  active component     11  low-contrast text (accessible on 1–3)
+     5  active component     11  low-contrast text
      6  subtle border        12  high-contrast text                          */
-:root {
-  --ember-1: #fffbf9;
-  --ember-2: #fff6f2;
-  --ember-3: #ffebe0;
-  --ember-4: #ffddcb;
-  --ember-5: #ffcfb7;
-  --ember-6: #ffc1a5;
-  --ember-7: #ffae8f;
-  --ember-8: #fe916b;
-  --ember-9: #e05822;
-  --ember-10: #d85118;
-  --ember-11: #c03d00;
-  --ember-12: #651b00;
-}
-
-.dark {
-  --ember-1: #1d0c06;
-  --ember-2: #290f06;
-  --ember-3: #431000;
-  --ember-4: #590e00;
-  --ember-5: #6a1700;
-  --ember-6: #7d2400;
-  --ember-7: #993912;
-  --ember-8: #c44f22;
-  --ember-9: #e05822;
-  --ember-10: #f86e3c;
-  --ember-11: #ff9973;
-  --ember-12: #ffd6c7;
-}
-
-/* A theme is which hue fills the accent role — nothing more. A second theme is
-   another [data-theme] block of exactly these lines. */
-[data-theme='ember'] {
-  --accent-8: var(--ember-8);
-  --accent-9: var(--ember-9);
-  --accent-10: var(--ember-10);
-  --accent-11: var(--ember-11);
-  --accent-12: var(--ember-12);
+[data-theme='orange'] {
+  --accent-8: var(--orange-8);
+  --accent-9: var(--orange-9);
+  --accent-10: var(--orange-10);
+  --accent-11: var(--orange-11);
+  --accent-12: var(--orange-12);
 }
 
 /* The neutral role, aliased so swapping the scale touches one place. */
@@ -197,18 +193,18 @@
 
   /* ← YOURS. Single knob; sm/md/lg/xl derive from it. Seeded at direction B's
      value. Direction C used 0 to say "print". */
-  --radius: 0.25rem;
+  --radius: 0;
 
   /* Faces. Named --face-* rather than --font-* so app.css can bind them into
      Tailwind's --font-* namespace without a circular reference, and so this
      file stays the single source.
 
-     Self-hosted (ADR-0004): Adobe Fonts access does NOT confer self-hosting
-     rights, which is why harfang-pro is absent — it would be a purchase from
-     Coppers & Brasses. Fraunces / Inter / JetBrains Mono are all OFL. */
-  --face-display: 'Fraunces', ui-serif, Georgia, serif;
-  --face-serif: 'Fraunces', ui-serif, Georgia, serif;
-  --face-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+     Futura PT and Harfang Pro come from the Adobe Fonts kit linked in root.tsx
+     (ADR-0004, 2026 amendment: not self-hostable, so the fallback stacks matter).
+     JetBrains Mono is self-hosted and OFL. */
+  --face-display: 'futura-pt-1', Futura, 'Century Gothic', 'Avenir Next', sans-serif;
+  --face-serif: 'harfang-pro-1', ui-serif, Georgia, serif;
+  --face-sans: 'futura-pt-1', Futura, 'Century Gothic', 'Avenir Next', sans-serif;
   --face-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* ← YOURS. The small uppercase label above a heading, in its two variants:
@@ -222,7 +218,7 @@
      the body eyebrows split 8/4 between 0.09em and 0.1em with no pattern. The
      first distinction was real and is kept; the second was drift and is gone. */
   --eyebrow-size: 0.66rem;
-  --eyebrow-tracking: 0.09em;
+  --eyebrow-tracking: 0.12em;
   --kicker-size: 0.72rem;
   --kicker-tracking: 0.14em;
 }

@@ -188,10 +188,8 @@ describe.skipIf(!built)('built output', () => {
       // a colour edit back toward the 2015 near-black would be invisible in
       // every other check and would disappear into a dark tab strip.
       //
-      // And it is NOT the site's accent — that is --ember-9 (#e05822). The
-      // divergence is deliberate (AWK-52), which is why this assertion names a
-      // literal rather than importing a token: there is no token to import, and
-      // pointing it at the accent would quietly undo the decision.
+      // It is Radix orange-9, the site's default accent, but the favicon cannot
+      // read a custom property, so it stays a literal here rather than a token.
       expect(readFileSync(join(CLIENT, 'icon.svg'), 'utf8')).toContain('#f76b15')
     })
 

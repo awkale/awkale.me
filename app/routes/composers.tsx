@@ -65,9 +65,7 @@ export default function Composers({ loaderData }: Route.ComponentProps) {
         <div className="mt-6 [columns:18rem] [column-gap:3rem]">
           {letters.map(({ letter, group }) => (
             <section key={letter} id={`letter-${letter}`} className="mb-7 break-inside-avoid">
-              <h2 className="border-b border-border pb-1 font-display text-lg text-[color:var(--accent-11)]">
-                {letter}
-              </h2>
+              <h2 className="border-b-2 border-foreground pb-1 font-display text-lg">{letter}</h2>
               <ul className="m-0 list-none p-0 text-sm">
                 {group.map((c) => (
                   <li key={c.id} className="flex items-baseline justify-between gap-2 py-0.5">

@@ -28,6 +28,11 @@
 /* Colour-wheel accent + page wash. After tokens.css: it overrides --accent-*. */
 @import './hue-cycle.css';
 
+/* The Dexel direction (ADR-0004, 2026 amendment): flat paper, ink rules,
+   uppercase Futura PT. After hue-cycle.css, because it re-aliases the neutral
+   ramp and the home page switches the wheel off. */
+@import './dexel.css';
+
 /* Component CSS. One file per component, imported here so ordering is explicit
    rather than dependent on module graph traversal. */
 @import './components/mode-toggle.css';
@@ -101,26 +106,11 @@
 }
 
 /* --- self-hosted faces ---------------------------------------------------- */
-/* Latin-subset variable builds — see docs/fonts.md for provenance and
-   licences. Paths are absolute from the served root; preview/tokens.html
+/* Only JetBrains Mono is self-hosted. Futura PT and Harfang Pro come from the
+   Adobe Fonts kit linked in root.tsx — see docs/fonts.md. This is a latin-subset
+   variable build; provenance and licence are there too. Paths are absolute from the served root; preview/tokens.html
    declares its own copies with relative paths, which is the one duplication
    between the app and the specimen. */
-@font-face {
-  font-family: 'Fraunces';
-  src: url('/fonts/fraunces-latin-var.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin-var.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 @font-face {
   font-family: 'JetBrains Mono';
   src: url('/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
@@ -134,7 +124,7 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--face-sans);
+    font-family: var(--face-serif);
   }
 
   a {

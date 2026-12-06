@@ -59,7 +59,7 @@
 
 /* --- the container -------------------------------------------------------- */
 .archive-table {
-  --archive-header-offset: 3.6rem; /* clears the site header. */
+  --archive-header-offset: 3.75rem; /* clears the site header. */
 
   margin-block-start: 1.25rem;
   width: 100%;
