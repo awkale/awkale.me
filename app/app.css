@@ -189,3 +189,20 @@
     letter-spacing: var(--kicker-tracking);
   }
 }
+
+/* Cheatsheet syntax highlighting (lib/highlight.ts). Shiki writes each token's
+   colour as --shiki-light / --shiki-dark; the site's own `.dark` class picks one,
+   so it follows the theme toggle. The background is the page's, not the theme's. */
+.cheatsheet pre {
+  overflow-x: auto;
+  background: transparent;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-sm, 0.875rem);
+  line-height: 1.6;
+}
+.cheatsheet .shiki span {
+  color: var(--shiki-light);
+}
+.dark .cheatsheet .shiki span {
+  color: var(--shiki-dark);
+}

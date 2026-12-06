@@ -29,6 +29,9 @@ export function SiteHeader() {
         <Link to="/concerts/composers/" className="text-sm text-muted-foreground no-underline hover:text-foreground">
           Composers
         </Link>
+        <Link to="/cheatsheets/" className="text-sm text-muted-foreground no-underline hover:text-foreground">
+          Cheat sheets
+        </Link>
       </nav>
 
       {/* ADR-0011: site-wide, in the header of every page — including Projects,
