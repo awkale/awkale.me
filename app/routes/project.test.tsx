@@ -29,13 +29,18 @@ const record = (over: Partial<ProjectRecord> = {}): ProjectRecord => ({
   ...over,
 })
 
+function renderProject() {
+  const props = {
+    loaderData: { project: record(), images: {}, imageGroups: {} },
+  } as unknown as React.ComponentProps<typeof Project>
+  return render(<Project {...props} />)
+}
+
 describe('Project route', () => {
   afterEach(cleanup)
 
   it('renders the title, summary and body', () => {
-    const { container, getByRole } = render(
-      <Project {...({ loaderData: { project: record(), images: {}, imageGroups: {} } } as never)} />
-    )
+    const { container, getByRole } = renderProject()
 
     expect(getByRole('heading', { level: 1 }).textContent).toBe('Agent A')
     expect(container.textContent).toContain('The body copy.')
@@ -43,9 +48,7 @@ describe('Project route', () => {
   })
 
   it('links the live site and omits an absent repository', () => {
-    const { container } = render(
-      <Project {...({ loaderData: { project: record(), images: {}, imageGroups: {} } } as never)} />
-    )
+    const { container } = renderProject()
 
     expect([...container.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Live site'])
   })
