@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, NavLink } from 'react-router'
 
 import { ModeToggle } from './mode-toggle'
 import { SiteSearch } from './site-search'
@@ -14,21 +14,27 @@ import { SiteSearch } from './site-search'
  */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-20 flex flex-wrap items-center gap-6 border-b border-border-subtle bg-background/90 px-[var(--gutter)] py-4 backdrop-blur">
-      <Link to="/" className="font-display text-base font-semibold tracking-tight text-foreground no-underline">
+    <header className="site-header sticky top-0 z-20 flex flex-wrap items-center gap-x-6 gap-y-2 px-[var(--gutter)] py-2.5">
+      <Link to="/" className="site-mark display-caps no-underline">
         awkale.me
       </Link>
 
-      <nav className="mr-auto flex flex-wrap gap-4">
-        <Link to="/projects/" className="text-sm text-muted-foreground no-underline hover:text-foreground">
+      {/* NavLink, not Link: aria-current="page" is what draws the accent bar under
+          the current section (dexel.css). `end` so /concerts/ is not also "current"
+          on every composer page beneath it. */}
+      <nav className="site-nav mr-auto flex flex-wrap gap-x-5 gap-y-1">
+        <NavLink to="/projects/" end>
           Projects
-        </Link>
-        <Link to="/concerts/" className="text-sm text-muted-foreground no-underline hover:text-foreground">
+        </NavLink>
+        <NavLink to="/concerts/" end>
           Performance history
-        </Link>
-        <Link to="/concerts/composers/" className="text-sm text-muted-foreground no-underline hover:text-foreground">
+        </NavLink>
+        <NavLink to="/concerts/composers/" end>
           Composers
-        </Link>
+        </NavLink>
+        <NavLink to="/cheatsheets/" end>
+          Cheat sheets
+        </NavLink>
       </nav>
 
       {/* ADR-0011: site-wide, in the header of every page — including Projects,

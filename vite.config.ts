@@ -134,7 +134,10 @@ export default defineConfig({
     { ...optimizeLocales.vite({ locales: ['en-US'] }), enforce: 'pre' },
     searchIndexDevServer,
     tailwindcss(),
-    ...(process.env.VITEST ? [] : [reactRouter(), netlify()]),
+    // Edge function emulation is off: this site has no edge functions (ADR-0011),
+    // and it crashes the dev server because it passes `--allow-scripts` to
+    // `deno eval`, which the Deno 2.9.8 it downloads rejects.
+    ...(process.env.VITEST ? [] : [reactRouter(), netlify({ edgeFunctions: { enabled: false } })]),
   ],
   resolve: {
     tsconfigPaths: true,

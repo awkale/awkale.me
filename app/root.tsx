@@ -1,6 +1,7 @@
 import { RouterProvider as AriaRouterProvider } from 'react-aria-components'
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useNavigate } from 'react-router'
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 
+import { Fireworks } from './components/fireworks'
 import { SiteFooter } from './components/site-footer'
 import { SiteHeader } from './components/site-header'
 import { themeScript } from './lib/mode'
@@ -9,6 +10,7 @@ import './app.css'
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   return (
     <html lang="en">
@@ -17,6 +19,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        {/*
+          AWK-46: a canonical on every page, belt and braces with the host redirect in
+          public/_redirects. Pathname is the prerendered one (trailing slash and all),
+          so each page names its own awkale.me address.
+        */}
+        <link rel="canonical" href={`https://awkale.me${pathname}`} />
 
         {/*
           Blocking, inline, first. ADR-0004: every page depends on this — without
@@ -38,15 +46,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* eslint-disable-next-line react/no-danger */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
 
-        {/* One preload per above-the-fold face. */}
-        <link
-          rel="preload"
-          href="/fonts/fraunces-latin-var.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {/* Futura PT + Harfang Pro, from Adobe Fonts (ADR-0004, 2026 amendment). A plain
+            stylesheet link rather than the old blocking Typekit script: the CSS names
+            the faces and the browser fetches only the files the page uses. The
+            preconnect saves the handshake to the font host. The two hosts are the
+            only third parties on the site, and public/_headers allows exactly them. */}
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://use.typekit.net/tkq1har.css" />
 
         {/*
           AWK-50. Declared here AND served as a real file at /favicon.ico, which
@@ -111,6 +117,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {/* ADR-0011. See site-footer.tsx for what it carries and why. */}
           <SiteFooter />
         </AriaRouterProvider>
+        <Fireworks />
         <ScrollRestoration />
         <Scripts />
       </body>

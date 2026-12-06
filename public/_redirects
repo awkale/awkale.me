@@ -4,7 +4,7 @@
 # effect. Vite copies public/* to the output root, which is why it lives here and
 # not at the repo root, where it would be silently ignored.
 #
-# Thirteen rules, and thirteen is the whole ledger — ADR-0001 as corrected by
+# Seven rules now (six paths plus the staging-host redirect); ADR-0001's thirteen minus the seven cheatsheet URLs that became pages — ADR-0001 as corrected by
 # AWK-21. Real 301s are the reason this site is on Netlify at all: ADR-0002 rejected
 # GitHub Pages primarily because it cannot issue one, and its closest approximation
 # (a stub page carrying <meta http-equiv="refresh">) returns 200 and, for the nine
@@ -29,6 +29,22 @@
 # purpose: a splat would also swallow paths that never existed, and those should
 # 404 like anything else.
 
+# --- the staging host ----------------------------------------------------------
+#
+# AWK-46 step 3. Netlify's dashboard has no "redirect netlify.app to primary" option
+# for this project, and the site emitted no canonical, so awkale.netlify.app served
+# a full second copy of the archive. This rule is the documented host-level redirect.
+#
+# The `!` forces it even though real files exist at every path. It matches the
+# production *.netlify.app host only: deploy previews and branch deploys live at
+# deploy-preview-N--awkale.netlify.app and master--awkale.netlify.app, which are
+# different hosts, so previews keep working.
+#
+# It is the ONE rule here with a splat and a host, and it is not a catch-all: it
+# never serves a page, it only moves a host. An unknown path on awkale.me still 404s.
+
+https://awkale.netlify.app/*     https://awkale.me/:splat                                    301!
+
 # --- portfolio ---------------------------------------------------------------
 #
 # All three land on the /projects/ index, NOT on case studies. AWK-21 corrected
@@ -42,7 +58,9 @@
 
 # --- cheatsheets -------------------------------------------------------------
 #
-# Nine rules: the index plus eight sheets. The cheatsheets carried no content of
+# Two rules: ruby and rails. Six sheets (bash, git, homebrew, javascript, terminal,
+# vim) were kept as real pages under app/content/cheatsheets, so their gist
+# redirects, and the index's, are gone. The two below carried no content of
 # their own — each was a single <script src="gist.github.com/…"> embed, untouched
 # since 2017 — so they get no routes on the new site and point straight at the
 # gists they always displayed.
@@ -52,15 +70,8 @@
 # gist table had it wrong on all eight, and the amendment under that table explains
 # how and why it matters. If any pairing is ever in doubt, go back to those files.
 
-/cheatsheets                     https://gist.github.com/awkale                              301
-/cheatsheets/bash                https://gist.github.com/awkale/2de8e3b6334f1f1514b8          301
-/cheatsheets/git                 https://gist.github.com/awkale/922318f72934b500ce468d0ae36fc3fa  301
-/cheatsheets/homebrew            https://gist.github.com/awkale/2a4c8f344b04bc29deb500aad2d72636  301
-/cheatsheets/javascript          https://gist.github.com/awkale/1128e3349d5c2e79cc5e          301
 /cheatsheets/rails               https://gist.github.com/awkale/5b1c5b8f63de792b6c86          301
 /cheatsheets/ruby                https://gist.github.com/awkale/459ffd17364956d98bd0          301
-/cheatsheets/terminal            https://gist.github.com/awkale/6116732                       301
-/cheatsheets/vim                 https://gist.github.com/awkale/e9be49111319b0b28b206b5aa217f7fb  301
 
 # --- redirect thirteen -------------------------------------------------------
 #

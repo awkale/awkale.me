@@ -10,6 +10,7 @@ import { type RouteConfig, index, route } from '@react-router/dev/routes'
  *   /concerts/composers                              A–Z index
  *   /concerts/composers/<composer>                   composer page
  *   /concerts/composers/<composer>/works/<work>      work page, canonical
+ *   /cheatsheets, /cheatsheets/<slug>                static pages from app/content (six sheets)
  *
  * Works nest under their composer deliberately. A flat composer-prefixed slug was
  * considered and dropped, and the nesting is what makes `work.slug` need only be
@@ -42,6 +43,9 @@ export default [
   route('concerts/composers/:composer', 'routes/composer.tsx'),
   route('concerts/composers/:composer/works/:work', 'routes/work.tsx'),
   route('concerts/:date', 'routes/concert.tsx'),
+
+  route('cheatsheets', 'routes/cheatsheets.tsx'),
+  route('cheatsheets/:slug', 'routes/cheatsheet.tsx'),
 
   /* Two paths outside both sections, and the only pages that are neither a
      section index nor a content record. ADR-0001's Contact section, amended onto

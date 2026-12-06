@@ -541,7 +541,21 @@ before that pass ships, or restored names render in a fallback face. Recorded in
 **The old site's identity splits.** The warmth carries forward — the accent ramp
 is bespoke, generated to Radix's twelve-step shape from `#E05822` with step 9
 exact — but the structure does not. The hue-cycling background and the anime.js
-fireworks are **dropped**, not preserved as a decorative layer behind the tokens.
+fireworks were **dropped** here, not preserved as a decorative layer behind the
+tokens.
+
+**Amended (reversed): both are back.** The new design read as boring, and Alex
+asked for the click fireworks and the colour change again. They return in a form
+that respects the token architecture rather than as a layer behind it:
+
+- **Colour wheel.** `app/hue-cycle.css` animates one number, `--hue-shift`, over
+  200s, and the `--accent-8`…`12` steps are `oklch()` values at the ember steps'
+  own lightness and chroma, so only hue moves and contrast holds. Layer 2 and
+  every component are untouched. It steps twice a second (`steps(400)`) rather
+  than per frame, to avoid restyling the long tables continuously.
+- **Fireworks.** A dependency-free canvas (`components/fireworks.tsx`,
+  `lib/fireworks.ts`), no anime.js, so the CSP is unchanged.
+- **`prefers-reduced-motion`.** No cycling (the ramp stays ember) and no bursts.
 
 ### Moved out of this record
 
@@ -861,3 +875,120 @@ table: `document.documentElement.scrollWidth - clientWidth` is `0` at 375px on
 [AWK-43](https://linear.app/awkale/issue/AWK-43) seeds the Project entries, so it
 has never been measured. Five headers alone are 327px. When it seeds, measure it and
 give it a column set the same way — the module is generic over a table already.
+
+## Amendment — the Dexel direction (2026-12-06)
+
+The fireworks-and-colour-wheel amendment brought the old site's warmth back but kept
+the new site's neutral, safe skeleton. Alex then asked for the design to take
+inspiration from Walter Dexel's 1924–27 Kunstverein Jena announcements — letterpress
+cards in flat pink, orange, cream and teal, set in one bold all-caps grotesque, with
+heavy black rules, a single red bar, asymmetric layouts and type turned on its side.
+This is the direction that came out of that. Architecture is untouched; every change
+below is layer 1, plus markup and one new stylesheet (`app/dexel.css`).
+
+### The ground is a fixed cream (first built as the colour wheel)
+
+The ground is flat pale orange, Radix `orange-2` (its dark twin in dark mode; it first shipped as `amber-4`, which read as yellow). It was first built to turn through
+Dexel's four card colours with the 200s wheel (paper hue = accent hue + 55°), and
+Alex turned that off: a moving ground was too much. Only the accent still cycles, so
+the single red bar is the thing that moves. Bringing the cycling paper back is one
+matter of pointing `--paper` at the accent step again in `app/dexel.css`. The page-wide
+gradient wash from the previous amendment is removed — a gradient over flat paper
+would only dirty it.
+
+The neutral ramp (`--n-*`) is re-aliased onto mixes of paper and ink, not sand. Layer 2
+and every component follow without an edit, which is the hedge the third layer was
+built for. Radix `sand` is no longer imported by anything that matters; its import
+stays only because `preview/tokens.html` mirrors it.
+
+Dark mode inverts the roles: a deep ground in the same hue, and paper-coloured ink.
+
+### Ink, rules and capitals
+
+- **Type.** Futura PT for headings and chrome in capitals, Harfang Pro for body text, both
+  from Adobe Fonts (see "Adobe Fonts" below). The Dexel feel is Futura in capitals plus
+  weight, size and rules.
+- **Rules.** Every `h1` carries a heavy ink bar beneath it; the masthead and colophon
+  are ruled off at 0.35rem; the archive table header is a 3px rule.
+- **Accent.** One bar per page: the red marker before the kicker, the current section's
+  underline in the nav, and the band on the home page. `--radius` is `0`.
+- **Home.** After the Macke card: a heavy vertical bar down the left with type turned on
+  its side, the name set very large, a full-width accent band carrying the counts, then
+  the directory as ruled lines of capitals that fill with the accent on hover.
+
+### Accessibility, and one rule that follows
+
+**The accent never carries text on paper.** At its lightest-safe step the accent reaches
+only about 3:1 on this ground, and the ground moves, so no fixed accent step can be
+promised. Links are therefore ink, heavy and underlined, and the accent arrives as a
+*fill behind* the word on hover (the accent still cycles, and the label holds at every hue) with a near-black label (`--on-accent`, about 4.9:1 or
+better). `:visited` is still colour only, as required: ink pulled 30% toward paper.
+
+Measured at 15° steps around the whole wheel, light and dark: ink on paper ≥ 11.5:1,
+the lowest muted text ≥ 7.7:1, visited links ≥ 6:1, `--on-accent` on the accent ≥ 4.9:1.
+`--primary-strong` (the small-text fill used by the mode toggle and facet chips) dipped
+to 4.1:1 against white on the yellow-green stretch of the wheel, a flaw in the previous
+amendment that nobody could see at ember; it is pulled toward ink in light mode and now
+holds ≥ 5.1:1 everywhere. Cheatsheet syntax colours are pulled toward ink for the same
+reason.
+
+`prefers-reduced-motion` switches the wheel off, so the accent is Radix orange: still, and legible.
+
+### The home page is Radix orange 9
+
+Alex asked for the home page ground to be "Orange 9". There is no such token on the
+site, so it is Radix's stock `orange-9`, `#f76b15` — the favicon's orange, and now also
+the default accent. Other pages stay cream.
+It is scoped with `:root:has(.home-grid)`, which re-derives every `--n-*` for free.
+On it, ink is Radix `black-a12` (about 7:1) and the accent role is played by ink: the
+wheel passes through orange, so an accent fill would vanish for part of every cycle,
+and the wheel is switched off on this page. The ground does not follow the colour
+mode on this page.
+
+### Radix only, and the typefaces stay
+
+Alex asked for stock Radix colours only, and for the typefaces not to change. Both
+amend what is above and in the earlier amendments.
+
+- **No bespoke colour.** The `ember` ramp (generated from the old site's `#E05822`)
+  is gone, and so is every `oklch()` literal in the theme layer. The default accent is
+  Radix `orange` (step 9 is `#f76b15`, not `#e05822`, so the accent moved slightly).
+  The paper is `orange-2`; ink is `sand-12`, or `black-a12` where a fixed
+  near-black is needed. `[data-theme="ember"]` is now `[data-theme="orange"]`,
+  `DEFAULT_THEME` with it.
+- **The colour wheel steps through Radix scales.** It used to turn one hue through
+  OKLCH; now `app/hue-cycle.css` steps the accent through eleven whole scales (orange,
+  tomato, crimson, pink, blue, cyan, teal, green, lime, yellow, amber) over the same
+  200s. A scale is only a candidate if ink on its step 9 clears 4.5:1, which excludes
+  plum, purple, violet, iris and indigo; and white on `accent-11` pulled 14% toward ink
+  holds at 5.0:1 or better on all eleven. The fireworks paint in the current scale's
+  steps 8–11 rather than a hue spread.
+- **No Archivo.** Alex did not want a new face added; see the next section for what the
+  faces are instead.
+
+### Adobe Fonts: Futura PT and Harfang Pro
+
+Alex asked for Futura and Harfang in place of Fraunces and Inter, and chose the old
+site's Adobe Fonts kit (`tkq1har`) over buying self-hosting licences. This reverses the
+amendment that said Adobe Fonts "is out", for these two faces only.
+
+- **Loaded as a stylesheet link,** `https://use.typekit.net/tkq1har.css`, with a
+  preconnect, not the old blocking `tkq1har.js` plus `Typekit.load()`. Fraunces and
+  Inter, their `@font-face` rules, preloads and font files are removed. JetBrains Mono
+  stays self-hosted.
+- **The kit serves Futura PT (400, 700) and Harfang Pro (400, 400i, 700, 700i).**
+  Futura PT is ParaType's, not Monotype's Futura, and has no 500 or 800.
+- **CSP loosened only as needed:** `style-src` gains `https://use.typekit.net` and
+  `https://p.typekit.net`, `font-src` gains `https://use.typekit.net`. No script source
+  is added. The site's "no third parties" property no longer holds; it is now exactly
+  these two hosts.
+- **The risk ADR-0004 named is back.** The subscription has lapsed and the kit's last
+  publish is 2017; it serves today and will stop at an unknown date, with the fallback
+  stacks in `tokens.css` taking over. Buying licences from Coppers & Brasses and
+  Monotype/ParaType remains the way out, and is a change to `tokens.css`, `app.css`,
+  `root.tsx` and `_headers` only.
+
+### Not done
+
+Rotating the vertical text on the
+smallest screens (it is hidden below 48rem rather than reflowed).
