@@ -103,7 +103,7 @@ echo "== every rule, slash-free (as written) =="
 # `want_code`, not `status`: `status` is READ-ONLY in zsh, so naming it that breaks the
 # script anywhere /bin/sh is zsh.
 while read -r from to want_code; do
-  case "$from" in '' | \#*) continue ;; esac
+  case "$from" in '' | \#* | http://* | https://*) continue ;; esac
   expect_redirect "$BASE$from" "$to" "$want_code"
 done <"$REDIRECTS"
 
@@ -112,9 +112,18 @@ echo "== every rule again, WITH a trailing slash =="
 echo "   (the live URLs all had one: the old site was Jekyll with permalink: pretty."
 echo "    _redirects writes sources slash-free and relies on Netlify normalizing.)"
 while read -r from to want_code; do
-  case "$from" in '' | \#*) continue ;; esac
+  case "$from" in '' | \#* | http://* | https://*) continue ;; esac
   expect_redirect "$BASE$from/" "$to" "$want_code"
 done <"$REDIRECTS"
+
+# The host-qualified rule (AWK-46) is skipped above because its source is a whole URL,
+# not a path. It is only meaningful against the production host, so test it directly.
+if [ "$HOST" = "awkale.me" ]; then
+  echo
+  echo "== the staging host redirects to the apex =="
+  expect_redirect "https://awkale.netlify.app/" "https://awkale.me/" 301
+  expect_redirect "https://awkale.netlify.app/concerts/" "https://awkale.me/concerts/" 301
+fi
 
 echo
 echo "== the new site's own pages still serve =="
