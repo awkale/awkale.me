@@ -75,8 +75,9 @@ describe('imageUrl', () => {
   })
 
   it('carries the width and NOTHING else — no chained Contentful params, no fm', () => {
-    // `fm` is omitted so Netlify content-negotiates on Accept: AVIF where it is
-    // supported, something Safari can read otherwise, with no format hardcoded.
+    // `fm` is omitted so Netlify content-negotiates on Accept, which lands on WebP
+    // for every real browser — the right answer, since AVIF measured larger on every
+    // asset this site owns. See ADR-0013's AWK-56 amendment before adding one.
     const url = new URL(imageUrl(asset().url, 1400), 'https://awkale.me')
 
     expect([...url.searchParams.keys()]).toEqual(['url', 'w'])
