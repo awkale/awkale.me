@@ -75,6 +75,9 @@ site's own typography rather than Netlify's generic confirmation, and it wants
 `X-Robots-Tag: noindex` — it is a prerendered page with no inbound purpose, and the
 sitewide staging `noindex` that covers it today is marked *REMOVE AT CUTOVER*.
 
+> **Amended 2026-12-05 (AWK-44).** The sitewide staging `noindex` is removed in the
+> cutover commit; the per-path rule in `public/_headers` is what covers this page.
+
 `/contact` collides with nothing, so this needed none of the care `/projects` did.
 Contrast the `/work` rejection below: the collision was removed at the source there
 because `work` is one of the archive's own content types. `contact` is not a term

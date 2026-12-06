@@ -217,6 +217,9 @@ covers it incidentally; that block is marked *REMOVE AT CUTOVER*, and removing i
 exposes this page unless a per-path rule replaces it. The same edit already carries
 the CSP, so all three want doing together.
 
+> **Amended 2026-12-05 (AWK-44).** The staging block is removed in the cutover commit,
+> and the per-path rule that replaces it for this page is in `public/_headers`.
+
 **This record supplies the second of [ADR-0010](0010-no-analytics.md)'s two
 unwritten CSP directives.** `form-action` has **no `default-src` fallback**, so that
 policy as drafted would have permitted a form to POST to any origin — harmless while

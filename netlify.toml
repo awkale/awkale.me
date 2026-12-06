@@ -37,7 +37,7 @@ NODE_VERSION = "22"
 #
 # _headers and _redirects must live in the PUBLISH directory to take effect, not
 # at the repo root. Vite copies public/* into build/client/, so they belong in
-# public/ — see public/_headers, which carries the staging noindex.
+# public/ — see public/_headers, which carries the Content-Security-Policy.
 #
 # Do NOT add a catch-all redirect to a SPA fallback. AWK-17's single most valuable
 # finding: with no catch-all, a missing page returns a real 404. Add one and every

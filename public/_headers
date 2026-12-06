@@ -4,27 +4,10 @@
 # Vite copies public/* to the output root, which is why it lives in public/ and
 # not at the repo root. A root-level _headers is silently ignored.
 
-# --- staging guard: REMOVE AT CUTOVER ----------------------------------------
-#
-# ADR-0002 puts the new site on a public *.netlify.app while awkale.me still
-# serves the old one, and chose a sitewide noindex over password protection — the
-# project has no password set, so this is the only thing stopping a staging copy
-# of the whole archive being indexed as a duplicate of the real site.
-#
-# Delete this block at cutover, in the same change that adds the ALIAS. Leaving it
-# in place ships a site nobody can find.
-/*
-  X-Robots-Tag: noindex, nofollow
-
-# --- Content-Security-Policy: sitewide, and it OUTLIVES the block above -------
+# --- Content-Security-Policy: sitewide ----------------------------------------
 #
 # ADR-0010 wanted this so "no third-party client-side beacons" is a constraint the
 # browser enforces rather than a convention the next edit can break silently.
-#
-# DELIBERATELY A SEPARATE /* BLOCK from the staging guard, which gets deleted at
-# cutover. Netlify merges headers from every matching rule, so both apply — verified
-# locally, because if only the first match won, deleting the staging block would take
-# this with it, or this would suppress the noindex.
 #
 # `script-src 'self' 'unsafe-inline'` — and the reasoning is amended into ADR-0010.
 # The record chose `'sha256-…'` over the theme script believing there was ONE inline
@@ -74,11 +57,9 @@
 # ADR-0011. A real prerendered page with no inbound purpose — it exists only because
 # a native POST has to land somewhere. It must never be indexed.
 #
-# THIS RULE IS CURRENTLY REDUNDANT AND MUST NOT BE DELETED FOR THAT REASON. The
-# sitewide staging block above covers it incidentally today; removing that block at
-# cutover is precisely what exposes this page. Landing the rule first, while it is
-# still a no-op, is the only way it cannot be forgotten in the same edit that makes
-# it necessary — which is the coupling AWK-44 exists to manage.
+# THIS IS THE ONLY noindex ON THE SITE. A sitewide one covered the staging copy until
+# cutover (ADR-0002, AWK-44); do not add it back under /*, which would ship a site
+# nobody can find. scripts/headers.test.ts asserts both halves.
 #
 # Both spellings are listed deliberately. Netlify normalises trailing slashes when
 # matching REDIRECTS; it is not documented as doing so for HEADERS, and the served

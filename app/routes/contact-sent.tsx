@@ -8,10 +8,7 @@
  *
  * It is prerendered like every other route, so it also answers a plain GET. That
  * is why it wants `X-Robots-Tag: noindex` — a real page with no inbound purpose.
- * Today the sitewide staging `noindex` in public/_headers covers it incidentally;
- * that block is marked REMOVE AT CUTOVER, and the per-path rule that must replace
- * it is AWK-44's edit, alongside the CSP. Do not delete the staging block without
- * adding the rule.
+ * The per-path rule in public/_headers does that.
  *
  * The mailbox address stays off this page as it stays off every page — the form is
  * the reason `hi@awkale.me` is not scrapeable.

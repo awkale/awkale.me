@@ -255,6 +255,9 @@ marked *REMOVE AT CUTOVER*, and [ADR-0011](0011-input-surface.md) adds a per-pat
 `noindex` for `/contact/sent/` that the removal of that block would otherwise
 expose — so the same edit now touches three things and they want doing together.
 
+> **Amended 2026-12-05 (AWK-44).** All three are done. The CSP and the per-path rule
+> landed first; the staging block is removed in the cutover commit.
+
 **The `curl` sweep is the accepted mitigation for having no request log.** One
 post-cutover pass over the thirteen redirects and the old URL inventory. It is
 tracked with redirect thirteen rather than separately, because it tests exactly that
