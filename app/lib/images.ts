@@ -116,9 +116,10 @@ const FALLBACK_SIZES: Record<ImageContext, string> = {
  * no percent-encoding hazard from a source that already has a query string.
  *
  * `fm` is deliberately absent. With no format parameter Netlify content-negotiates
- * on the request's `Accept` header — AVIF where it is supported, something Safari can
- * read otherwise — so no format is hardcoded and there is one fewer parameter to
- * revisit.
+ * on the request's `Accept` header, which resolves to WebP for every real browser —
+ * and WebP is the right answer here, because AVIF measured larger on every asset the
+ * site owns. So no format is hardcoded and there is one fewer parameter to revisit.
+ * ADR-0013's AWK-56 amendment has the measurements; do not add `fm=avif`.
  */
 export function imageUrl(source: string, width: number): string {
   if (!Number.isInteger(width) || width <= 0) {

@@ -133,8 +133,47 @@ at Contentful would cut the bytes crossing between the two vendors on a cold mis
 which is a real but small gain against ~200 KB screenshots that Alex uploads himself.
 
 **`fm` is omitted.** With no format parameter Netlify content-negotiates on the
-request's `Accept` header, so AVIF-capable browsers get AVIF and Safari gets
-something it can read, with no format hardcoded and one fewer parameter to revisit.
+request's `Accept` header, so browsers get a format they can read, with no format
+hardcoded and one fewer parameter to revisit.
+
+> **Amended under [AWK-56](https://linear.app/awkale/issue/AWK-56) (2026-09-21): the
+> negotiation is live and tops out at WebP, and that is the right place for it to
+> stop.** The original sentence here said AVIF-capable browsers get AVIF. They do
+> not, and no browser does. Measured on `awkale.netlify.app`, one asset, 2026-08-23
+> and again 2026-09-21:
+>
+> | `Accept` sent | Served |
+> | -- | -- |
+> | `image/avif,image/webp,image/*` — what Chrome and Firefox send | `image/webp` |
+> | `image/avif;q=1.0,image/webp;q=0.5` — AVIF explicitly preferred | `image/webp` |
+> | `image/avif` — WebP removed entirely | `image/avif` |
+> | `*/*` | `image/png` |
+> | `&fm=avif` explicit | `image/avif` |
+>
+> Netlify can emit AVIF, but offers WebP whenever WebP is acceptable, regardless of
+> order or `q`. No browser omits `image/webp`, so **the AVIF tier is unreachable for
+> real browsers.** The negotiated response was byte-identical to explicit `fm=webp`
+> every time.
+>
+> **That costs nothing, because AVIF is larger here.** Across all five assets in the
+> space at `w=650` and `w=960`, AVIF encoded **larger than WebP in all ten cases**, by
+> 1% to 70% — including the one photograph, `alex.kale.jpg`, which was the worst
+> case (+66% and +70%), not the case that would have vindicated the tier. The
+> ticket's first reading, a 20–30% AVIF saving, was inverted. So the omission stands
+> because WebP is the better answer for this site's assets, not merely because it is
+> tolerable.
+>
+> **Two alternatives were considered and rejected on those numbers.** Sending
+> `fm=avif` from `app/lib/images.ts` would hard-code a format the ADR delegated to
+> the browser, and make every image heavier. A `<picture>` with an explicit AVIF
+> `<source>` would also contradict the single-`<img>` rule and multiply the `srcset`
+> matrix for negative bytes. `app/lib/images.test.ts` pins the parameter set to `url`
+> and `w` to stop `fm` arriving "for clarity".
+>
+> **Left undecided, and it does not matter:** whether Netlify prefers WebP
+> unconditionally or picks the smaller file. A dataset where AVIF never wins fits
+> both, and separating them needs an asset where AVIF is smaller, which this space
+> does not hold. The decision is the same either way.
 
 ## Markup: `sizes="auto"`, with a fallback that Safari reads
 
