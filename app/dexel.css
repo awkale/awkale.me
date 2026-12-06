@@ -2,46 +2,46 @@
    The Dexel direction (ADR-0004, 2026 amendment).
    ---------------------------------------------------------------------------
    After Walter Dexel's Kunstverein Jena announcements, 1924–27: letterpress,
-   flat solid paper, one bold grotesque in capitals, heavy black rules, a single
-   saturated bar of accent, asymmetric layout, type turned on its side.
+   flat solid paper, one bold face in capitals, heavy black rules, a single
+   saturated bar of accent, asymmetric layout, type turned on its side. Every colour
+   here is a stock Radix step; the typefaces are Futura PT and Harfang Pro (Adobe Fonts).
 
    Three moves, all of them layer 1:
 
-   1. THE GROUND IS A FIXED CREAM. Dexel's cards are pink, orange, cream, teal; the
-      paper was first made to turn through them with the wheel, and Alex turned
-      that off — a moving ground was too much. Hue 95 stays put, and only the
+   1. THE GROUND IS A FIXED PALE ORANGE: Radix orange 2, which self-swaps to its dark twin. Dexel's
+      cards are pink, orange, cream, teal; the paper was first made to turn through
+      them, and Alex turned that off — a moving ground was too much. Only the
       accent (hue-cycle.css) keeps turning, so the one bar of colour is what moves.
-      To bring the cycling paper back, set --paper-hue to calc(95 + var(--hue-shift)).
    2. INK, NOT SAND. The neutral ramp (--n-*) is re-aliased onto mixes of paper and
       ink, so every layer-2 token and every component follows without an edit —
       the hedge ADR-0004's third layer exists to provide.
    3. RULES OVER FILLS. Hierarchy comes from weight, case and heavy black lines,
       not from tinted boxes and soft borders.
 
-   Contrast is by construction, not by hope, and does not depend on the accent's hue. Ink is L 0.20 on a paper at L 0.86
-   (about 10:1) and the lightest text on it is ink at 78%. Accent colour is never
-   asked to carry TEXT on paper — at L 0.545 it reaches only ~3:1 there, so links
-   are ink and the accent shows as a fill behind them on hover.
+   Contrast is by construction, not by hope, and does not depend on which scale the
+   accent is on. Ink is Radix sand 12 on orange 2 (about 15:1) and the lightest text
+   on it is ink at 80%. Accent colour is never asked to carry TEXT on paper — step
+   11 reaches only ~3:1 there, so links are ink and the accent shows as a fill
+   behind them on hover.
 
-   prefers-reduced-motion: --hue-shift stays 0 (hue-cycle.css), so the paper is
-   the cream and the accent is the brand ember, still and legible.
+   prefers-reduced-motion: the accent wheel does not run (hue-cycle.css), so the
+   accent is Radix orange, still and legible.
    =========================================================================== */
 
 :root {
-  --paper-hue: 95;
-  --paper: oklch(0.86 0.07 var(--paper-hue));
-  --ink: oklch(0.2 0.02 var(--paper-hue));
-  /* Text on an accent-9 fill. The same dark in both modes, because accent-9 is the
-     same mid-tone in both — white on it is 3.8:1, this is ~6.5:1. */
-  --on-accent: oklch(0.18 0.02 var(--paper-hue));
+  --paper: var(--orange-2);
+  /* sand-12 self-swaps: near-black in light mode, near-white in dark. */
+  --ink: var(--sand-12);
+  /* Text on an accent-9 fill. The same near-black in both modes, because every
+     step 9 on the wheel is the same mid-tone in both — ≥4.7:1 on all eleven, and
+     ≥ 6:1 on all but tomato, crimson and pink. */
+  --on-accent: var(--black-a12);
   --lift: white 35%;
   --rule: 0.35rem;
 }
 
 .dark {
   --primary-strong: var(--accent-11);
-  --paper: oklch(0.21 0.05 var(--paper-hue));
-  --ink: oklch(0.94 0.04 var(--paper-hue));
   --lift: white 6%;
 }
 
@@ -56,15 +56,15 @@
   --n-11: color-mix(in oklch, var(--paper), var(--ink) 80%);
   --n-12: var(--ink);
 
-  /* White on accent-11 dips to 4.1:1 on the yellow-green stretch of the wheel (the
-     ramp was tuned at ember, and green clips in gamut). Pulling the fill toward ink
-     restores 4.5:1 at every hue — measured at 15deg steps. */
+  /* Pulling accent-11 toward ink keeps white labels at ≥5:1 on every scale of the
+     wheel (measured per scale: orange 5.0, tomato 5.5, crimson 5.9, pink 5.8, blue
+     5.3, cyan 5.3, teal 5.1, green 5.2, lime 5.3, yellow 5.1, amber 5.1). */
   --primary-strong: color-mix(in oklch, var(--accent-11), var(--ink) 14%);
   --link: var(--ink);
   --link-hover: var(--on-accent);
   --link-visited: color-mix(in oklch, var(--paper), var(--ink) 70%);
   --ring: var(--ink);
-  --width-wide: 76rem;
+  --width-wide: 104rem;
   --space-section: 3.5rem;
 }
 
@@ -78,7 +78,6 @@ html {
 :is(h1, h2, h3, h4) {
   font-family: var(--face-display);
   font-weight: 800;
-  font-stretch: 105%;
   text-transform: uppercase;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -147,7 +146,6 @@ a:focus-visible {
   font-family: var(--face-display);
   text-transform: uppercase;
   font-weight: 800;
-  font-stretch: 105%;
   line-height: 0.95;
   letter-spacing: -0.01em;
 }
@@ -158,15 +156,17 @@ a:focus-visible {
    how a page-scoped ground reaches html and body without a layout prop; it
    re-derives --n-* for free because those are mixes of --paper and --ink.
 
-   Ink is darker here (L 0.15): the cream pages' ink reaches only ~4.6:1 on this
-   orange, which is under what small text wants. And the accent can no longer be a
-   fill — it cycles through ember, which IS this orange, so a fill would vanish for
-   a stretch of the 200s. On this page the accent role is played by ink instead:
-   the band, the kicker bar, the nav underline and the hover fill are all ink with
-   orange text. Same in dark mode: the ground does not follow the mode here. */
+   Ink is Radix black-a12 here, in both modes: sand-12 would turn near-white in dark
+   mode, and the ground does not follow the mode on this page. And the accent can no
+   longer be a fill — the wheel passes through orange, so a fill would vanish for a
+   stretch of the 200s. On this page the accent role is played by ink instead: the
+   band, the kicker bar, the nav underline and the hover fill are all ink with
+   orange text, and the wheel is switched off here so nothing else on the page
+   moves either. */
 :root:has(.home-grid) {
+  animation: none;
   --paper: var(--orange-9);
-  --ink: oklch(0.15 0.02 60);
+  --ink: var(--black-a12);
   --lift: white 18%;
   --accent-9: var(--ink);
   --on-accent: var(--orange-9);
@@ -231,14 +231,67 @@ a:focus-visible {
 }
 
 @media (width >= 48rem) {
+  /* The home page is exactly one screen: header, main and footer share 100dvh, so
+     nothing scrolls and the footer is always in view. Main takes whatever the other
+     two leave, the grid's second row takes whatever the title row leaves, and the
+     right-hand column sits at the END of that row — its last rule lands just above
+     the footer. The name and rows scale with viewport HEIGHT (vh) so this holds at
+     1440x900. It is min-height, not height: a window too short for even the
+     scaled content simply scrolls rather than clipping. */
+  body:has(.home-grid) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  main:has(.home-grid) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-block: clamp(1rem, 4vh, 3.5rem) 1.5rem;
+  }
+
+  body:has(.home-grid) .site-footer {
+    margin-block-start: 0;
+  }
+
   .home-grid {
     display: grid;
-    grid-template-columns: 4.25rem 1fr;
+    flex: 1;
+    width: 100%;
+    /* minmax(0, …) so a wide column cannot squeeze the title column to nothing —
+       the rows' own 16rem description column would otherwise win at ~800px. */
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     column-gap: 1.5rem;
   }
 
+  .home-grid > .home-right {
+    grid-column: 2;
+    align-self: end;
+  }
+
+  /* Vertical rhythm scales with height too, or the four rows alone would not fit
+     a 900px window beside the footer. */
+  .home-name {
+    font-size: min(calc(100cqi / 5.1), 13vh);
+  }
+
+  .home-right .band {
+    margin-block-start: clamp(0.5rem, 3vh, 4rem);
+  }
+
+  .home-right .dir-row {
+    padding-block: clamp(0.4rem, 1.4vh, 1rem);
+  }
+
+  /* Spans both rows so the type on its side does not set the height of the title
+     row, but is only as tall as that type (align-self: start): the bar is the
+     Macke card's, not a rule down the whole page. */
   .spine {
     display: flex;
+    grid-row: 1 / -1;
+    align-self: start;
     gap: 0.6rem;
     align-items: stretch;
   }
@@ -254,7 +307,6 @@ a:focus-visible {
     writing-mode: vertical-rl;
     font-family: var(--face-display);
     font-weight: 500;
-    font-stretch: 110%;
     font-size: 1.9rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -263,9 +315,31 @@ a:focus-visible {
   }
 }
 
+@media (width >= 72rem) {
+  /* Wide enough for the title and the directory side by side. Below this the
+     directory sits under the title, in the same column. */
+  .home-grid {
+    grid-template-columns: 4.25rem minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .home-grid > .home-right {
+    grid-column: 3;
+  }
+}
+
+/* One line at every width: the name is sized to ITS OWN column, not the viewport.
+   `cqi` is 1% of the title block's width (container-type below), and "ALEX KALE" in
+   Futura PT 700 caps measures 4.75em, so width / 5.1 leaves ~7% slack for the
+   fallback face and for tracking. The ≥48rem rule below also caps it by viewport
+   height, so the whole page can fit one screen. text-wrap: nowrap is the backstop. */
+.home-title {
+  container-type: inline-size;
+}
+
 .home-name {
-  font-size: clamp(2.6rem, 0.6rem + 10vw, 7.5rem);
+  font-size: calc(100cqi / 5.1);
   line-height: 0.88;
+  text-wrap: nowrap;
 }
 
 .band {
@@ -295,7 +369,6 @@ a.dir-row:hover {
 .dir-row .dir-path {
   font-family: var(--face-display);
   font-weight: 800;
-  font-stretch: 105%;
   text-transform: uppercase;
   letter-spacing: -0.01em;
   font-size: clamp(1.15rem, 0.6rem + 2.2vw, 2rem);

@@ -25,7 +25,7 @@ export type Resolved = 'light' | 'dark'
 
 export const MODE_KEY = 'awk-mode'
 export const THEME_KEY = 'awk-theme'
-export const DEFAULT_THEME = 'ember'
+export const DEFAULT_THEME = 'orange'
 
 /**
  * Stringified into the document head via dangerouslySetInnerHTML so

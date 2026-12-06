@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="light" data-theme="ember">
+<html lang="en" class="light" data-theme="orange">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,6 +24,8 @@
 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@radix-ui/colors@3/sand.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@radix-ui/colors@3/sand-dark.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@radix-ui/colors@3/orange.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@radix-ui/colors@3/orange-dark.css">
 <link rel="stylesheet" href="../app/typeset.css">
 <link rel="stylesheet" href="../app/tokens.css">
 
@@ -133,7 +135,7 @@
   <div class="ramp" id="nramp"></div>
 
   <p class="rlabel">
-    Accent — bespoke <span id="aname">ember</span>, step 9 = #E05822 exactly
+    Accent — Radix <span id="aname">orange</span>
   </p>
   <div class="ramp" id="aramp"></div>
 
@@ -200,12 +202,12 @@
 
 <script>
 /* Track the two scales chosen in tokens.css layer 1. The ramps below read the
-   UNDERLYING scales (--sand-N, --ember-N), not the --n-* / --accent-* aliases:
+   UNDERLYING scales (--sand-N, --orange-N), not the --n-* / --accent-* aliases:
    those alias only the steps layer 2 actually consumes, on ADR-0004's principle
    that an unused token is worse than a missing one. Outlined steps are the
    aliased ones, so you can see which of the twelve are load-bearing today. */
 const NEUTRAL = 'sand';
-const ACCENT = 'ember';
+const ACCENT = 'orange';
 const ALIASED_NEUTRAL = [1, 2, 3, 4, 6, 7, 11, 12];
 const ALIASED_ACCENT = [8, 9, 10, 11, 12];
 

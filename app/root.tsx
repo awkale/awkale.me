@@ -39,9 +39,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* eslint-disable-next-line react/no-danger */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
 
-        {/* One preload per above-the-fold face. */}
-        <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {/* Futura PT + Harfang Pro, from Adobe Fonts (ADR-0004, 2026 amendment). A plain
+            stylesheet link rather than the old blocking Typekit script: the CSS names
+            the faces and the browser fetches only the files the page uses. The
+            preconnect saves the handshake to the font host. The two hosts are the
+            only third parties on the site, and public/_headers allows exactly them. */}
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://use.typekit.net/tkq1har.css" />
 
         {/*
           AWK-50. Declared here AND served as a real file at /favicon.ico, which

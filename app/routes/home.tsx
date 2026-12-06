@@ -38,33 +38,31 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <span>Brooklyn · New York</span>
         </div>
 
-        <div>
+        <div className="home-title col-span-1">
           <p className="kicker mb-5">Design systems &amp; front-end engineering</p>
-          <h1 className="home-name display-caps">Alex W. Kale</h1>
-
-          <dl className="band mt-8 flex flex-wrap gap-x-10 gap-y-2 px-4 py-3">
+          <h1 className="home-name display-caps">Alex Kale</h1>
+        </div>
+        <div className="home-right col-start-3 row-start-2">
+          <dl className="band mt-16 flex flex-wrap gap-x-10 gap-y-2 px-4 py-3">
             <Stat label="Concerts" value={counts.concerts} />
             <Stat label="Works" value={counts.works} />
             <Stat label="Composers" value={counts.composers} />
           </dl>
-
-          <div className="mt-10">
-            <DirRow to="/projects/" path="Projects" desc="Design and development work" n={String(counts.projects)} />
-            <DirRow
-              to="/concerts/"
-              path="Performance history"
-              desc="Indexed by composer and work"
-              n={String(counts.concerts)}
-            />
-            <DirRow
-              to="/concerts/composers/"
-              path="Composers A–Z"
-              desc="Every composer played"
-              n={String(counts.composers)}
-            />
-            {/* Reserved permanently for Alex's own original work (ADR-0001). */}
-            <DirRow path="Music" desc="Reserved" n="—" />
-          </div>
+          <DirRow to="/projects/" path="Projects" desc="Design and development work" n={String(counts.projects)} />
+          <DirRow
+            to="/concerts/"
+            path="Performance history"
+            desc="Indexed by composer and work"
+            n={String(counts.concerts)}
+          />
+          <DirRow
+            to="/concerts/composers/"
+            path="Composers A–Z"
+            desc="Every composer played"
+            n={String(counts.composers)}
+          />
+          {/* Reserved permanently for Alex's own original work (ADR-0001). */}
+          <DirRow path="Music" desc="Reserved" n="—" />
         </div>
       </div>
     </main>

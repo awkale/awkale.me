@@ -13,7 +13,8 @@ export type Particle = {
   dx: number
   dy: number
   r0: number
-  hue: number
+  /** Index into TONES: which accent step this particle is painted in. */
+  tone: number
   duration: number
 }
 
@@ -29,23 +30,20 @@ export type Burst = {
 export const PARTICLE_COUNT = 24
 export const DISTANCE = 200
 
+/** The accent steps a burst is painted in, lightest-to-strongest: --accent-8..11. */
+export const TONES = [8, 9, 10, 11] as const
+
 export const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t))
 
 const between = (min: number, max: number, rand: () => number) => min + rand() * (max - min)
 
 /**
- * `hue` is the current accent hue in OKLCH degrees; particles spread ±70° around
- * it so a burst is analogous colour, not a rainbow, and follows the page's own
- * colour-wheel. `rem` is the root font size, as in the original.
+ * Each particle takes one of the accent's own steps (TONES), so a burst is the
+ * current Radix scale in four shades, not a rainbow, and follows the page's colour
+ * wheel. The component resolves the steps to colours. `rem` is the root font
+ * size, as in the original.
  */
-export function createBurst(
-  x: number,
-  y: number,
-  hue: number,
-  rem: number,
-  now: number,
-  rand: () => number = Math.random
-): Burst {
+export function createBurst(x: number, y: number, rem: number, now: number, rand: () => number = Math.random): Burst {
   return {
     x,
     y,
@@ -58,7 +56,7 @@ export function createBurst(
       dx: between(-DISTANCE, DISTANCE, rand),
       dy: between(-DISTANCE, DISTANCE, rand),
       r0: between(rem, rem * 2, rand),
-      hue: hue + between(-70, 70, rand),
+      tone: Math.min(TONES.length - 1, Math.floor(rand() * TONES.length)),
       duration: between(1200, 1800, rand),
     })),
   }
