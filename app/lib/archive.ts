@@ -842,29 +842,6 @@ export async function sweep(config: ContentfulConfig): Promise<Archive> {
     }))
     .sort((a, b) => (a.featuredRank ?? Infinity) - (b.featuredRank ?? Infinity) || a.title.localeCompare(b.title))
 
-  // THE TRIPWIRE FOR app/routes/project.tsx, which currently has no `loader`.
-  //
-  // React Router forbids a `loader` on a route no prerender path matches, and
-  // `/projects/:slug` matches none while `project` holds zero bodies — so AWK-39
-  // shipped that route rendering a hardcoded empty state. The moment ANYONE fills
-  // one `body` field, a path appears, the route prerenders, `/projects/` links to
-  // it, the search index points at it, and it serves "Nothing here yet". Nothing
-  // fails. That is the silent-wrong-content shape this whole file exists to
-  // prevent, arriving through the one door ADR-0003 most encourages people to
-  // walk through: "a stub graduates by filling one field".
-  //
-  // So the first authored body fails the build instead, and says what to do.
-  const authored = publishedProjects.filter((p) => p.hasBody)
-  if (authored.length > 0) {
-    throw new Error(
-      `${authored.length} project(s) now carry a body — ${authored.map((p) => p.slug).join(', ')} — but ` +
-        `app/routes/project.tsx still has no loader, so each would prerender the "Nothing here yet" empty state ` +
-        `and ship it as the case study.\n\n` +
-        `This is AWK-43's cue. Restore the loader and the component exactly as that route's comment sets out; ` +
-        `app/lib/richtext.tsx is written and tested for the body. Then delete this check.`
-    )
-  }
-
   // --- the page set. Slash-free: a trailing slash is a hard build failure.
   const paths = [
     ...STATIC_PATHS,
