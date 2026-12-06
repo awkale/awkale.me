@@ -1,6 +1,7 @@
 import { RouterProvider as AriaRouterProvider } from 'react-aria-components'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useNavigate } from 'react-router'
 
+import { Fireworks } from './components/fireworks'
 import { SiteFooter } from './components/site-footer'
 import { SiteHeader } from './components/site-header'
 import { themeScript } from './lib/mode'
@@ -111,6 +112,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {/* ADR-0011. See site-footer.tsx for what it carries and why. */}
           <SiteFooter />
         </AriaRouterProvider>
+        <Fireworks />
         <ScrollRestoration />
         <Scripts />
       </body>

@@ -541,7 +541,21 @@ before that pass ships, or restored names render in a fallback face. Recorded in
 **The old site's identity splits.** The warmth carries forward — the accent ramp
 is bespoke, generated to Radix's twelve-step shape from `#E05822` with step 9
 exact — but the structure does not. The hue-cycling background and the anime.js
-fireworks are **dropped**, not preserved as a decorative layer behind the tokens.
+fireworks were **dropped** here, not preserved as a decorative layer behind the
+tokens.
+
+**Amended (reversed): both are back.** The new design read as boring, and Alex
+asked for the click fireworks and the colour change again. They return in a form
+that respects the token architecture rather than as a layer behind it:
+
+- **Colour wheel.** `app/hue-cycle.css` animates one number, `--hue-shift`, over
+  200s, and the `--accent-8`…`12` steps are `oklch()` values at the ember steps'
+  own lightness and chroma, so only hue moves and contrast holds. Layer 2 and
+  every component are untouched. It steps twice a second (`steps(400)`) rather
+  than per frame, to avoid restyling the long tables continuously.
+- **Fireworks.** A dependency-free canvas (`components/fireworks.tsx`,
+  `lib/fireworks.ts`), no anime.js, so the CSP is unchanged.
+- **`prefers-reduced-motion`.** No cycling (the ramp stays ember) and no bursts.
 
 ### Moved out of this record
 
