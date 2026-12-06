@@ -886,13 +886,15 @@ heavy black rules, a single red bar, asymmetric layouts and type turned on its s
 This is the direction that came out of that. Architecture is untouched; every change
 below is layer 1, plus markup and one new stylesheet (`app/dexel.css`).
 
-### The ground is the colour wheel
+### The ground is a fixed cream (first built as the colour wheel)
 
-Dexel's four card colours are four moments on the wheel `app/hue-cycle.css` already
-turns. So the 200s cycle now drives the **paper** as well as the accent: a flat
-`oklch(0.86 0.07 H)` ground, with the accent ramp sitting 55° of hue away from it so
-the one saturated bar always reads as a separate colour. The page-wide gradient wash
-from the previous amendment is removed — a gradient over flat paper would only dirty it.
+The ground is a flat `oklch(0.86 0.07 95)` cream. It was first built to turn through
+Dexel's four card colours with the 200s wheel (paper hue = accent hue + 55°), and
+Alex turned that off: a moving ground was too much. Only the accent still cycles, so
+the single red bar is the thing that moves. Bringing the cycling paper back is one
+line, `--paper-hue: calc(95 + var(--hue-shift))` in `app/dexel.css`. The page-wide
+gradient wash from the previous amendment is removed — a gradient over flat paper
+would only dirty it.
 
 The neutral ramp (`--n-*`) is re-aliased onto mixes of paper and ink, not sand. Layer 2
 and every component follow without an edit, which is the hedge the third layer was
@@ -920,7 +922,7 @@ Dark mode inverts the roles: a deep ground in the same hue, and paper-coloured i
 **The accent never carries text on paper.** At its lightest-safe step the accent reaches
 only about 3:1 on this ground, and the ground moves, so no fixed accent step can be
 promised. Links are therefore ink, heavy and underlined, and the accent arrives as a
-*fill behind* the word on hover with a near-black label (`--on-accent`, about 4.9:1 or
+*fill behind* the word on hover (the accent still cycles, and the label holds at every hue) with a near-black label (`--on-accent`, about 4.9:1 or
 better). `:visited` is still colour only, as required: ink pulled 30% toward paper.
 
 Measured at 15° steps around the whole wheel, light and dark: ink on paper ≥ 11.5:1,
@@ -931,8 +933,7 @@ amendment that nobody could see at ember; it is pulled toward ink in light mode 
 holds ≥ 5.1:1 everywhere. Cheatsheet syntax colours are pulled toward ink for the same
 reason.
 
-`prefers-reduced-motion` holds `--hue-shift` at 0, so the paper is the cream and the
-accent is ember: still, and legible.
+`prefers-reduced-motion` holds `--hue-shift` at 0, so the accent is ember: still, and legible.
 
 ### Not done
 

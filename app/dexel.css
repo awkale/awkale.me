@@ -7,18 +7,18 @@
 
    Three moves, all of them layer 1:
 
-   1. THE GROUND IS THE COLOUR WHEEL. Dexel's cards are pink, orange, cream, teal.
-      The wheel hue-cycle.css already turns for the accent now also turns the
-      paper, so those four are simply four moments in the 200s cycle. The paper
-      sits 55deg of hue away from the accent, which is what keeps the accent bar
-      reading as a separate colour on every ground rather than vanishing on one.
+   1. THE GROUND IS A FIXED CREAM. Dexel's cards are pink, orange, cream, teal; the
+      paper was first made to turn through them with the wheel, and Alex turned
+      that off — a moving ground was too much. Hue 95 stays put, and only the
+      accent (hue-cycle.css) keeps turning, so the one bar of colour is what moves.
+      To bring the cycling paper back, set --paper-hue to calc(95 + var(--hue-shift)).
    2. INK, NOT SAND. The neutral ramp (--n-*) is re-aliased onto mixes of paper and
       ink, so every layer-2 token and every component follows without an edit —
       the hedge ADR-0004's third layer exists to provide.
    3. RULES OVER FILLS. Hierarchy comes from weight, case and heavy black lines,
       not from tinted boxes and soft borders.
 
-   Contrast is by construction, not by hope. Ink is L 0.20 on a paper at L 0.86
+   Contrast is by construction, not by hope, and does not depend on the accent's hue. Ink is L 0.20 on a paper at L 0.86
    (about 10:1) and the lightest text on it is ink at 78%. Accent colour is never
    asked to carry TEXT on paper — at L 0.545 it reaches only ~3:1 there, so links
    are ink and the accent shows as a fill behind them on hover.
@@ -28,7 +28,7 @@
    =========================================================================== */
 
 :root {
-  --paper-hue: calc(95 + var(--hue-shift));
+  --paper-hue: 95;
   --paper: oklch(0.86 0.07 var(--paper-hue));
   --ink: oklch(0.2 0.02 var(--paper-hue));
   /* Text on an accent-9 fill. The same dark in both modes, because accent-9 is the

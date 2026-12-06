@@ -8,7 +8,7 @@
    contrast ratios the ramp was built for hold at every point on the wheel.
 
    One animated number, --hue-shift, in degrees. Everything accent-coloured
-   AND the paper follows it, because everything reads --accent-* through layer 2.
+   follows it, because everything reads --accent-* through layer 2.
 
    steps(400) over 200s is one repaint every half second (~0.9deg) rather than
    sixty a second: the page has ~600-row tables, and a continuous custom-property
