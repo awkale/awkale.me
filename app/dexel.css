@@ -152,6 +152,26 @@ a:focus-visible {
   letter-spacing: -0.01em;
 }
 
+/* --- the home page is Radix orange 9 ------------------------------------------
+   Alex's call: the home page's ground is stock `orange-9` (#f76b15), the same
+   orange as the favicon, and every other page stays cream. :has() on the root is
+   how a page-scoped ground reaches html and body without a layout prop; it
+   re-derives --n-* for free because those are mixes of --paper and --ink.
+
+   Ink is darker here (L 0.15): the cream pages' ink reaches only ~4.6:1 on this
+   orange, which is under what small text wants. And the accent can no longer be a
+   fill — it cycles through ember, which IS this orange, so a fill would vanish for
+   a stretch of the 200s. On this page the accent role is played by ink instead:
+   the band, the kicker bar, the nav underline and the hover fill are all ink with
+   orange text. Same in dark mode: the ground does not follow the mode here. */
+:root:has(.home-grid) {
+  --paper: var(--orange-9);
+  --ink: oklch(0.15 0.02 60);
+  --lift: white 18%;
+  --accent-9: var(--ink);
+  --on-accent: var(--orange-9);
+}
+
 /* --- masthead ------------------------------------------------------------ */
 .site-header {
   background: var(--paper);

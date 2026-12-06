@@ -32,6 +32,9 @@
    destructive variant and would otherwise resolve to an undefined variable. */
 @import '@radix-ui/colors/red.css';
 @import '@radix-ui/colors/red-dark.css';
+
+/* Radix's stock orange, for one thing only: the home page's ground (dexel.css). */
+@import '@radix-ui/colors/orange.css';
 /* preview/tokens.html cannot resolve a bare package specifier, so it declares its
    own CDN copies of whichever pair is active here. Swap the scale in BOTH places
    or the specimen silently shows the old neutral. */

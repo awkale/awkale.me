@@ -935,6 +935,17 @@ reason.
 
 `prefers-reduced-motion` holds `--hue-shift` at 0, so the accent is ember: still, and legible.
 
+### The home page is Radix orange 9
+
+Alex asked for the home page ground to be "Orange 9". There is no such token on the
+site (the brand ramp is `ember`), so it is Radix's stock `orange-9`, `#f76b15` — the
+favicon's orange — imported in `tokens.css` for this one use. Other pages stay cream.
+It is scoped with `:root:has(.home-grid)`, which re-derives every `--n-*` for free.
+On it, ink is darker (L 0.15, about 5.5:1) and the accent role is played by ink: the
+cycling accent passes through ember, which is this orange, so an accent fill would
+vanish for part of every cycle. The ground does not follow the colour mode on this
+page. To use the brand ember instead, point `--paper` at `var(--ember-9)`.
+
 ### Not done
 
 Retuning `preview/tokens.html` to the new ramp, and rotating the vertical text on the
