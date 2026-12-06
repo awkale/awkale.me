@@ -1,3 +1,4 @@
+import { cheatsheetPaths } from './cheatsheets'
 /**
  * The one build-time Contentful sweep.
  *
@@ -845,6 +846,7 @@ export async function sweep(config: ContentfulConfig): Promise<Archive> {
   // --- the page set. Slash-free: a trailing slash is a hard build failure.
   const paths = [
     ...STATIC_PATHS,
+    ...cheatsheetPaths,
     ...publishedProjects.filter((p) => p.hasBody).map((p) => `/projects/${p.slug}`),
     ...publishedConcerts.map((c) => `/concerts/${c.slug}`),
     ...publishedComposers.map((c) => `/concerts/composers/${c.slug}`),

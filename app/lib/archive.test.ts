@@ -230,11 +230,20 @@ describe('the page set', () => {
     expect(archive.paths).toContain('/concerts/composers/beethoven-ludwig-van/works/symphony-no-5-in-c-minor')
   })
 
-  it('always carries the six static paths', async () => {
+  it('always carries the static paths, cheatsheets included', async () => {
     const archive = await sweepFixture()
 
     expect(archive.paths).toEqual(
-      expect.arrayContaining(['/', '/projects', '/concerts', '/concerts/composers', '/contact', '/contact/sent'])
+      expect.arrayContaining([
+        '/',
+        '/projects',
+        '/concerts',
+        '/concerts/composers',
+        '/contact',
+        '/contact/sent',
+        '/cheatsheets',
+        '/cheatsheets/git',
+      ])
     )
   })
 

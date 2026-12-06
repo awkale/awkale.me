@@ -42,8 +42,8 @@ function parse(path: string): Rule[] {
 const rules = parse(SOURCE)
 
 describe('public/_redirects', () => {
-  it("holds exactly the thirteen rules of ADR-0001's ledger", () => {
-    expect(rules).toHaveLength(13)
+  it("holds ADR-0001's ledger less the seven cheatsheet URLs that became pages", () => {
+    expect(rules).toHaveLength(6)
   })
 
   it('adds no catch-all, which would turn every 404 into an empty shell', () => {
@@ -56,7 +56,7 @@ describe('public/_redirects', () => {
 
   it('issues real 301s on every rule', () => {
     // 301 is the whole reason this site is not on GitHub Pages (ADR-0002).
-    expect(rules.map((r) => r.status)).toEqual(Array(13).fill('301'))
+    expect(rules.map((r) => r.status)).toEqual(Array(6).fill('301'))
   })
 
   it('writes every source slash-free and absolute', () => {
@@ -84,22 +84,22 @@ describe('public/_redirects', () => {
     expect(froms).toContain('/portfolios/c3_wizard')
   })
 
-  it('points the nine cheatsheet URLs at absolute gist URLs', () => {
+  it('redirects only ruby and rails, the sheets not kept as pages', () => {
     const sheets = rules.filter((r) => r.from.startsWith('/cheatsheets'))
 
-    expect(sheets).toHaveLength(9)
+    expect(sheets.map((r) => r.from).sort()).toEqual(['/cheatsheets/rails', '/cheatsheets/ruby'])
     for (const r of sheets) expect(r.to.startsWith('https://gist.github.com/awkale')).toBe(true)
   })
 
   it('gives each cheatsheet a DISTINCT gist', () => {
     // The realistic way this file goes wrong: a duplicated line whose id was never
-    // updated. Eight sheets, eight different gists, plus the bare index.
+    // updated. Two sheets, two different gists.
     const ids = rules
       .filter((r) => r.from.startsWith('/cheatsheets/'))
       .map((r) => r.to.replace('https://gist.github.com/awkale/', ''))
 
-    expect(ids).toHaveLength(8)
-    expect(new Set(ids).size).toBe(8)
+    expect(ids).toHaveLength(2)
+    expect(new Set(ids).size).toBe(2)
     for (const id of ids) expect(id).toMatch(/^[0-9a-f]+$/)
   })
 
