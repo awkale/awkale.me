@@ -252,14 +252,12 @@ describe('the page set', () => {
     expect(archive.paths.filter((p) => p.startsWith('/projects/'))).toEqual([])
   })
 
-  it('fails the build the moment a project carries a body, rather than shipping the empty state', async () => {
-    // app/routes/project.tsx has no loader — React Router forbids one on a route
-    // no prerender path matches — so a newly authored body would prerender
-    // "Nothing here yet" and ship it as the case study, with nothing failing.
-    // ADR-0003 actively invites this: "a stub graduates by filling one field".
+  it('gives a project with a body a page of its own', async () => {
     space.project = [entry('project', 'prj-a', { title: 'Agent A', slug: 'agent-a', body: { content: [{}] } })]
 
-    await expect(sweepFixture()).rejects.toThrow(/AWK-43/)
+    const archive = await sweepFixture()
+
+    expect(archive.paths).toContain('/projects/agent-a')
   })
 })
 
@@ -269,7 +267,7 @@ describe('the search index', () => {
   })
 
   it('covers every routed kind from the same sweep', async () => {
-    // Body-less on purpose: a body currently fails the build, and an index-only
+    // Body-less on purpose: an index-only
     // project is still indexed — a header search that cannot find a case study is
     // a site-wide search that quietly isn't one (AWK-41).
     space.project = [entry('project', 'prj-a', { title: 'Agent A', slug: 'agent-a' })]
