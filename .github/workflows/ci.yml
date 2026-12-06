@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      # Node is pinned in .nvmrc (lts/jod); vitest and react-router typegen run on it.
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      # `prepare` only sets core.hooksPath, which is harmless in CI.
+      - run: bun install --frozen-lockfile
+
+      - run: bun run typecheck
+
+      - run: bun run lint
+
+      - run: bun run format:check
+
+      # No full build here: it needs Contentful credentials, and Netlify deploy
+      # previews already build every PR.
+      #
+      # Five scripts/contentful/*.test.ts files read bso-graph.json, which is
+      # gitignored parser output (see .gitignore), so they cannot run on a clean
+      # checkout. They are skipped only while that file is absent; if it is ever
+      # committed they run automatically.
+      - name: Test
+        run: |
+          if [ -f scripts/contentful/bso-graph.json ]; then
+            bun run test
+          else
+            echo "::notice::bso-graph.json is not in the repo; skipping the tests that read it"
+            bun run test --exclude 'scripts/contentful/{archive-corrections,bso-graph,credit-corrections,participation,season-orchestras}.test.ts'
+          fi
