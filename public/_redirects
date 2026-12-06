@@ -4,7 +4,7 @@
 # effect. Vite copies public/* to the output root, which is why it lives here and
 # not at the repo root, where it would be silently ignored.
 #
-# Six rules now; ADR-0001's thirteen minus the seven cheatsheet URLs that became pages — ADR-0001 as corrected by
+# Seven rules now (six paths plus the staging-host redirect); ADR-0001's thirteen minus the seven cheatsheet URLs that became pages — ADR-0001 as corrected by
 # AWK-21. Real 301s are the reason this site is on Netlify at all: ADR-0002 rejected
 # GitHub Pages primarily because it cannot issue one, and its closest approximation
 # (a stub page carrying <meta http-equiv="refresh">) returns 200 and, for the nine
@@ -28,6 +28,22 @@
 # /portfolios/ entries are listed individually rather than as /portfolios/* on
 # purpose: a splat would also swallow paths that never existed, and those should
 # 404 like anything else.
+
+# --- the staging host ----------------------------------------------------------
+#
+# AWK-46 step 3. Netlify's dashboard has no "redirect netlify.app to primary" option
+# for this project, and the site emitted no canonical, so awkale.netlify.app served
+# a full second copy of the archive. This rule is the documented host-level redirect.
+#
+# The `!` forces it even though real files exist at every path. It matches the
+# production *.netlify.app host only: deploy previews and branch deploys live at
+# deploy-preview-N--awkale.netlify.app and master--awkale.netlify.app, which are
+# different hosts, so previews keep working.
+#
+# It is the ONE rule here with a splat and a host, and it is not a catch-all: it
+# never serves a page, it only moves a host. An unknown path on awkale.me still 404s.
+
+https://awkale.netlify.app/*     https://awkale.me/:splat                                    301!
 
 # --- portfolio ---------------------------------------------------------------
 #

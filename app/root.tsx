@@ -1,5 +1,5 @@
 import { RouterProvider as AriaRouterProvider } from 'react-aria-components'
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useNavigate } from 'react-router'
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useNavigate } from 'react-router'
 
 import { Fireworks } from './components/fireworks'
 import { SiteFooter } from './components/site-footer'
@@ -10,6 +10,7 @@ import './app.css'
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   return (
     <html lang="en">
@@ -18,6 +19,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        {/*
+          AWK-46: a canonical on every page, belt and braces with the host redirect in
+          public/_redirects. Pathname is the prerendered one (trailing slash and all),
+          so each page names its own awkale.me address.
+        */}
+        <link rel="canonical" href={`https://awkale.me${pathname}`} />
 
         {/*
           Blocking, inline, first. ADR-0004: every page depends on this — without

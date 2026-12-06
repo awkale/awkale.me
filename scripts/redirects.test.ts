@@ -39,9 +39,25 @@ function parse(path: string): Rule[] {
     })
 }
 
-const rules = parse(SOURCE)
+const all = parse(SOURCE)
+
+// AWK-46: the one host-level rule, awkale.netlify.app -> awkale.me. Every other
+// assertion here is about the PATH rules, so it is split out and asserted on its own.
+const HOST = 'https://awkale.netlify.app/*'
+const hostRules = all.filter((r) => r.from.startsWith('https://'))
+const rules = all.filter((r) => !r.from.startsWith('https://'))
 
 describe('public/_redirects', () => {
+  it('redirects the production netlify.app host to the apex, keeping the path', () => {
+    // Netlify's UI offers no switch for this, so without the rule the staging host
+    // serves a duplicate of every page. `!` forces it over the real files.
+    expect(hostRules).toEqual([{ from: HOST, to: 'https://awkale.me/:splat', status: '301!' }])
+  })
+
+  it('puts the host rule first, so nothing earlier can shadow it', () => {
+    expect(all[0]).toEqual(hostRules[0])
+  })
+
   it("holds ADR-0001's ledger less the seven cheatsheet URLs that became pages", () => {
     expect(rules).toHaveLength(6)
   })
