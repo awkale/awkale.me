@@ -39,6 +39,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <div className="home-title col-span-1">
           <p className="kicker mb-5">Design systems &amp; front-end engineering</p>
           <h1 className="home-name display-caps">Alex Kale</h1>
+          <p className="mt-5 max-w-[48ch] text-lg">UX leader working where design meets engineering.</p>
         </div>
         <div className="home-right col-start-3 row-start-2">
           <DirRow to="/projects/" path="Projects" desc="Design and development work" n={String(counts.projects)} />
