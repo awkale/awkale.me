@@ -239,6 +239,7 @@ describe('the page set', () => {
         '/projects',
         '/concerts',
         '/concerts/composers',
+        '/about',
         '/contact',
         '/contact/sent',
         '/cheatsheets',

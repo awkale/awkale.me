@@ -53,6 +53,7 @@ export default [
 
      `contact/sent` is a sibling route, not a child of `contact` — there is no
      shared layout, and nesting would put an <Outlet /> in the form page. */
+  route('about', 'routes/about.tsx'),
   route('contact', 'routes/contact.tsx'),
   route('contact/sent', 'routes/contact-sent.tsx'),
 ] satisfies RouteConfig
