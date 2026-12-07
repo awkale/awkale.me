@@ -58,7 +58,7 @@ Safety properties, in the order they matter:
     generated here.
 
   * MERGE, never clobber. A field is written only if the live one is empty.
-    import_to_contentful.py established this and names movement lists as
+    the retired importer (ADR-0015) established this and names movement lists as
     curated data it must never overwrite; a transcription is in no position to
     disagree with a curator who came later. There is NO override flag, and that
     is deliberate: nothing in AWK-64 needs one, and a hook for correcting a
@@ -165,7 +165,7 @@ PLAN = resolve_plan(OPTIONS["plan"])
 
 
 def read_token(token_file):
-    """Same three sources as import_to_contentful.py, in the same order. The
+    """Same three sources as reconcile_archive.py, in the same order. The
     file default keeps the token out of shell history and out of this repo,
     which is public."""
     if os.environ.get("CONTENTFUL_CMA_TOKEN"):

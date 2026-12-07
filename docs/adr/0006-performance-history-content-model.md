@@ -11,6 +11,10 @@ and `satOut` — and it is **positively asserted** rather than inferred from a d
 and nothing that he sat out is surfaced anywhere. No new content type, and no
 performer entity.
 
+> **See [ADR-0015](0015-contentful-is-the-source-of-truth.md) (AWK-58).** Every mention below
+> of a "re-import" or of the importer describes machinery that has since been retired: the
+> space is the source of truth and the sheet is a reconciliation baseline.
+
 ## The section is a repertoire, not an archive
 
 This record exists because the question it answers was posed backwards. The

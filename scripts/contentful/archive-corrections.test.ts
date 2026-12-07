@@ -16,11 +16,9 @@ import { describe, expect, it } from 'vitest'
  * It asserts `bso-graph.json`, not the Contentful space, in the same spirit as
  * participation.test.ts — nothing here proves the import ran.
  *
- * NOTE `bso-graph.json` IS GITIGNORED — it is parser output, regenerated with
- * `python3 scripts/contentful/parse_archive.py` (needs openpyxl). This file
- * therefore fails on a fresh clone until the parser has been run once, exactly as
- * participation.test.ts already does. Harmless while the suite is local-only;
- * it is the thing to fix first if this repo ever grows a CI job.
+ * NOTE `bso-graph.json` is COMMITTED (AWK-58) — parser output, regenerated with
+ * `python3 scripts/contentful/parse_archive.py` (needs openpyxl) — so this file
+ * passes on a fresh clone without running the parser first.
  *
  * THE ONE THING IT CANNOT CATCH is whether the corrections are factually right.
  * That 2008-12-13 was Grand Street and 2008-12-14 was St Ann came from Alex, not

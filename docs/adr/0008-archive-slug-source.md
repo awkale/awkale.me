@@ -256,8 +256,8 @@ import convention inconsistently.
 
 **The parser keeps emitting the hashed form, so anything an import creates needs
 re-cleaning.** `parse_archive.py` is deliberately left alone. The exposure is
-bounded more tightly than that sounds: `import_to_contentful.py`'s `OVERRIDE` set
-is exactly `{("concert", "program")}`, so an import never overwrites a non-empty
+bounded more tightly than that sounds: the importer's `OVERRIDE` set (since deleted, ADR-0015)
+was exactly `{("concert", "program")}`, so an import never overwrites a non-empty
 `slug`. The exposure is therefore **only entries an import creates** — 13 Work
 entries from the pending re-import — not all 625. The standing rule is
 consequently narrower than "re-backfill after every import": **backfill any entry

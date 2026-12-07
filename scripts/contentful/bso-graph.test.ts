@@ -19,8 +19,8 @@ import { readParserEnum } from './parse-archive-source'
  * same fixture and the same caveat.
  *
  * It asserts the FILE, not the space — nothing here proves a re-import ran. And
- * `bso-graph.json` is gitignored parser output, so like archive-corrections.test.ts
- * this fails on a fresh clone until `parse_archive.py` has run once.
+ * `bso-graph.json` is committed parser output (AWK-58), so this passes on a fresh clone
+ * without running the parser first.
  */
 const graph = JSON.parse(readFileSync(join(import.meta.dirname, 'bso-graph.json'), 'utf8')) as Graph
 

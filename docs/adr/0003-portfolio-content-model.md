@@ -27,7 +27,7 @@ Only two namespaces are space-global. **Content-type IDs** — `project` and
 `imageGroup` are both free, verified against the live space, which holds exactly
 eleven types. And **entry IDs** — which were also never at risk. The archive's
 derived ids (`cmp-`, `cnc-`, `wrk-`, `pi-`) exist only because
-`import_to_contentful.py` computes them; entries created by hand in this space
+`parse_archive.py` computes them; entries created by hand in this space
 already carry Contentful's auto-generated ids, including the eight composers with
 curated dates, the Brooklyn Symphony Orchestra (`7GW6fT7mUQE6pZLJXHj1TC`) and
 Walt Whitman Hall (`4ej6X1ysgy6FlHGz7QsQYX`). Projects are authored by hand, so

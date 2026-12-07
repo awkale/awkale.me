@@ -1,12 +1,12 @@
 # BSO Archive → Contentful
 
-Imports `Wikipedia BSO Archive.xlsx` (repo root) into the Contentful space
-`3iiyvj5u5c9h`, environment `master`.
+Parses `Wikipedia BSO Archive.xlsx` (repo root) into a baseline graph and reconciles it
+against the Contentful space `3iiyvj5u5c9h`, environment `master`.
 
-Three steps: parse the spreadsheet into a normalized entity graph, push that
-graph to the Contentful Management API, then archive whatever the push
-superseded — the importer never deletes, so the third step is not optional
-after a merge.
+**The sheet is not an input.** Contentful is the source of truth for the archive
+([ADR-0015](../../docs/adr/0015-contentful-is-the-source-of-truth.md)). Two steps: parse the
+spreadsheet into a normalized entity graph, then *report* how the space differs from it.
+Nothing writes the graph into the space; the importer's write path was deleted under AWK-58.
 
 Schema is a separate concern with **two** scripts of its own — see below. One
 appends fields to existing archive types, one creates whole types. They are
@@ -202,7 +202,7 @@ the type has no remaining reader once this runs, but does not say to delete it,
 and the 25-value vocabulary lives in `archive-schema.json` now. Deleting a type
 and 17 entries is a bigger one-way door and buys nothing but tidiness.
 
-~~**`import_to_contentful.py` still writes `work.genre`**, and `parse_archive.py`
+~~**`import_to_contentful.py` (retired into `reconcile_archive.py`, AWK-58) still writes `work.genre`**, and `parse_archive.py`
 still derives one per Work. Once the field is gone a re-import PUTs an unknown
 field and fails.~~ **Repaired under AWK-78 on 2026-09-06.** Neither script knows
 the field now: the parser derives no genre, so a regenerated `bso-graph.json`
@@ -455,7 +455,7 @@ Ran on 2026-08-15: 127 concerts written and published, 121 `true` against 6
 
 ### Dry run is the default here, unlike every other script
 
-`import_to_contentful.py` and `archive_orphans.py` write unless told otherwise.
+`archive_orphans.py` writes unless told otherwise.
 This one reports unless told to `--apply`, because participation is **destructive
 to the sitemap**: a stray `attended: false` does not annotate a page, it deletes
 one, and after the apex cutover it 404s a live URL.
@@ -883,19 +883,8 @@ item carries a Credit with no soloist link.
 python3 -m venv /tmp/bso && /tmp/bso/bin/pip install -q openpyxl
 /tmp/bso/bin/python scripts/contentful/parse_archive.py "Wikipedia BSO Archive.xlsx"
 
-# 2. review what would change -- writes nothing
-python3 scripts/contentful/import_to_contentful.py --dry-run
-
-# 3. create/update entries as DRAFTS
-python3 scripts/contentful/import_to_contentful.py
-
-# 4. publish (separate on purpose -- unpublishing thousands of entries is painful)
-python3 scripts/contentful/import_to_contentful.py --publish
-
-# 5. sweep up anything the re-import stranded -- writes nothing without the
-#    second form, and refuses outright if a concert still links to it
-python3 scripts/contentful/archive_orphans.py --dry-run
-python3 scripts/contentful/archive_orphans.py
+# 2. reconcile the graph against the space -- READ-ONLY, cannot write (ADR-0015)
+python3 scripts/contentful/reconcile_archive.py
 ```
 
 Step 1 needs `openpyxl`. Steps 2–5 are stdlib only.
@@ -944,26 +933,26 @@ rotate it.
 Space and environment can be overridden with `CONTENTFUL_SPACE_ID` and
 `CONTENTFUL_ENVIRONMENT_ID`.
 
-## Safety properties
+## Reconciliation, not import (AWK-58, ADR-0015)
 
-* **Idempotent.** Entry ids are derived from the content, so re-running updates
-  in place rather than duplicating. `import-state.json` also lets an
-  interrupted run resume.
-* **Existing entries are matched, not duplicated.** Composers, soloists and
-  conductors match on a name key that ignores accents and nobiliary particles,
-  so the sheet's `van Beethoven, Ludwig` resolves to an existing `Beethoven`.
-  Works match on (composer, title); concerts on date.
-* **Never overwrites a non-empty field.** Values are only written where the
-  existing field is empty, so hand-curated data (movement lists, composer
-  birth/death dates) survives a re-import. Where the sheet disagrees with a
-  populated field, the existing value wins and the difference is printed under
-  `CONFLICTS`.
-  The one deliberate exception is `concert.program`, listed in `OVERRIDE`.
-* **Drafts first.** Publishing is a separate flag, and runs in dependency order
-  so links always resolve.
-* **It never deletes or unlinks.** Anything a re-import supersedes is left in
-  place rather than removed, which is what makes the import safe to re-run and
-  why `archive_orphans.py` exists as a separate, deliberate second step.
+`reconcile_archive.py` is the former importer with its write path deleted. The space is
+the source of truth and the sheet is a frozen baseline: the importer could only ever push
+stale data into a space that is ahead of it, so it is gone, along with `import-state.json`.
+**The 26 arranger-contaminated Composers it reports are expected divergence, not a to-do.**
+
+* **It cannot write.** GET requests only, no write flag, and an unrecognised flag is refused.
+* **Every difference is named, in one bucket.** Known divergence (an arranger in
+  `firstName`; the verbs are read from `merge-composers.json`), genuinely absent, and
+  matched-but-archived. Entries the space archived are never reported as unchanged.
+* **Conflicts are split.** Expected (hashed vs hand-authored slugs, `Brooklyn` vs
+  `Brooklyn, NY`) is summarised; signal (the sheet's unaccented `Kodaly`, a name filed under
+  its prefix) is printed in full, and anything unrecognised counts as signal.
+* **Exit 0 on any divergence.** Nothing watches it. It still needs the CMA token, because
+  the CDA cannot see archived entries or drafts.
+* **`--existing SNAPSHOT.json --graph FILE`** run it with no token and no network, which is
+  how `reconcile-archive.test.ts` exercises the rules.
+
+`bso-graph.json` is committed so the baseline exists on every clone.
 
 ## Sheet conventions the parser relies on
 
