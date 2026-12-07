@@ -21,12 +21,9 @@ export default function About() {
         <div className="mt-4 flex max-w-[60ch] flex-col gap-4 text-sm leading-relaxed">
           <p>
             I lead UX at dv01, a structured finance data platform within Fitch Solutions. I manage a small product
-            design team and own Waterfall UI, the design system at dv01.
+            design team and own the design system.
           </p>
-          <p>
-            I built Waterfall UI from its early stages. It sits on React Aria Components for accessible behavior, with a
-            token system in the DTCG format, Storybook, Chromatic and Figma Code Connect.
-          </p>
+          <p>I care about making complex financial data clear, and about building quality into how teams work.</p>
         </div>
 
         <h2 className="mt-8 font-display text-lg font-semibold tracking-tight">Where I work</h2>
