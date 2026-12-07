@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 
 import { loadArchive } from '../lib/archive'
+import { featuredProjects } from '../lib/featured'
 import type { Route } from './+types/home'
 
 /**
@@ -17,6 +18,7 @@ export async function loader() {
   const { concerts, projects } = await loadArchive()
 
   return {
+    featured: featuredProjects(projects).map(({ id, slug, title }) => ({ id, slug, title })),
     counts: {
       concerts: concerts.length,
       projects: projects.length,
@@ -25,7 +27,7 @@ export async function loader() {
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { counts } = loaderData
+  const { counts, featured } = loaderData
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
@@ -39,6 +41,24 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <div className="home-title col-span-1">
           <p className="kicker mb-5">Design systems &amp; front-end engineering</p>
           <h1 className="home-name display-caps">Alex Kale</h1>
+          <p className="mt-5 max-w-[48ch] text-lg">
+            I lead UX at dv01 and own its design system.
+            <Link to="/about/" className="mt-1 block w-fit font-bold">
+              About me
+            </Link>
+          </p>
+          {featured.length > 0 && (
+            <nav aria-label="Featured projects" className="mt-5 mb-6">
+              <h2 className="eyebrow">Featured projects</h2>
+              <ul className="mt-1 flex flex-col gap-1 text-lg font-bold">
+                {featured.map((p) => (
+                  <li key={p.id}>
+                    <Link to={`/projects/${p.slug}/`}>{p.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
         <div className="home-right col-start-3 row-start-2">
           <DirRow to="/projects/" path="Projects" desc="Design and development work" n={String(counts.projects)} />
