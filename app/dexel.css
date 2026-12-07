@@ -12,17 +12,16 @@
       cards are pink, orange, cream, teal; the paper was first made to turn through
       them, and Alex turned that off — a moving ground was too much. Only the
       accent (hue-cycle.css) keeps turning, so the one bar of colour is what moves.
-   2. INK, NOT SAND. The neutral ramp (--n-*) is re-aliased onto mixes of paper and
-      ink, so every layer-2 token and every component follows without an edit —
-      the hedge ADR-0004's third layer exists to provide.
+   2. WARM PAPER, GRAY INK. The neutral ramp (--n-*) is re-aliased onto orange steps
+      for surfaces and sand steps for rules and text, so every layer-2 token and
+      every component follows without an edit.
    3. RULES OVER FILLS. Hierarchy comes from weight, case and heavy black lines,
       not from tinted boxes and soft borders.
 
-   Contrast is by construction, not by hope, and does not depend on which scale the
-   accent is on. Ink is Radix sand 12 on orange 2 (about 15:1) and the lightest text
-   on it is ink at 80%. Accent colour is never asked to carry TEXT on paper — step
-   11 reaches only ~3:1 there, so links are ink and the accent shows as a fill
-   behind them on hover.
+   Ink is Radix sand 12 on orange 2 (about 15:1) and the lightest text on it is
+   sand 11. Accent colour is never asked to carry TEXT on paper — step 11 of some
+   wheel scales is under 4.5:1 there, so links are ink and the accent shows as a
+   fill behind them on hover.
 
    prefers-reduced-motion: the accent wheel does not run (hue-cycle.css), so the
    accent is Radix orange, still and legible.
@@ -32,37 +31,23 @@
   --paper: var(--orange-2);
   /* sand-12 self-swaps: near-black in light mode, near-white in dark. */
   --ink: var(--sand-12);
-  /* Text on an accent-9 fill. The same near-black in both modes, because every
-     step 9 on the wheel is the same mid-tone in both — ≥4.7:1 on all eleven, and
-     ≥ 6:1 on all but tomato, crimson and pink. */
-  --on-accent: var(--black-a12);
-  --lift: white 35%;
   --rule: 0.35rem;
 }
 
-.dark {
-  --primary-strong: var(--accent-11);
-  --lift: white 6%;
-}
-
+/* Stock steps only, no blends. Surfaces (1 to 4) are paper; rules and text are gray. */
 :root {
   --n-1: var(--paper);
-  --n-2: color-mix(in oklch, var(--paper), var(--lift));
-  --n-3: color-mix(in oklch, var(--paper), var(--ink) 8%);
-  --n-4: color-mix(in oklch, var(--paper), var(--ink) 13%);
-  --n-6: color-mix(in oklch, var(--paper), var(--ink) 30%);
-  --n-7: color-mix(in oklch, var(--paper), var(--ink) 58%);
-  --n-8: color-mix(in oklch, var(--paper), var(--ink) 78%);
-  --n-11: color-mix(in oklch, var(--paper), var(--ink) 80%);
+  --n-2: var(--orange-1);
+  --n-3: var(--orange-3);
+  --n-4: var(--orange-4);
+  --n-6: var(--sand-6);
+  --n-7: var(--sand-10);
+  --n-8: var(--sand-11);
+  --n-11: var(--sand-11);
   --n-12: var(--ink);
 
-  /* Pulling accent-11 toward ink keeps white labels at ≥5:1 on every scale of the
-     wheel (measured per scale: orange 5.0, tomato 5.5, crimson 5.9, pink 5.8, blue
-     5.3, cyan 5.3, teal 5.1, green 5.2, lime 5.3, yellow 5.1, amber 5.1). */
-  --primary-strong: color-mix(in oklch, var(--accent-11), var(--ink) 14%);
   --link: var(--ink);
   --link-hover: var(--on-accent);
-  --link-visited: color-mix(in oklch, var(--paper), var(--ink) 70%);
   --ring: var(--ink);
   --width-wide: 104rem;
   --space-section: 3.5rem;
@@ -153,11 +138,11 @@ a:focus-visible {
 /* --- the home page is Radix orange 9 ------------------------------------------
    Alex's call: the home page's ground is stock `orange-9` (#f76b15), the same
    orange as the favicon, and every other page stays cream. :has() on the root is
-   how a page-scoped ground reaches html and body without a layout prop; it
-   re-derives --n-* for free because those are mixes of --paper and --ink.
+   how a page-scoped ground reaches html and body without a layout prop. The --n-*
+   ramp is restated, because paper steps would not sit on a solid ground.
 
-   Ink is Radix black-a12 here, in both modes: sand-12 would turn near-white in dark
-   mode, and the ground does not follow the mode on this page. And the accent can no
+   Ink is dark gray here in both modes (--ink-on-solid): sand-12 alone would turn
+   near-white in dark mode, and the ground does not follow the mode on this page. And the accent can no
    longer be a fill — the wheel passes through orange, so a fill would vanish for a
    stretch of the 200s. On this page the accent role is played by ink instead: the
    band, the kicker bar, the nav underline and the hover fill are all ink with
@@ -166,8 +151,14 @@ a:focus-visible {
 :root:has(.home-grid) {
   animation: none;
   --paper: var(--orange-9);
-  --ink: var(--black-a12);
-  --lift: white 18%;
+  --ink: var(--ink-on-solid);
+  --n-2: var(--orange-10);
+  --n-3: var(--orange-10);
+  --n-4: var(--orange-10);
+  --n-6: var(--ink);
+  --n-7: var(--ink);
+  --n-8: var(--ink);
+  --n-11: var(--ink);
   --accent-9: var(--ink);
   --on-accent: var(--orange-9);
 }
@@ -388,17 +379,4 @@ a.dir-row:hover {
   border-block-end: 3px solid var(--ink);
   font-weight: 700;
   color: var(--ink);
-}
-
-/* --- cheatsheets --------------------------------------------------------- */
-/* Shiki's themes were authored against white and near-black. On a ground that
-   cycles through the wheel their greys and pastels fall under 4.5:1 somewhere on
-   it, so each token is pulled toward ink — hue differences survive, the contrast
-   floor does not move. */
-.cheatsheet .shiki span {
-  color: color-mix(in oklch, var(--shiki-light), var(--ink) 60%);
-}
-
-.dark .cheatsheet .shiki span {
-  color: color-mix(in oklch, var(--shiki-dark), var(--ink) 55%);
 }

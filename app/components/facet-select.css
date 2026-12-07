@@ -175,7 +175,7 @@
   border-radius: var(--radius);
   background: var(--popover);
   color: var(--popover-foreground);
-  box-shadow: 0 10px 30px -12px var(--black-a6);
+  box-shadow: 0 10px 30px -12px var(--shadow);
 }
 
 .facet-select-list {
@@ -214,8 +214,7 @@
   --row-bg: var(--muted);
 }
 
-/* --primary-strong, not --primary (see its comment in tokens.css): the row is
-   0.82rem and white on --primary is 3.76:1. */
+/* The filled state: see --primary-strong in tokens.css. */
 .facet-select-option[data-selected] {
   --row-bg: var(--primary-strong);
   --row-text: var(--primary-strong-foreground);
@@ -296,12 +295,10 @@
   outline: none;
 }
 
-/* Mixed from currentColor rather than a literal white. --primary-strong-foreground
-   FLIPS with the mode — white on the rust fill in light, near-black on the peach
-   fill in dark — so a hardcoded white wash reads correctly in one mode and
-   disappears in the other. Following the text colour is right in both. */
+/* A gray alpha step, which self-swaps: it darkens the fill in light and lightens it
+   in dark, away from the dark label in both. */
 .facet-select-tag-remove[data-hovered] {
-  background: color-mix(in srgb, currentColor 22%, transparent);
+  background: var(--sand-a5);
 }
 
 .facet-select-tag-remove[data-focus-visible] {

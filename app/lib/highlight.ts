@@ -1,4 +1,6 @@
-import { codeToHtml } from 'shiki'
+import { codeToHtml, createCssVariablesTheme } from 'shiki'
+
+const theme = createCssVariablesTheme()
 
 /**
  * Build-time syntax highlighting for the cheatsheets.
@@ -7,15 +9,10 @@ import { codeToHtml } from 'shiki'
  * is off), so Shiki and its grammars never reach the client bundle and the pages
  * need no script and no CSP change.
  *
- * Dual themes with `defaultColor: false` make Shiki emit every token colour as
- * `--shiki-light` / `--shiki-dark` custom properties rather than a fixed colour.
- * app.css picks one per mode with a `.dark` rule (scripts/follow-system.ts), so highlighting
- * follows the theme toggle with no flash and no second render.
+ * The CSS-variables theme writes every token colour as a `--shiki-*` variable, and
+ * app.css points those at Radix steps. So highlighting follows light and dark with
+ * no second theme, no flash and no second render.
  */
 export async function highlight(code: string, lang: string): Promise<string> {
-  return codeToHtml(code, {
-    lang,
-    themes: { light: 'github-light', dark: 'github-dark' },
-    defaultColor: false,
-  })
+  return codeToHtml(code, { lang, theme })
 }

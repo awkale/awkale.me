@@ -217,7 +217,7 @@ function ramp(el, scale, aliased) {
     const d = document.createElement('div');
     d.className = 'step' + (aliased.includes(i) ? ' alias' : '');
     d.style.background = `var(--${scale}-${i})`;
-    d.style.color = i >= 9 ? '#fff' : 'var(--foreground)';
+    d.style.color = i >= 9 ? 'var(--sand-1)' : 'var(--foreground)';
     d.textContent = i;
     d.title = `--${scale}-${i}${aliased.includes(i) ? ' (aliased)' : ' (not aliased)'}`;
     el.appendChild(d);

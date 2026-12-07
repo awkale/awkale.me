@@ -214,6 +214,14 @@ missing one because it looks like something depends on it.
 > stock Radix files. The accent theme attribute is `data-accent`, not
 > `data-theme`, and the unused stored `theme` value is gone. What follows is the
 > original reasoning; its rule that React never renders onto `<html>` still holds.
+>
+> **Also 2026-12-07: stock Radix steps only.** Alex ruled out blends, literal
+> colours, pure white and black (including the black and white alpha scales) and
+> Shiki's own themes. Surfaces are orange steps, rules and text are sand steps,
+> text on a solid step 9 is sand 12 in light and sand 1 in dark, and the colour
+> wheel lost tomato, crimson and pink, whose step 9 cannot carry that text at
+> 4.5:1. `scripts/radix-only.test.ts` holds the rule. Colour values and contrast
+> figures later in this record describe what came before.
 
 Modes are `light`, `dark` and `system`, with `system` a real selectable value
 rather than merely an initial condition. `localStorage` carries `theme` and
