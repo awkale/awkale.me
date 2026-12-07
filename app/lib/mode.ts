@@ -1,106 +1,63 @@
 /**
- * Colour mode: light | dark | system, with `system` a real selectable value
- * rather than merely an initial condition.
+ * Colour theme: follow the OS, with one optional override.
  *
- * Forced by ADR-0002's `ssr: false` + `prerender`: every page is built once and
- * served identically, so NOTHING resolves per request. There is no cookie to
- * read and no server to stamp a class. A localStorage-driven theme can only be
- * applied by JS, and unless that JS runs before first paint there is a flash of
- * the wrong theme on every one of ~600 pages.
+ * The stored value is `light`, `dark` or NOTHING, and nothing means "follow the
+ * OS". Nothing is written until the visitor clicks the header toggle, and a click
+ * that lands back on the OS theme removes the value again (AWK-105).
  *
- * Three consequences, each of which is otherwise rediscovered painfully:
+ * CSS does the following by itself: `prefers-color-scheme` picks the colours, and
+ * `<html data-theme>` overrides it (see scripts/follow-system.ts). So JavaScript has
+ * one job before first paint, stamping the override, and one after, changing it.
+ * An OS change needs no listener and never touches storage.
  *
- *   1. React must NEVER render a theme class or data-theme onto <html>. The
- *      inline script owns those attributes exclusively. If React also renders
- *      them, every page logs a hydration mismatch.
- *   2. A mode control cannot know its own state during prerender — the HTML is
- *      identical for all visitors. It renders neutral and syncs on mount, or
- *      reads the class off the DOM. Never from a build-time value.
- *   3. `system` requires a live matchMedia listener that re-stamps when the OS
- *      flips mid-session. A two-state toggle would not need this.
+ * ADR-0002's `ssr: false` + `prerender` means every visitor gets the same HTML.
+ * React must therefore NEVER render `data-theme` onto <html>: the script and
+ * `toggleTheme` own it, and a rendered one would be a hydration mismatch.
  */
 
-export type Mode = 'light' | 'dark' | 'system'
-export type Resolved = 'light' | 'dark'
+export type Theme = 'light' | 'dark'
 
 export const MODE_KEY = 'awk-mode'
-export const THEME_KEY = 'awk-theme'
-export const DEFAULT_THEME = 'orange'
 
 /**
- * Stringified into the document head via dangerouslySetInnerHTML so
- * prerendering inlines it into every page. Must stay small and must stay
- * BLOCKING — no async, no defer, no module.
+ * Inlined into <head> of every prerendered page. Must stay small and BLOCKING (no
+ * async, defer or module), or a stored override flashes the OS theme first.
  *
- * It always writes an explicit light/dark class, which is why the CSS needs
- * only the class selector and never a media query: one selector rather than two
- * overlapping ones.
- *
- * `data-mode` is the STORED mode, and it is what lets the mode control show its
- * own state in the first paint. Consequence 2 above is why it has to come from
- * here: React cannot render the selected segment, so before this attribute
- * existed the control painted three identical unfilled segments on all ~641
- * pages and only grew a highlight once `useEffect` ran. mode-toggle.css keys the
- * selected fill off this, and React Aria's [data-selected] takes over on
- * hydration setting the same values.
- *
- * NOT the same value as the class. The class is the RESOLVED light/dark, because
- * that is what colours the page; this is the raw choice including `system`,
- * because that is what the control has a segment for. Collapsing them would
- * leave `system` unhighlightable.
+ * Only the two real values count. Anything else, including the "system" that the
+ * old three-way control stored, is no override.
  */
 export const themeScript = `
 (function(){
   try {
-    var m = localStorage.getItem("${MODE_KEY}") || "system";
-    var t = localStorage.getItem("${THEME_KEY}") || "${DEFAULT_THEME}";
-    var dark = m === "dark" ||
-      (m === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    var r = document.documentElement;
-    r.classList.add(dark ? "dark" : "light");
-    r.setAttribute("data-theme", t);
-    r.setAttribute("data-mode", m);
-    r.style.colorScheme = dark ? "dark" : "light";
-  } catch (e) {
-    document.documentElement.classList.add("light");
-    document.documentElement.setAttribute("data-theme", "${DEFAULT_THEME}");
-    document.documentElement.setAttribute("data-mode", "system");
-  }
+    var m = localStorage.getItem("${MODE_KEY}");
+    if (m === "light" || m === "dark") document.documentElement.setAttribute("data-theme", m);
+  } catch (e) {}
 })();
 `.trim()
 
-export function getMode(): Mode {
-  if (typeof localStorage === 'undefined') return 'system'
-  const m = localStorage.getItem(MODE_KEY)
-  return m === 'light' || m === 'dark' || m === 'system' ? m : 'system'
-}
+const systemTheme = (): Theme => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 
-export function resolve(mode: Mode): Resolved {
-  if (mode !== 'system') return mode
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
-/** Applies a mode and persists it. The only writer of the class, post-hydration. */
-export function setMode(mode: Mode): void {
-  localStorage.setItem(MODE_KEY, mode)
-  const r = resolve(mode)
+/**
+ * Switches to the theme the visitor is not seeing, and returns it.
+ *
+ * "Seeing" is the override on <html> if there is one, else the OS. Reading the
+ * page rather than storage keeps the button honest when storage is blocked.
+ */
+export function toggleTheme(): Theme {
   const root = document.documentElement
-  root.classList.toggle('dark', r === 'dark')
-  root.classList.toggle('light', r === 'light')
-  // Kept in step with the class, for the same reason the script sets it. Writing
-  // the stored mode rather than the resolved one, so `system` stays `system` here
-  // even as the class flips underneath it — which is exactly what watchSystem
-  // does when the OS changes mid-session.
-  root.setAttribute('data-mode', mode)
-  root.style.colorScheme = r
-}
+  const system = systemTheme()
+  const target: Theme = (root.dataset.theme ?? system) === 'dark' ? 'light' : 'dark'
+  const override = target === system ? null : target
 
-/** Re-stamps when the OS flips while `system` is selected. Returns a cleanup. */
-export function watchSystem(): () => void {
-  const mql = window.matchMedia('(prefers-color-scheme: dark)')
-  const onChange = () => {
-    if (getMode() === 'system') setMode('system')
+  if (override) root.dataset.theme = override
+  else delete root.dataset.theme
+
+  try {
+    if (override) localStorage.setItem(MODE_KEY, override)
+    else localStorage.removeItem(MODE_KEY)
+  } catch {
+    // Storage blocked: the choice lasts for this page only.
   }
-  mql.addEventListener('change', onChange)
-  return () => mql.removeEventListener('change', onChange)
+
+  return target
 }

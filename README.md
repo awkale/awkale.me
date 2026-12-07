@@ -38,7 +38,7 @@ app/
   tokens.css      ← THE FILE YOU DESIGN IN. Plain CSS, no build step.
   app.css            Tailwind entry: layer 3 binding, @font-face, base.
   root.tsx           The blocking inline theme script lives here.
-  lib/mode.ts        light | dark | system. Read the comments before touching.
+  lib/mode.ts        Follows the OS, with one stored override. Read the comments first.
   components/        site-header, mode-toggle
   routes/            home · projects · project · concerts · concert · work · composers
   data/sample.ts     Placeholder. Delete when the CDA is wired.

@@ -26,6 +26,8 @@
    alternatives: slate · gray · mauve · olive · sage.                        */
 @import '@radix-ui/colors/sand.css';
 @import '@radix-ui/colors/sand-dark.css';
+@import '@radix-ui/colors/sand-alpha.css';
+@import '@radix-ui/colors/sand-dark-alpha.css';
 
 /* A red scale, solely so shadcn's `--destructive` has somewhere honest to point.
    Nothing on this site destroys anything yet, but React Aria's Button ships a
@@ -36,16 +38,11 @@
 /* ACCENT: stock Radix only. `orange` is the default; the rest are the scales the
    colour wheel (hue-cycle.css) steps through. Every one is a Radix scale at its
    own values — nothing on this site is a bespoke colour. They were picked for one
-   property: ink (black-a12) on step 9 clears 4.5:1, which rules out plum, purple,
-   violet, iris and indigo. Each pair self-swaps under .dark, like sand above. */
+   property: dark gray (--ink-on-solid below) on step 9 clears 4.5:1, which rules
+   out tomato, crimson, pink, plum, purple, violet, iris and indigo. Each pair
+   self-swaps under .dark, like sand above. */
 @import '@radix-ui/colors/orange.css';
 @import '@radix-ui/colors/orange-dark.css';
-@import '@radix-ui/colors/tomato.css';
-@import '@radix-ui/colors/tomato-dark.css';
-@import '@radix-ui/colors/crimson.css';
-@import '@radix-ui/colors/crimson-dark.css';
-@import '@radix-ui/colors/pink.css';
-@import '@radix-ui/colors/pink-dark.css';
 @import '@radix-ui/colors/blue.css';
 @import '@radix-ui/colors/blue-dark.css';
 @import '@radix-ui/colors/cyan.css';
@@ -61,15 +58,18 @@
 @import '@radix-ui/colors/amber.css';
 @import '@radix-ui/colors/amber-dark.css';
 
-/* The fixed ink/orange ground of the home page (black-a12).
-   Alpha scales are the one Radix scale whose value does not change with the mode. */
-@import '@radix-ui/colors/black-alpha.css';
+/* Cheat sheet code only (app.css): their step 11 is text, not a fill. */
+@import '@radix-ui/colors/crimson.css';
+@import '@radix-ui/colors/crimson-dark.css';
+@import '@radix-ui/colors/violet.css';
+@import '@radix-ui/colors/violet-dark.css';
 /* preview/tokens.html cannot resolve a bare package specifier, so it declares its
    own CDN copies of whichever pair is active here. Swap the scale in BOTH places
    or the specimen silently shows the old neutral. */
 
 /* A theme is which Radix scale fills the accent role — nothing more. A second
-   theme is another [data-theme] block of exactly these lines. The wheel in
+   theme is a [data-accent] block of exactly these lines. (`data-theme` is the
+   light/dark override, AWK-105.) On :root so it holds without JavaScript. The wheel in
    hue-cycle.css animates these same five variables. Step roles, fixed by Radix:
 
      1  app background        7  border / focus ring
@@ -78,7 +78,7 @@
      4  hover component      10  hover solid
      5  active component     11  low-contrast text
      6  subtle border        12  high-contrast text                          */
-[data-theme='orange'] {
+:root {
   --accent-8: var(--orange-8);
   --accent-9: var(--orange-9);
   --accent-10: var(--orange-10);
@@ -99,6 +99,35 @@
   --n-12: var(--sand-12);
 }
 
+/* --- light and dark ------------------------------------------------------- */
+/* Follow the OS unless the visitor chose otherwise, so native controls and
+   scrollbars match too. The colours themselves swap under the `.dark` rules, which
+   scripts/follow-system.ts turns into the same two conditions. */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Dark gray in BOTH modes, for text on a solid step 9, which is the same colour in
+   both. No single Radix variable stays dark, because the scales self-swap: it is
+   sand 12 in light and sand 1 in dark. No pure black anywhere. */
+:root {
+  --ink-on-solid: var(--sand-12);
+  --on-accent: var(--ink-on-solid);
+}
+
+.dark {
+  --ink-on-solid: var(--sand-1);
+  --shadow: var(--sand-1);
+}
+
 /* --- layer 2: semantic contract ------------------------------------------- */
 /* Authored ONCE. Both modes fall out of layer 1's self-swapping above. */
 :root {
@@ -117,22 +146,14 @@
   --ring: var(--accent-8);
   --primary: var(--accent-9);
   --primary-hover: var(--accent-10);
-  --primary-foreground: #fff;
+  --primary-foreground: var(--on-accent);
 
-  /* A SOLID FILL THAT CARRIES SMALL TEXT ACCESSIBLY, which --primary does not:
-     white on step 9 is 3.76:1, and no text colour clears 4.5:1 against it (dark
-     text reaches only 4.34). Step 11 is nominally the low-contrast TEXT role, and
-     using it as a fill is deliberately off-role — it is simply the step on this
-     ramp where a filled control's label passes. Step 12 continues in the same
-     direction for hover, in BOTH modes.
-
-     Reach for these on any filled control whose label is below ~14px, which today
-     is all of them: the mode toggle's segments, and facet-select's selected rows,
-     tags and count badge. --primary stays correct for a large fill, and for one
-     genuinely carrying no text. */
-  --primary-strong: var(--accent-11);
-  --primary-strong-hover: var(--accent-12);
-  --primary-strong-foreground: #fff;
+  /* The filled state of a control with a small label: facet-select's selected
+     rows, tags and count badge, and the view menu's count. Step 9 with dark gray
+     text, which clears 4.5:1 on every scale of the wheel. */
+  --primary-strong: var(--accent-9);
+  --primary-strong-hover: var(--accent-10);
+  --primary-strong-foreground: var(--on-accent);
   --muted-foreground: var(--n-11);
   --foreground: var(--n-12);
 
@@ -155,8 +176,8 @@
   --accent: var(--n-4);
   --accent-foreground: var(--n-12);
   --input: var(--n-7);
-  --destructive: var(--red-9);
-  --destructive-foreground: #fff;
+  --destructive: var(--red-11);
+  --destructive-foreground: var(--sand-1);
 
   /* --- extensions: NOT part of shadcn's contract ---------------------------
      ADR-0004 is the authority on this distinction. These are the tokens you
@@ -177,6 +198,8 @@
      Seeded greyed, which reads most clearly down a 147-entry index.
      Alternatives:  var(--accent-10) subtle  ·  var(--accent-12) deepened   */
   --link-visited: var(--n-11);
+
+  --shadow: var(--sand-a7);
 
   /* ← YOURS. --measure is the reading column for long-form prose; typeset sets
      no max-width of its own. --width-wide gives imageGroup's fullWidth layout
@@ -221,34 +244,6 @@
   --eyebrow-tracking: 0.12em;
   --kicker-size: 0.72rem;
   --kicker-tracking: 0.14em;
-}
-
-/* --- the ONE exception to "layer 2 is authored once" ----------------------- */
-/* Everything above works in both modes because layer 1 self-swaps. This does not,
-   and the reason is structural rather than a value someone got wrong.
-
-   The accent ramp INVERTS: --accent-11 is a deep rust (#c03d00) under :root and a
-   bright peach (#ff9973) under .dark. As a fill that is the correct colour in both
-   modes — but the text that sits on it cannot be. White reads 5.37:1 on the rust
-   and 2.09:1 on the peach. So the polarity of text-on-solid has to flip when the
-   ramp does, which no amount of self-swapping in layer 1 can express: the ramp has
-   no step that is "dark in light mode and light in dark mode".
-
-   Radix solves this by shipping a separate `--<scale>-contrast` per scale. This is
-   that, for the one fill we use it on. If a second such fill appears, it belongs
-   here beside this one rather than as a literal in a component.
-
-   NOT a licence to put ordinary colour decisions in a .dark block. The test is
-   whether the token's ROLE inverts with the ramp, not whether dark mode wants
-   something prettier. */
-/* --n-1, not --n-12. The NEUTRAL ramp self-swaps too, so --n-12 (which is
-   --foreground) is the light end here and lands at 1.80:1 on the peach. What is
-   wanted is the dark end of the neutral ramp, which under .dark is step 1. It is
-   nominally the app-background role, and reading it as text is the same kind of
-   off-role use as the fill above — an inverted pill's label is the page's own
-   ground colour. 9.05:1, and 14.12:1 on the hover step. */
-.dark {
-  --primary-strong-foreground: var(--n-1);
 }
 
 /* --- typeset presets ------------------------------------------------------ */

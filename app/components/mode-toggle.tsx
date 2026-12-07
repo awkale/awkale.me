@@ -1,69 +1,67 @@
-import { useEffect, useState } from 'react'
-import { RadioGroup, RadioField, RadioButton } from 'react-aria-components'
+import { useState } from 'react'
+import { Button } from 'react-aria-components'
 
-import { getMode, setMode, watchSystem, type Mode } from '../lib/mode'
-
-const MODES: Mode[] = ['light', 'dark', 'system']
+import { toggleTheme } from '../lib/mode'
 
 /**
- * A three-way colour-mode control, built on React Aria's `RadioGroup`.
+ * The header's theme toggle: one button that offers the theme you are not seeing
+ * (AWK-105). It stays a button, not a switch: its name states the action.
  *
- * A segmented control IS a radio group semantically — one value from a mutually
- * exclusive set — which buys real keyboard behaviour: a single tab stop for the
- * group, arrow keys between options, correct `radiogroup`/`radio` roles. An earlier
- * hand-rolled version used three `<button aria-pressed>` in a `role="group"`, which
- * is a weaker and different contract: three tab stops, no arrow keys, and
- * `aria-pressed` describing independent toggles rather than a single choice.
+ * BOTH directions are rendered and mode-toggle.css shows one. The prerendered
+ * HTML is the same for every visitor, so React cannot know which applies, while
+ * CSS knows at first paint and keeps up with the OS without a listener. The
+ * hidden one is `display: none`, which also drops it from the accessible name.
  *
- * `RadioButton`, not `Radio`: React Aria deprecated `Radio` in favour of
- * `RadioField` + `RadioButton`. `RadioField` pairs a control with a label and
- * description, which a segmented control does not want — the segment *is* the label.
- *
- * Styling lives in mode-toggle.css, keyed on the `data-*` attributes React Aria
- * sets. Nothing here carries visual classes.
- *
- * ADR-0004's landmine is why `value` starts null: with `ssr: false` the prerendered
- * HTML is identical for every visitor, so this control cannot know its own state at
- * build time. It renders unselected and syncs on mount. Reading the stored mode
- * during render would produce a hydration mismatch on all ~600 pages.
+ * The icon is the theme a click will apply: moon in light, sun in dark.
  */
 export function ModeToggle() {
-  const [mode, setLocal] = useState<Mode | null>(null)
+  const [announcement, setAnnouncement] = useState({ text: '', press: 0 })
 
-  useEffect(() => {
-    setLocal(getMode())
-    return watchSystem()
-  }, [])
+  const press = () => {
+    const text = toggleTheme() === 'dark' ? 'Dark theme on' : 'Light theme on'
+    setAnnouncement((last) => ({ text, press: last.press + 1 }))
+  }
 
   return (
-    <RadioGroup
-      aria-label="Colour mode"
-      value={mode}
-      onChange={(next) => {
-        setMode(next as Mode)
-        setLocal(next as Mode)
-      }}
-      className="mode-toggle"
-    >
-      {MODES.map((m) => (
-        /* RadioField owns the value; RadioButton owns the interaction states and
-           is the thing you see. Only RadioButton gets [data-hovered],
-           [data-pressed] and [data-focus-visible] — RadioField exposes just
-           [data-selected] and validity — so all styling keys off the button.
-           The field is display:contents so the segment stays a flex child. */
-        <RadioField key={m} value={m} className="mode-toggle-field">
-          {/* The per-value class is what lets the control show its own state in the
-              FIRST PAINT, before this component has run at all: the blocking theme
-              script stamps data-mode on <html>, and mode-toggle.css pairs the two.
-              Constant at build time and identical for every visitor, so it costs no
-              hydration mismatch — which reading the stored mode here would.
+    <>
+      <Button className="mode-toggle" onPress={press}>
+        <span className="mode-toggle-to-dark">
+          <Icon>
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+          </Icon>
+          <span className="sr-only">Switch to dark theme</span>
+        </span>
+        <span className="mode-toggle-to-light">
+          <Icon>
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+          </Icon>
+          <span className="sr-only">Switch to light theme</span>
+        </span>
+      </Button>
 
-              A class rather than a data-* prop because React Aria's filterDOMProps
-              is not guaranteed to forward arbitrary data attributes through
-              RadioButton, while className is a documented prop. */}
-          <RadioButton className={`mode-toggle-segment mode-toggle-${m}`}>{m}</RadioButton>
-        </RadioField>
-      ))}
-    </RadioGroup>
+      {/* In the page before it has anything to say, or the first change is not announced.
+          The key makes each press a new node, so repeated words are spoken again. */}
+      <span role="status" className="sr-only">
+        <span key={announcement.press}>{announcement.text}</span>
+      </span>
+    </>
+  )
+}
+
+function Icon({ children }: { children: React.ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.25"
+      strokeLinecap="square"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
   )
 }

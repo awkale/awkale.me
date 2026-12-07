@@ -19,6 +19,9 @@
    from React Aria for free. */
 @import 'tailwindcss';
 
+/* The cheat sheets are text to show, not markup: do not generate classes from them. */
+@source not './content';
+
 @import './typeset.css';
 
 /* tokens.css comes LAST of the package imports on purpose: it must win over
@@ -45,10 +48,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Tailwind's own palette is not Radix, so none of it exists here. */
+@theme {
+  --color-*: initial;
+}
+
 /* --- layer 3: Tailwind binding -------------------------------------------- */
 /* @theme inline so the utilities resolve to the live custom properties rather
    than baking a snapshot of their values — which is what makes a mode flip and
-   a [data-theme] swap work at all. */
+   a [data-accent] swap work at all. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -140,6 +148,11 @@
     color: var(--link-visited);
   }
 
+  /* Preflight's placeholder is a blend of the text colour. */
+  ::placeholder {
+    color: var(--muted-foreground);
+  }
+
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
@@ -180,19 +193,26 @@
   }
 }
 
-/* Cheatsheet syntax highlighting (lib/highlight.ts). Shiki writes each token's
-   colour as --shiki-light / --shiki-dark; the site's own `.dark` class picks one,
-   so it follows the theme toggle. The background is the page's, not the theme's. */
+/* Cheatsheet syntax highlighting (lib/highlight.ts). Shiki writes each token as one
+   of these variables, and each is a Radix step that self-swaps with the theme.
+   Step 11 where it clears 4.5:1 on the paper, step 12 for blue and orange. The
+   background is the page's. */
+.cheatsheet {
+  --shiki-background: transparent;
+  --shiki-foreground: var(--sand-12);
+  --shiki-token-comment: var(--sand-11);
+  --shiki-token-punctuation: var(--sand-11);
+  --shiki-token-keyword: var(--red-11);
+  --shiki-token-function: var(--violet-11);
+  --shiki-token-constant: var(--crimson-11);
+  --shiki-token-parameter: var(--orange-12);
+  --shiki-token-string: var(--blue-12);
+  --shiki-token-string-expression: var(--blue-12);
+  --shiki-token-link: var(--blue-12);
+}
 .cheatsheet pre {
   overflow-x: auto;
-  background: transparent;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: var(--text-sm, 0.875rem);
   line-height: 1.6;
-}
-.cheatsheet .shiki span {
-  color: var(--shiki-light);
-}
-.dark .cheatsheet .shiki span {
-  color: var(--shiki-dark);
 }

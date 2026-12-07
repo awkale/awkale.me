@@ -77,11 +77,12 @@
 }
 
 .column-select-option[data-selected] .column-select-box {
-  border-color: var(--primary-strong);
+  border-color: var(--foreground);
 }
 
 .column-select-option[data-selected] .column-select-box::after {
-  background: var(--primary-strong);
+  /* Ink: this mark sits straight on the paper, where lime or yellow 9 would vanish. */
+  background: var(--foreground);
 }
 
 .column-select-button[data-hovered] .column-select-box {

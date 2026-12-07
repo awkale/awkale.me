@@ -1,120 +1,66 @@
 /* ===========================================================================
-   mode-toggle — a segmented three-way colour-mode control.
+   mode-toggle — the header's one-button theme toggle (AWK-105).
    ---------------------------------------------------------------------------
-   Follows waterfall-ui's convention: a semantic class consumes local component
-   variables, and data attributes SET those variables. State comes from React
-   Aria's own attributes, so nothing here needs a JS-driven class.
+   Same convention as facet-select and site-search: a semantic class consumes
+   local component variables, and React Aria's data attributes SET them.
 
-   Attributes React Aria puts on RadioButton, and what they mean here:
-     [data-selected]        this is the active mode
-     [data-hovered]         pointer over it (RAC's, not :hover — it excludes
-                            touch and respects disabled)
-     [data-focus-visible]   keyboard focus specifically
-     [data-disabled]        unused today, styled so it cannot look active
+   The `.dark` selectors below do not match a class. scripts/follow-system.ts rewrites
+   them to "the OS is dark, or the visitor chose dark".
    =========================================================================== */
 
 .mode-toggle {
-  display: flex;
-  overflow: hidden;
+  --toggle-bg: transparent;
+
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-}
-
-/* RadioField is a wrapper div carrying the value. Removed from the box tree so the
-   segments themselves are the flex children of .mode-toggle. */
-.mode-toggle-field {
-  display: contents;
-}
-
-.mode-toggle-segment {
-  /* Local vars, with the resting values. Every state below only remaps these. */
-  --seg-bg: transparent;
-  --seg-text: var(--muted-foreground);
-
-  padding: 0.3rem 0.6rem;
-  border: 0;
-  border-left: 1px solid var(--border-subtle);
-  background: var(--seg-bg);
-  color: var(--seg-text);
-  font: inherit;
-  font-size: 0.74rem;
-  text-transform: capitalize;
+  background: var(--toggle-bg);
+  color: var(--foreground);
   cursor: pointer;
   outline: none;
-  /* RadioButton renders a <label>, so the text is not selectable-draggable. */
-  user-select: none;
 }
 
-.mode-toggle-segment:first-child {
-  border-left: 0;
+.mode-toggle[data-hovered] {
+  --toggle-bg: var(--muted);
 }
 
-.mode-toggle-segment[data-hovered] {
-  --seg-bg: var(--muted);
-  --seg-text: var(--foreground);
+.mode-toggle[data-pressed] {
+  --toggle-bg: var(--muted-hover);
 }
 
-/* THE FIRST-PAINT HIGHLIGHT, and the reason it is a plain attribute pair rather
-   than anything React drives: this component renders `value={null}` at build time
-   (see its comment, and mode.ts consequence 2), so the prerendered HTML of all
-   ~641 pages carries no [data-selected] at all. Before this rule the control
-   painted three identical unfilled segments and only grew a highlight once
-   `useEffect` ran — the active mode had no indicator whatsoever in the interim.
-
-   <html data-mode> comes from the blocking theme script; the per-value class comes
-   from the component. Neither is per-visitor at build time, so neither can
-   mismatch.
-
-   POSITION IS LOAD-BEARING. At (0,2,0) this must sit AFTER [data-hovered] (also
-   (0,2,0)) so the first-paint fill survives the pointer crossing it, and BEFORE
-   [data-selected][data-hovered] ((0,3,0)) so hover still wins once hydrated.
-   Moving it above [data-hovered] or below the hover restatement breaks one of
-   those. The values match [data-selected] exactly, so the handoff on hydration is
-   invisible. */
-[data-mode='light'] .mode-toggle-light,
-[data-mode='dark'] .mode-toggle-dark,
-[data-mode='system'] .mode-toggle-system {
-  --seg-bg: var(--primary-strong);
-  --seg-text: var(--primary-strong-foreground);
-}
-
-/* --primary-strong, NOT --primary. The segment's label is 0.74rem — 11.8px, well
-   inside WCAG's normal-text bar of 4.5:1 — and white on --primary (step 9) is
-   3.76:1. Dark text on it is no better at 4.34, so the fill itself had to move;
-   see the token's comment for the ramp arithmetic. 5.37:1 light, 7.81:1 dark. */
-.mode-toggle-segment[data-selected] {
-  --seg-bg: var(--primary-strong);
-  --seg-text: var(--primary-strong-foreground);
-}
-
-/* Selected wins over hovered, so restate it after. Without this the active
-   segment loses its fill the moment the pointer crosses it.
-
-   Step 12 rather than the -hover of --primary: it continues the same direction the
-   ramp is already going in each mode — darker in light, lighter in dark — so hover
-   deepens the fill instead of undoing it, and the label still clears 12:1 both ways. */
-.mode-toggle-segment[data-selected][data-hovered] {
-  --seg-bg: var(--primary-strong-hover);
-  --seg-text: var(--primary-strong-foreground);
-}
-
-.mode-toggle-segment[data-focus-visible] {
+.mode-toggle[data-focus-visible] {
   outline: 2px solid var(--ring);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
-.mode-toggle-segment[data-disabled] {
-  --seg-text: var(--border);
-  cursor: not-allowed;
+/* Which direction is offered. Only one is ever displayed, so only one label is
+   in the accessible name. */
+.mode-toggle-to-light {
+  display: none;
 }
 
-/* Before hydration no segment is selected — see the component's comment on why
-   that is deliberate. Keep the control the same height so nothing shifts when the
-   inline theme script's choice is reflected on mount. */
+.dark .mode-toggle-to-light {
+  display: block;
+}
+
+.dark .mode-toggle-to-dark {
+  display: none;
+}
+
+/* Without JavaScript the page still follows the OS, but a button that does
+   nothing is worse than no button. */
+@media (scripting: none) {
+  .mode-toggle {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .mode-toggle-segment {
-    transition:
-      background-color 0.12s ease,
-      color 0.12s ease;
+  .mode-toggle {
+    transition: background-color 0.12s ease;
   }
 }

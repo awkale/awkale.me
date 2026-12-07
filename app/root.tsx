@@ -27,14 +27,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <link rel="canonical" href={`https://awkale.me${pathname}`} />
 
         {/*
-          Blocking, inline, first. ADR-0004: every page depends on this — without
-          it the site flashes the wrong theme on all ~600 pages. It is not an
-          enhancement that can be dropped, and anything editing this <head> must
-          preserve it.
+          Blocking, inline, first. ADR-0004: it stamps a visitor's stored theme
+          choice before first paint — without it a page whose choice differs from
+          the OS flashes. Anything editing this <head> must preserve it.
 
-          NOTE the deliberate absence of className / data-theme on <html> above.
-          This script owns those attributes; if React also renders them, every
-          page logs a hydration mismatch.
+          NOTE the deliberate absence of data-theme on <html> above. This script
+          and the header toggle own it; if React also renders it, every page logs
+          a hydration mismatch.
         */}
         {/*
           oxlint's react/no-danger is correct in general and wrong here: the

@@ -204,6 +204,25 @@ missing one because it looks like something depends on it.
 
 ## Colour modes are three-state, applied before paint
 
+> **Amended 2026-12-07 (AWK-105).** The preference still has three states, but
+> "system" is now the ABSENCE of a stored value, and the control is a two-state
+> button that offers the theme the visitor is not seeing. A click back to the OS
+> theme removes the value. CSS follows the OS by itself, so there is no `.dark`
+> or `.light` class on `<html>` and no `matchMedia` listener: the script only
+> stamps a stored choice as `data-theme`. `.dark` in the stylesheets is now a
+> marker that `scripts/follow-system.ts` rewrites at build time, which keeps the
+> stock Radix files. The accent theme attribute is `data-accent`, not
+> `data-theme`, and the unused stored `theme` value is gone. What follows is the
+> original reasoning; its rule that React never renders onto `<html>` still holds.
+>
+> **Also 2026-12-07: stock Radix steps only.** Alex ruled out blends, literal
+> colours, pure white and black (including the black and white alpha scales) and
+> Shiki's own themes. Surfaces are orange steps, rules and text are sand steps,
+> text on a solid step 9 is sand 12 in light and sand 1 in dark, and the colour
+> wheel lost tomato, crimson and pink, whose step 9 cannot carry that text at
+> 4.5:1. `scripts/radix-only.test.ts` holds the rule. Colour values and contrast
+> figures later in this record describe what came before.
+
 Modes are `light`, `dark` and `system`, with `system` a real selectable value
 rather than merely an initial condition. `localStorage` carries `theme` and
 `mode` as two values.
@@ -482,7 +501,7 @@ wanted because the archive is a tool whose author benefits from seeing which
 composers he has already opened. Any direction that tries to carry the
 distinction by weight, underline or marker will silently fail.
 
-**Adding a theme means one block, not two.** The `[data-theme]` remapping of
+**Adding a theme means one block, not two.** The `[data-accent]` remapping of
 `--accent-*` is the only place a new theme is authored; light and dark fall out
 of Radix. This is the payoff for the third layer and should be preserved — a
 theme that reaches past `--accent-*` into semantic tokens directly defeats it.

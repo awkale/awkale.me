@@ -75,8 +75,7 @@
   height: 1.1rem;
   padding: 0 0.25rem;
   border-radius: 999px;
-  /* --primary-strong: the count is 0.68rem, and white on --primary is 3.76:1.
-     Being duplicated into the trigger's aria-label does NOT make it decorative —
+  /* --primary-strong: the count is 0.68rem, so it needs the checked fill. Being duplicated into the trigger's aria-label does NOT make it decorative —
      a sighted reader with low vision reads this glyph, not the label. */
   background: var(--primary-strong);
   color: var(--primary-strong-foreground);
@@ -90,7 +89,7 @@
   border-radius: var(--radius);
   background: var(--popover);
   color: var(--popover-foreground);
-  box-shadow: 0 10px 30px -12px var(--black-a6);
+  box-shadow: 0 10px 30px -12px var(--shadow);
 }
 
 .view-menu-dialog {

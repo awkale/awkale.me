@@ -43,7 +43,7 @@ import { loadSearchIndex } from '../lib/search-index'
  *    With `ssr: false` the prerendered HTML is identical for every visitor, so
  *    state that differs per visitor has to arrive after hydration. An empty
  *    index is the same on the server and the client, so there is nothing to
- *    mismatch — the same reason ModeToggle starts at `null`.
+ *    mismatch.
  *
  * Styling is in site-search.css, keyed on React Aria's data attributes. Nothing
  * here carries visual classes, per ADR-0004.

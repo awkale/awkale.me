@@ -3,20 +3,21 @@
    stock Radix colours only.
    ---------------------------------------------------------------------------
    The old site cycled its background through the whole wheel over 200s. This
-   steps the ACCENT through 11 Radix scales instead — orange, tomato, crimson, pink, blue, cyan, teal, green, lime, yellow, amber — each one
+   steps the ACCENT through 8 Radix scales instead — orange, blue, cyan, teal, green, lime, yellow, amber — each one
    whole, steps 8–12 together, so every contrast ratio a scale was designed for
    holds at every point in the cycle. The scales self-swap under .dark, so the same
    keyframes serve both modes.
 
-   Purple, violet, iris, indigo and plum are left out on purpose: ink on their step
-   9 is under 4.5:1 (3.6–4.1), and step 9 is the fill that carries a label.
+   Tomato, crimson, pink, purple, violet, iris, indigo and plum are left out on
+   purpose: dark gray on their step 9 is under 4.5:1 in light mode, and step 9 is
+   the fill that carries a label.
 
    Discrete, not blended: a custom property with no registered type flips at the
-   midpoint between stops. ~18s a colour is slow enough that nobody would see a
-   blend anyway, and it means the page is re-styled 11 times in 200s, not 400.
+   midpoint between stops. 25s a colour is slow enough that nobody would see a
+   blend anyway, and it means the page is re-styled 8 times in 200s, not 400.
 
    prefers-reduced-motion: the animation is not applied and the accent stays
-   orange (the [data-theme='orange'] block in tokens.css).
+   orange (the accent block in tokens.css).
    =========================================================================== */
 @keyframes accent-wheel {
   0% {
@@ -26,70 +27,49 @@
     --accent-11: var(--orange-11);
     --accent-12: var(--orange-12);
   }
-  9.091% {
-    --accent-8: var(--tomato-8);
-    --accent-9: var(--tomato-9);
-    --accent-10: var(--tomato-10);
-    --accent-11: var(--tomato-11);
-    --accent-12: var(--tomato-12);
-  }
-  18.182% {
-    --accent-8: var(--crimson-8);
-    --accent-9: var(--crimson-9);
-    --accent-10: var(--crimson-10);
-    --accent-11: var(--crimson-11);
-    --accent-12: var(--crimson-12);
-  }
-  27.273% {
-    --accent-8: var(--pink-8);
-    --accent-9: var(--pink-9);
-    --accent-10: var(--pink-10);
-    --accent-11: var(--pink-11);
-    --accent-12: var(--pink-12);
-  }
-  36.364% {
+  12.5% {
     --accent-8: var(--blue-8);
     --accent-9: var(--blue-9);
     --accent-10: var(--blue-10);
     --accent-11: var(--blue-11);
     --accent-12: var(--blue-12);
   }
-  45.455% {
+  25% {
     --accent-8: var(--cyan-8);
     --accent-9: var(--cyan-9);
     --accent-10: var(--cyan-10);
     --accent-11: var(--cyan-11);
     --accent-12: var(--cyan-12);
   }
-  54.545% {
+  37.5% {
     --accent-8: var(--teal-8);
     --accent-9: var(--teal-9);
     --accent-10: var(--teal-10);
     --accent-11: var(--teal-11);
     --accent-12: var(--teal-12);
   }
-  63.636% {
+  50% {
     --accent-8: var(--green-8);
     --accent-9: var(--green-9);
     --accent-10: var(--green-10);
     --accent-11: var(--green-11);
     --accent-12: var(--green-12);
   }
-  72.727% {
+  62.5% {
     --accent-8: var(--lime-8);
     --accent-9: var(--lime-9);
     --accent-10: var(--lime-10);
     --accent-11: var(--lime-11);
     --accent-12: var(--lime-12);
   }
-  81.818% {
+  75% {
     --accent-8: var(--yellow-8);
     --accent-9: var(--yellow-9);
     --accent-10: var(--yellow-10);
     --accent-11: var(--yellow-11);
     --accent-12: var(--yellow-12);
   }
-  90.909% {
+  87.5% {
     --accent-8: var(--amber-8);
     --accent-9: var(--amber-9);
     --accent-10: var(--amber-10);
