@@ -6,21 +6,19 @@ import type { Route } from './+types/home'
 /**
  * Home is a landing page distinct from the /projects/ index (ADR-0001).
  *
- * Structure is direction B: a masthead with the counts, then a directory of
- * routes. It gives immediate access to the indexes rather than selling anything,
- * which suits a section that is primarily a tool for its author.
+ * Structure is direction B: a masthead, then a directory of routes. The page
+ * focuses on three things — work, performance and music. Performance history
+ * leads to the /cello/ landing page, which links on to the concert index.
  *
  * The counts are read from the sweep, never quoted. ADR-0006 replaced a fixed
  * page count with a rule precisely because the number moves.
  */
 export async function loader() {
-  const { concerts, works, composers, projects } = await loadArchive()
+  const { concerts, projects } = await loadArchive()
 
   return {
     counts: {
       concerts: concerts.length,
-      works: works.length,
-      composers: composers.length,
       projects: projects.length,
     },
   }
@@ -43,38 +41,13 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <h1 className="home-name display-caps">Alex Kale</h1>
         </div>
         <div className="home-right col-start-3 row-start-2">
-          <dl className="band mt-16 flex flex-wrap gap-x-10 gap-y-2 px-4 py-3">
-            <Stat label="Concerts" value={counts.concerts} />
-            <Stat label="Works" value={counts.works} />
-            <Stat label="Composers" value={counts.composers} />
-          </dl>
           <DirRow to="/projects/" path="Projects" desc="Design and development work" n={String(counts.projects)} />
-          <DirRow
-            to="/concerts/"
-            path="Performance history"
-            desc="Indexed by composer and work"
-            n={String(counts.concerts)}
-          />
-          <DirRow
-            to="/concerts/composers/"
-            path="Composers A–Z"
-            desc="Every composer played"
-            n={String(counts.composers)}
-          />
+          <DirRow to="/cello/" path="Performance history" desc="Playing the cello" n={String(counts.concerts)} />
           {/* Reserved permanently for Alex's own original work (ADR-0001). */}
           <DirRow path="Music" desc="Reserved" n="—" />
         </div>
       </div>
     </main>
-  )
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="flex items-baseline gap-3">
-      <dt className="eyebrow">{label}</dt>
-      <dd className="display-caps text-2xl tabular-nums">{value}</dd>
-    </div>
   )
 }
 

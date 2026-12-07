@@ -26,6 +26,9 @@ export function SiteHeader() {
         <NavLink to="/projects/" end>
           Projects
         </NavLink>
+        <NavLink to="/cello/" end>
+          Cello
+        </NavLink>
         <NavLink to="/concerts/" end>
           Performance history
         </NavLink>
