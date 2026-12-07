@@ -48,7 +48,7 @@
 /* --- layer 3: Tailwind binding -------------------------------------------- */
 /* @theme inline so the utilities resolve to the live custom properties rather
    than baking a snapshot of their values — which is what makes a mode flip and
-   a [data-theme] swap work at all. */
+   a [data-accent] swap work at all. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -181,8 +181,8 @@
 }
 
 /* Cheatsheet syntax highlighting (lib/highlight.ts). Shiki writes each token's
-   colour as --shiki-light / --shiki-dark; the site's own `.dark` class picks one,
-   so it follows the theme toggle. The background is the page's, not the theme's. */
+   colour as --shiki-light / --shiki-dark; the `.dark` rule picks one (see
+   scripts/follow-system.ts), so it follows the theme. The background is the page's, not the theme's. */
 .cheatsheet pre {
   overflow-x: auto;
   background: transparent;

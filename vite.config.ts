@@ -5,6 +5,10 @@ import tailwindcss from '@tailwindcss/vite'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
+// The extension is what Vite's native config loader needs.
+// eslint-disable-next-line import/extensions
+import { followSystem } from './scripts/follow-system.ts'
+
 /**
  * Serves `/search-index.js` in DEV ONLY, and it exists because the search was
  * otherwise dead on the dev server in a way nothing announced.
@@ -139,6 +143,8 @@ export default defineConfig({
     // `deno eval`, which the Deno 2.9.8 it downloads rejects.
     ...(process.env.VITEST ? [] : [reactRouter(), netlify({ edgeFunctions: { enabled: false } })]),
   ],
+  // Dark mode follows the OS without JavaScript. See scripts/follow-system.ts.
+  css: { postcss: { plugins: [followSystem] } },
   resolve: {
     tsconfigPaths: true,
   },

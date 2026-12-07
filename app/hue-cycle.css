@@ -16,7 +16,7 @@
    blend anyway, and it means the page is re-styled 11 times in 200s, not 400.
 
    prefers-reduced-motion: the animation is not applied and the accent stays
-   orange (the [data-theme='orange'] block in tokens.css).
+   orange (the accent block in tokens.css).
    =========================================================================== */
 @keyframes accent-wheel {
   0% {

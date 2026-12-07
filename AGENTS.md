@@ -61,6 +61,7 @@ See `docs/agents/domain.md`.
 | `Wikipedia BSO Archive.xlsx` | The raw source the parser reads. |
 | `app/tokens.css` | Design values. A spec artifact, per ADR-0004's AWK-22 amendment. |
 | `docs/design/favicon.ai` | The 2015 favicon source, moved in under AWK-50. Both `public/favicon.ico` and `public/icon.svg` are **generated from it** — regenerate, never hand-edit. The artwork is live text in Clarendon LT Std, subset to `/A` and `/K`. |
+| `scripts/follow-system.ts` | AWK-105's PostCSS step. `.dark` in any stylesheet is a **marker, not a class**: it becomes "the visitor chose dark" plus "the OS is dark and they chose nothing". Never add a `dark` class from JavaScript, and know that `preview/tokens.html` skips the build and still toggles the real class. |
 | `.githooks/pre-commit` | Blocks a commit that is unformatted or fails lint. See ADR-0014. |
 
 ## Commands

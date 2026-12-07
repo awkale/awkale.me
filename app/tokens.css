@@ -69,7 +69,8 @@
    or the specimen silently shows the old neutral. */
 
 /* A theme is which Radix scale fills the accent role — nothing more. A second
-   theme is another [data-theme] block of exactly these lines. The wheel in
+   theme is a [data-accent] block of exactly these lines. (`data-theme` is the
+   light/dark override, AWK-105.) On :root so it holds without JavaScript. The wheel in
    hue-cycle.css animates these same five variables. Step roles, fixed by Radix:
 
      1  app background        7  border / focus ring
@@ -78,7 +79,7 @@
      4  hover component      10  hover solid
      5  active component     11  low-contrast text
      6  subtle border        12  high-contrast text                          */
-[data-theme='orange'] {
+:root {
   --accent-8: var(--orange-8);
   --accent-9: var(--orange-9);
   --accent-10: var(--orange-10);
@@ -97,6 +98,22 @@
   --n-8: var(--sand-8);
   --n-11: var(--sand-11);
   --n-12: var(--sand-12);
+}
+
+/* --- light and dark ------------------------------------------------------- */
+/* Follow the OS unless the visitor chose otherwise, so native controls and
+   scrollbars match too. The colours themselves swap under the `.dark` rules, which
+   scripts/follow-system.ts turns into the same two conditions. */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 /* --- layer 2: semantic contract ------------------------------------------- */

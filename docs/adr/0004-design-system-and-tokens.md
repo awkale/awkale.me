@@ -204,6 +204,17 @@ missing one because it looks like something depends on it.
 
 ## Colour modes are three-state, applied before paint
 
+> **Amended 2026-12-07 (AWK-105).** The preference still has three states, but
+> "system" is now the ABSENCE of a stored value, and the control is a two-state
+> button that offers the theme the visitor is not seeing. A click back to the OS
+> theme removes the value. CSS follows the OS by itself, so there is no `.dark`
+> or `.light` class on `<html>` and no `matchMedia` listener: the script only
+> stamps a stored choice as `data-theme`. `.dark` in the stylesheets is now a
+> marker that `scripts/follow-system.ts` rewrites at build time, which keeps the
+> stock Radix files. The accent theme attribute is `data-accent`, not
+> `data-theme`, and the unused stored `theme` value is gone. What follows is the
+> original reasoning; its rule that React never renders onto `<html>` still holds.
+
 Modes are `light`, `dark` and `system`, with `system` a real selectable value
 rather than merely an initial condition. `localStorage` carries `theme` and
 `mode` as two values.
