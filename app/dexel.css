@@ -172,6 +172,15 @@ a:focus-visible {
   --on-accent: var(--orange-9);
 }
 
+/* The home kicker is set in Harfang Pro at a larger size and in title case — the
+   one place the kicker is not the small uppercase label. Scoped to the home title
+   so the kickers on other pages are unchanged. */
+.home-title .kicker {
+  font-family: var(--face-serif);
+  font-size: 1.5rem;
+  text-transform: capitalize;
+}
+
 /* --- masthead ------------------------------------------------------------ */
 .site-header {
   background: var(--paper);
@@ -182,7 +191,7 @@ a:focus-visible {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: lowercase;
   text-decoration: none;
   color: var(--ink);
   padding: 0.2rem 0.15rem;
@@ -305,7 +314,7 @@ a:focus-visible {
 
   .spine span {
     writing-mode: vertical-rl;
-    font-family: var(--face-display);
+    font-family: var(--face-serif);
     font-weight: 500;
     font-size: 1.9rem;
     letter-spacing: 0.08em;
