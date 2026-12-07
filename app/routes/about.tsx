@@ -15,7 +15,7 @@ import { Link } from 'react-router'
 export default function About() {
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="mx-auto max-w-[var(--width-content)]">
+      <div className="max-w-[var(--width-content)]">
         <h1 className="font-display text-2xl font-semibold tracking-tight">About</h1>
 
         <div className="mt-4 flex max-w-[60ch] flex-col gap-4 text-base leading-relaxed">
