@@ -44,7 +44,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <DirRow to="/projects/" path="Projects" desc="Design and development work" n={String(counts.projects)} />
           <DirRow to="/cello/" path="Performance history" desc="Playing the cello" n={String(counts.concerts)} />
           {/* Reserved permanently for Alex's own original work (ADR-0001). */}
-          <DirRow path="Music" desc="Reserved" n="—" />
+          <DirRow path="Music" desc="In progress" n="—" />
         </div>
       </div>
     </main>
@@ -62,9 +62,10 @@ function DirRow({ to, path, desc, n }: { to?: string; path: string; desc: string
 
   const grid = 'dir-row grid grid-cols-[1fr_auto] items-baseline gap-4 px-2 py-4 sm:grid-cols-[1fr_16rem_4rem]'
 
-  // A row without a destination is rendered flat, never as a dead link.
+  // A row without a destination is rendered flat, never as a dead link, and not
+  // dimmed: Music is work in progress, not a disabled control.
   if (!to) {
-    return <span className={`${grid} text-muted-foreground`}>{cells}</span>
+    return <span className={grid}>{cells}</span>
   }
 
   return (
