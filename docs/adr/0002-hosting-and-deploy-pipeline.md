@@ -83,7 +83,7 @@ rejected as friction for design review, given the content is destined to be
 public. The chosen answer is a sitewide `X-Robots-Tag: noindex` in `_headers`,
 removed at cutover.
 
-**Rebuild trigger.** `import_to_contentful.py --publish` publishes roughly 2,383
+**Rebuild trigger.** The retired importer's `--publish` ([ADR-0015](0015-contentful-is-the-source-of-truth.md)) published roughly 2,383
 entries one at a time in dependency order. A naively wired publish webhook turns
 that single command into roughly 2,383 builds, against a free-tier budget of 300
 build minutes per month and a 637-page prerender that plausibly takes one to

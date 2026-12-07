@@ -13,8 +13,8 @@ import { describe, expect, it } from 'vitest'
  * for `credits` and `null` for `note`.
  *
  * It asserts the FILES, not the space — nothing here proves `--apply` ran. And
- * `bso-graph.json` is gitignored parser output, so like bso-graph.test.ts this
- * fails on a fresh clone until `parse_archive.py` has run once.
+ * `bso-graph.json` is committed (AWK-58), so this passes on a fresh clone
+ * without running the parser first.
  */
 const here = import.meta.dirname
 const read = (name: string) => JSON.parse(readFileSync(join(here, name), 'utf8'))

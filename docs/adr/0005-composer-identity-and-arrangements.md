@@ -225,8 +225,8 @@ deliberate and recoverable.
 ## Consequences
 
 **The migration cannot be run by the importer, and its order matters.**
-`import_to_contentful.py` never overwrites a non-empty field, so it cannot perform
-a merge, and it would recreate the very derived ids being deleted. Works must be
+The importer (since retired, [ADR-0015](0015-contentful-is-the-source-of-truth.md)) never
+overwrote a non-empty field, so it could not perform a merge, and it would have recreated the very derived ids being deleted. Works must be
 relinked *before* the old records are deleted, because `sortName` uniqueness
 blocks any intermediate state where two records hold the clean value. This is
 build work rather than a decision and is tracked as
@@ -340,7 +340,9 @@ including all four bare `(arr.)` records.
 > the guard working as designed, not a bug to patch out. And separately, this
 > record's cleanup lives only in Contentful: `parse_archive.py` still emits the
 > contaminated forms from the spreadsheet, so **a re-import would undo this
-> migration**. See AWK-58.
+> migration**. [ADR-0015](0015-contentful-is-the-source-of-truth.md) (AWK-58) answers it: the
+> importer's write path is deleted and the sheet is a reconciliation baseline, so there is
+> no re-import to undo anything.
 
 > **Amended 2026-09-22 (AWK-90).** The figure above is superseded. **128 was
 > correct on 2026-08-29 and is not the live count**: concerts transcribed and

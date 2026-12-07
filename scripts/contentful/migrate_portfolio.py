@@ -48,7 +48,7 @@ Safety properties:
   * Read-modify-write against X-Contentful-Version on the append path, so a
     concurrent edit in the web app 409s rather than being silently overwritten.
 
-Credentials are resolved exactly as import_to_contentful.py and
+Credentials are resolved exactly as reconcile_archive.py and
 migrate_schema.py resolve them: CONTENTFUL_CMA_TOKEN, else --token-file PATH,
 else ~/.contentful-cma-token. That token must never enter CI (ADR-0002).
 """
@@ -297,7 +297,7 @@ def entry_count(cid):
     `limit=0` is load-bearing and was verified against this space on 2026-08-14
     rather than assumed: it returns HTTP 200 with `total` set and `items` empty
     (`work` -> total 625, 0 items). Worth stating because the repo's only other
-    entries query, import_to_contentful.py, uses `limit=100` — so a reader has
+    entries query, reconcile_archive.py, uses `limit=100` — so a reader has
     reason to doubt that 0 is accepted, and a raise here would abort the run at
     the exact moment this guard is supposed to protect something."""
     result = http("GET", f"/entries?content_type={cid}&limit=0")

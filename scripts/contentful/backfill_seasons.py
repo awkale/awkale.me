@@ -10,7 +10,7 @@ everything derivable, and writes two fields on each `season` entry:
   * `orchestras` -- which Orchestra held the year. New field; see archive-schema.json.
   * `label`      -- `<INSTITUTION> Season <N>, <YYYY-YYYY>`, e.g. `BSO Season 30, 2002-2003`.
 
-DRY RUN IS THE DEFAULT, unlike migrate_schema.py and import_to_contentful.py.
+DRY RUN IS THE DEFAULT, unlike migrate_schema.py.
 This rewrites `label` on 52 published entries, and `label` is the season type's
 displayField -- the string every entry picker shows. A default that writes would
 make a typo in this file indistinguishable from a migration.
@@ -369,7 +369,7 @@ def main():
             f"{' ...' if len(unresolved) > 5 else ''}\n"
             f"The graph's season ids are assumed to BE the live ids. If the importer "
             f"remapped them, this script needs to match on (institution, number) the "
-            f"way import_to_contentful.py now does."
+            f"way the old importer did (retired, ADR-0015)."
         )
 
     # LIYO seasons are found in the space, not assumed from the plan file. The

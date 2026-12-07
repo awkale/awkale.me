@@ -55,7 +55,7 @@ Art, Nicholas Armstrong — whose full program is `La Boutique Fantasque` ·
 | `4cT2XzTtTzcprqWD9YBuVE` | `https://www.youtube.com/watch?v=MOFEvJAIqlk` | First movement only | `video` | `cnc-20221218` | `pi-20221218-3` |
 
 **They were created as drafts and published separately**, the same split
-`import_to_contentful.py` makes, with the labels reviewed in between.
+the retired importer made (ADR-0015), with the labels reviewed in between.
 
 **Publishing is what proved the `unique: true` on `url`.** Contentful enforces
 uniqueness at publish and not at draft, so three drafts with the same URL sit

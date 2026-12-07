@@ -78,7 +78,7 @@ GRAPH = Path(__file__).parent / "bso-graph.json"
 
 
 def _read_token():
-    """Same resolution order as import_to_contentful.py: env var, then
+    """Same resolution order as reconcile_archive.py: env var, then
     --token-file PATH, then ~/.contentful-cma-token."""
     if os.environ.get("CONTENTFUL_CMA_TOKEN"):
         return os.environ["CONTENTFUL_CMA_TOKEN"].strip()

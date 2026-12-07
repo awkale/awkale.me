@@ -9,11 +9,9 @@ dist/
 .contentful-cda-token
 
 # Derived/regenerable artifacts from scripts/contentful.
-# bso-graph.json is parser OUTPUT, not Contentful state — regenerate with
-#   python3 scripts/contentful/parse_archive.py   (needs openpyxl)
-# It was deliberately untracked in the repo this migrated from; kept that way.
-scripts/contentful/bso-graph.json
-scripts/contentful/import-state.json
+# bso-graph.json is COMMITTED (AWK-58): it is the baseline reconcile_archive.py
+# reconciles the space against, and a baseline that exists on one laptop is not one.
+# Regenerate with `python3 scripts/contentful/parse_archive.py` (needs openpyxl).
 scripts/contentful/*.log
 __pycache__/
 

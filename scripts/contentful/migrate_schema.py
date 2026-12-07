@@ -46,7 +46,7 @@ Safety properties:
   * Read-modify-write against X-Contentful-Version, so a concurrent edit in the
     web app loses the race loudly (409) rather than being silently overwritten.
 
-Credentials are resolved exactly as import_to_contentful.py resolves them:
+Credentials are resolved exactly as reconcile_archive.py resolves them:
 CONTENTFUL_CMA_TOKEN, else --token-file PATH, else ~/.contentful-cma-token.
 That token must never enter CI (ADR-0002).
 """
@@ -126,7 +126,7 @@ TOKEN = _read_token()
 
 
 class Http:
-    """Same shape as import_to_contentful.py's client: rate-limited to ~6 req/s,
+    """Same shape as reconcile_archive.py's client: rate-limited to ~6 req/s,
     retries 429 and 5xx, surfaces everything else."""
 
     def __init__(self):

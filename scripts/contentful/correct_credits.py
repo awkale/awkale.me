@@ -88,7 +88,7 @@ APPLY = OPTIONS["apply"]
 
 
 def read_token(token_file):
-    """Same three sources as import_to_contentful.py, in the same order."""
+    """Same three sources as reconcile_archive.py, in the same order."""
     if os.environ.get("CONTENTFUL_CMA_TOKEN"):
         return os.environ["CONTENTFUL_CMA_TOKEN"].strip()
     if token_file:

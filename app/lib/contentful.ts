@@ -3,8 +3,8 @@
  *
  * There is no SDK here on purpose. `contentful.js` would be a runtime dependency
  * for what is four fetches and a pagination loop, and this file mirrors the
- * retry and rate-limit behaviour of scripts/contentful/import_to_contentful.py's
- * `Http` class so that both halves of the pipeline fail the same way.
+ * retry and rate-limit behaviour of scripts/contentful/reconcile_archive.py's
+ * `get` function so that both halves of the pipeline fail the same way.
  *
  * THE FAILURE THIS FILE EXISTS TO PREVENT: reading an environment variable the
  * dashboard does not hold does not error. It yields no entries, the sweep

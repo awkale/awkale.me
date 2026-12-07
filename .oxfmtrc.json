@@ -12,5 +12,13 @@
   },
   "classRegex": [":\\s*`([\\s\\S]*?)`", "=\\s*`([\\s\\S]*?)`"],
   "experimentalSortPackageJson": false,
-  "ignorePatterns": ["node_modules", "build", ".react-router", "coverage", "preview", "**/*.md"]
+  "ignorePatterns": [
+    "node_modules",
+    "build",
+    ".react-router",
+    "coverage",
+    "preview",
+    "**/*.md",
+    "scripts/contentful/bso-graph.json"
+  ]
 }
