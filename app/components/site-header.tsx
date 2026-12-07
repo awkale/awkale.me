@@ -32,6 +32,9 @@ export function SiteHeader() {
         <NavLink to="/cheatsheets/" end>
           Cheat sheets
         </NavLink>
+        <NavLink to="/about/" end>
+          About
+        </NavLink>
       </nav>
 
       {/* ADR-0011: site-wide, in the header of every page — including Projects,

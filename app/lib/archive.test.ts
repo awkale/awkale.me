@@ -240,6 +240,7 @@ describe('the page set', () => {
         '/cello',
         '/concerts',
         '/concerts/composers',
+        '/about',
         '/contact',
         '/contact/sent',
         '/cheatsheets',

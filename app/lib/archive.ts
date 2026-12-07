@@ -444,12 +444,21 @@ function arrangerNameOf(
 }
 
 /**
- * The seven paths that are not derived from content. They exist whatever the
+ * The eight paths that are not derived from content. They exist whatever the
  * archive holds, and both contact pages are prerendered like everything else —
  * which is the whole reason Netlify's form scanner can see the form at deploy
  * time (ADR-0011).
  */
-const STATIC_PATHS = ['/', '/projects', '/cello', '/concerts', '/concerts/composers', '/contact', '/contact/sent']
+const STATIC_PATHS = [
+  '/',
+  '/projects',
+  '/cello',
+  '/concerts',
+  '/concerts/composers',
+  '/about',
+  '/contact',
+  '/contact/sent',
+]
 
 export async function sweep(config: ContentfulConfig): Promise<Archive> {
   const [concerts, items, works, composers, halls, conductors, orchestras, recordings, projects, imageGroups, assets] =

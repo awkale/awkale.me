@@ -11,6 +11,7 @@ import { type RouteConfig, index, route } from '@react-router/dev/routes'
  *   /concerts/composers                              A–Z index
  *   /concerts/composers/<composer>                   composer page
  *   /concerts/composers/<composer>/works/<work>      work page, canonical
+ *   /about                                           static page, no loader
  *   /cheatsheets, /cheatsheets/<slug>                static pages from app/content (six sheets)
  *
  * Works nest under their composer deliberately. A flat composer-prefixed slug was
@@ -56,6 +57,7 @@ export default [
 
      `contact/sent` is a sibling route, not a child of `contact` — there is no
      shared layout, and nesting would put an <Outlet /> in the form page. */
+  route('about', 'routes/about.tsx'),
   route('contact', 'routes/contact.tsx'),
   route('contact/sent', 'routes/contact-sent.tsx'),
 ] satisfies RouteConfig
