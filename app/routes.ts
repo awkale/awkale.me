@@ -5,6 +5,7 @@ import { type RouteConfig, index, route } from '@react-router/dev/routes'
  *
  *   /projects                                        index
  *   /projects/<slug>                                 case study (only if body)
+ *   /cello                                           landing page, links to /concerts
  *   /concerts                                        index
  *   /concerts/<date>                                 keyed by date, e.g. 2008-12-13
  *   /concerts/composers                              A–Z index
@@ -38,6 +39,8 @@ export default [
 
   route('projects', 'routes/projects.tsx'),
   route('projects/:slug', 'routes/project.tsx'),
+
+  route('cello', 'routes/cello.tsx'),
 
   route('concerts', 'routes/concerts.tsx'),
   route('concerts/composers', 'routes/composers.tsx'),

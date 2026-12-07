@@ -20,17 +20,14 @@ export function SiteHeader() {
       </Link>
 
       {/* NavLink, not Link: aria-current="page" is what draws the accent bar under
-          the current section (dexel.css). `end` so /concerts/ is not also "current"
+          the current section (dexel.css). `end` so /cello/ is not also "current"
           on every composer page beneath it. */}
       <nav className="site-nav mr-auto flex flex-wrap gap-x-5 gap-y-1">
         <NavLink to="/projects/" end>
           Projects
         </NavLink>
-        <NavLink to="/concerts/" end>
-          Performance history
-        </NavLink>
-        <NavLink to="/concerts/composers/" end>
-          Composers
+        <NavLink to="/cello/" end>
+          Cello
         </NavLink>
         <NavLink to="/cheatsheets/" end>
           Cheat sheets

@@ -8,7 +8,7 @@
  *
  * THE FAILURE THIS FILE EXISTS TO PREVENT: reading an environment variable the
  * dashboard does not hold does not error. It yields no entries, the sweep
- * enumerates the six static paths, the build prints `✓ built` and exits 0, and
+ * enumerates the seven static paths, the build prints `✓ built` and exits 0, and
  * the site deploys EMPTY. That is the same shape as ADR-0002's unpublished-import
  * warning, and it is why `readConfig` asserts before anything is fetched.
  */
