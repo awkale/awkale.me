@@ -214,7 +214,7 @@
   --row-bg: var(--muted);
 }
 
-/* --primary-strong for the same reason the mode toggle uses it: the row is
+/* --primary-strong, not --primary (see its comment in tokens.css): the row is
    0.82rem and white on --primary is 3.76:1. */
 .facet-select-option[data-selected] {
   --row-bg: var(--primary-strong);

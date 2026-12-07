@@ -493,7 +493,7 @@ wanted because the archive is a tool whose author benefits from seeing which
 composers he has already opened. Any direction that tries to carry the
 distinction by weight, underline or marker will silently fail.
 
-**Adding a theme means one block, not two.** The `[data-theme]` remapping of
+**Adding a theme means one block, not two.** The `[data-accent]` remapping of
 `--accent-*` is the only place a new theme is authored; light and dark fall out
 of Radix. This is the payoff for the third layer and should be preserved — a
 theme that reaches past `--accent-*` into semantic tokens directly defeats it.

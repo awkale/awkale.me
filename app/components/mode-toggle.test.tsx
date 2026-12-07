@@ -38,4 +38,21 @@ describe('ModeToggle', () => {
     fireEvent.click(screen.getByRole('button'))
     expect(screen.getByRole('status').textContent).toBe('Light theme on')
   })
+
+  // Stored dark on a light OS: click to light, the OS turns dark, click to light
+  // again. Same words, and a screen reader only speaks what changed.
+  it('announces again when two presses in a row say the same thing', () => {
+    const os = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false } as MediaQueryList)
+    document.documentElement.dataset.theme = 'dark'
+    render(<ModeToggle />)
+
+    fireEvent.click(screen.getByRole('button'))
+    const first = screen.getByRole('status').firstChild
+
+    os.mockReturnValue({ matches: true } as MediaQueryList)
+    fireEvent.click(screen.getByRole('button'))
+
+    expect(screen.getByRole('status').textContent).toBe('Light theme on')
+    expect(screen.getByRole('status').firstChild).not.toBe(first)
+  })
 })

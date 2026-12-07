@@ -15,14 +15,16 @@ import { toggleTheme } from '../lib/mode'
  * The icon is the theme a click will apply: moon in light, sun in dark.
  */
 export function ModeToggle() {
-  const [announcement, setAnnouncement] = useState('')
+  const [announcement, setAnnouncement] = useState({ text: '', press: 0 })
+
+  const press = () => {
+    const text = toggleTheme() === 'dark' ? 'Dark theme on' : 'Light theme on'
+    setAnnouncement((last) => ({ text, press: last.press + 1 }))
+  }
 
   return (
     <>
-      <Button
-        className="mode-toggle"
-        onPress={() => setAnnouncement(toggleTheme() === 'dark' ? 'Dark theme on' : 'Light theme on')}
-      >
+      <Button className="mode-toggle" onPress={press}>
         <span className="mode-toggle-to-dark">
           <Icon>
             <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
@@ -38,9 +40,10 @@ export function ModeToggle() {
         </span>
       </Button>
 
-      {/* In the page before it has anything to say, or the first change is not announced. */}
+      {/* In the page before it has anything to say, or the first change is not announced.
+          The key makes each press a new node, so repeated words are spoken again. */}
       <span role="status" className="sr-only">
-        {announcement}
+        <span key={announcement.press}>{announcement.text}</span>
       </span>
     </>
   )

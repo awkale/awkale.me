@@ -144,8 +144,7 @@
      direction for hover, in BOTH modes.
 
      Reach for these on any filled control whose label is below ~14px, which today
-     is all of them: the mode toggle's segments, and facet-select's selected rows,
-     tags and count badge. --primary stays correct for a large fill, and for one
+     is all of them: facet-select's selected rows, tags and count badge. --primary stays correct for a large fill, and for one
      genuinely carrying no text. */
   --primary-strong: var(--accent-11);
   --primary-strong-hover: var(--accent-12);

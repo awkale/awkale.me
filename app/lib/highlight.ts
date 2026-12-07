@@ -9,7 +9,7 @@ import { codeToHtml } from 'shiki'
  *
  * Dual themes with `defaultColor: false` make Shiki emit every token colour as
  * `--shiki-light` / `--shiki-dark` custom properties rather than a fixed colour.
- * app.css picks one per mode with the site's own `.dark` class, so highlighting
+ * app.css picks one per mode with a `.dark` rule (scripts/follow-system.ts), so highlighting
  * follows the theme toggle with no flash and no second render.
  */
 export async function highlight(code: string, lang: string): Promise<string> {

@@ -90,8 +90,8 @@ export default function Concerts({ loaderData }: Route.ComponentProps) {
 
     So the gate goes here, on the selection itself, rather than on any one of
     them: before mount the page renders exactly as it was prerendered, unfiltered
-    and unselected. One tick later the URL takes over. ModeToggle starts at
-    `null` and site-search starts with an empty index for the same reason.
+    and unselected. One tick later the URL takes over. site-search starts with an
+    empty index for the same reason.
 
     THE SORT PASSES THROUGH THE SAME GATE (AWK-71). Before mount it is
     DEFAULT_SORT — date descending, which is the order the sweep produced and the
