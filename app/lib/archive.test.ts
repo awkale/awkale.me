@@ -237,6 +237,7 @@ describe('the page set', () => {
       expect.arrayContaining([
         '/',
         '/projects',
+        '/cello',
         '/concerts',
         '/concerts/composers',
         '/contact',

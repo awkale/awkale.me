@@ -6,7 +6,7 @@ import { readConfig } from './contentful'
  * The env assertion, which exists because the failure it catches is silent.
  *
  * Reading a variable the Netlify dashboard does not hold does not throw: it
- * fetches nothing, enumerates the six static paths, prints a green build and
+ * fetches nothing, enumerates the seven static paths, prints a green build and
  * deploys an empty site. Every case here is that failure in one of its shapes.
  */
 const complete = {
