@@ -54,6 +54,15 @@ Godard — it carries verbatim. Added by
 which also generalized this section from the single `/music` reservation it
 originally held.
 
+## About
+
+> **Added with the About page.** No ADR was needed: the path is easy to move and
+> carries no trade-off.
+
+`/about` is a static, first-person page with no loader, like `/contact`. It sits
+in the header nav and in `STATIC_PATHS`. It is not a reserved path, and it
+shares no route with either section.
+
 ## Contact
 
 > **Added by
