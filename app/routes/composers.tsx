@@ -68,11 +68,14 @@ export default function Composers({ loaderData }: Route.ComponentProps) {
               <h2 className="border-b-2 border-foreground pb-1 font-display text-lg">{letter}</h2>
               <ul className="m-0 list-none p-0 text-sm">
                 {group.map((c) => (
-                  <li key={c.id} className="flex items-baseline justify-between gap-2 py-0.5">
-                    <Link to={`/concerts/composers/${c.slug}/`} className="no-underline hover:underline">
-                      {c.filingName}
+                  <li key={c.id}>
+                    <Link
+                      to={`/concerts/composers/${c.slug}/`}
+                      className="row-link flex items-baseline justify-between gap-2 px-1 py-0.5"
+                    >
+                      <span>{c.filingName}</span>
+                      <span className="row-link-note tabular text-xs">{c.workCount}</span>
                     </Link>
-                    <span className="tabular text-xs text-muted-foreground">{c.workCount}</span>
                   </li>
                 ))}
               </ul>

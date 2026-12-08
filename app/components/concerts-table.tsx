@@ -81,7 +81,7 @@ function programme(concert: Concert) {
  */
 const CELL: Record<ConcertColumnId, (concert: Concert) => ReactNode> = {
   date: (concert) => (
-    <Link to={`/concerts/${concert.slug}/`} className="archive-row-link no-underline">
+    <Link to={`/concerts/${concert.slug}/`} className="row-stretch no-underline">
       {concert.date}
     </Link>
   ),

@@ -74,7 +74,7 @@ const CELL: Record<WorkColumnId, (work: Work) => ReactNode> = {
       <span className="archive-work">
         <Link
           to={`/concerts/composers/${work.composerSlug}/works/${work.slug}/`}
-          className="archive-work-title no-underline hover:underline"
+          className="archive-work-title row-stretch no-underline"
         >
           {work.title}
         </Link>

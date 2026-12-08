@@ -509,3 +509,42 @@ a.row-link:hover {
 a.row-link:hover .row-link-note {
   color: var(--on-accent);
 }
+
+/* --- whole-row links in tables ------------------------------------------- */
+/* The link stays in its cell, so it works without JavaScript and opens in a new
+   tab like any link, and its ::after covers the row. `transform` is for Safari
+   before 27, which ignores `position: relative` on a table row (WebKit bug 240961). */
+:is(tr, tbody):has(.row-stretch) {
+  cursor: pointer;
+  position: relative;
+  transform: translate(0);
+}
+
+.row-stretch::after {
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+:is(tr, tbody):has(.row-stretch):hover {
+  background-color: var(--accent-9);
+  color: var(--on-accent);
+}
+
+:is(tr, tbody):has(.row-stretch):hover * {
+  background-color: transparent;
+  color: var(--on-accent);
+}
+
+/* Every row that changes colour does so over a short fade. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(tr, tbody):has(.row-stretch),
+  :is(tr, tbody):has(.row-stretch) *,
+  a.row-link,
+  a.row-link *,
+  a.dir-row {
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+}
