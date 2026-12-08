@@ -1021,7 +1021,7 @@ which keeps ADR-0003's rule that nothing looks clickable unless it is.
 
 ### The accent fades, and whole rows are links (AWK-107)
 
-Alex found the stepped colour wheel jumpy. Each scale now holds for 23s and fades into
+Alex found the stepped colour wheel jumpy. Each scale now holds for 8s and fades into
 the next over 2s. The blend between two steps during a fade is the one exception to
 "stock steps only", accepted by Alex. Rows on the performance and cheat sheet pages
 are one link each and fill with the accent on hover.
