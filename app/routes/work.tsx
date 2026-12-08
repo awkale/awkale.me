@@ -92,7 +92,7 @@ export default function Work({ loaderData }: Route.ComponentProps) {
               : 'border-b border-border-subtle px-2 py-1.5 align-baseline'
 
             return (
-              <tbody key={p.slug}>
+              <tbody key={p.slug} className="row-group">
                 <tr>
                   <td className={`tabular ${cellClass}`}>
                     <Link to={`/concerts/${p.slug}/`} className="row-stretch no-underline">

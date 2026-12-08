@@ -512,9 +512,11 @@ a.row-link:hover .row-link-note {
 
 /* --- whole-row links in tables ------------------------------------------- */
 /* The link stays in its cell, so it works without JavaScript and opens in a new
-   tab like any link, and its ::after covers the row. `transform` is for Safari
-   before 27, which ignores `position: relative` on a table row (WebKit bug 240961). */
-:is(tr, tbody):has(.row-stretch) {
+   tab like any link, and its ::after covers the row. A `.row-group` is a tbody
+   holding one record over two rows, and is the target instead of either row.
+   `transform` is for Safari before 27, which ignores `position: relative` on a
+   table row (WebKit bug 240961). */
+:is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group) {
   cursor: pointer;
   position: relative;
   transform: translate(0);
@@ -526,20 +528,20 @@ a.row-link:hover .row-link-note {
   position: absolute;
 }
 
-:is(tr, tbody):has(.row-stretch):hover {
+:is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group):hover {
   background-color: var(--accent-9);
   color: var(--on-accent);
 }
 
-:is(tr, tbody):has(.row-stretch):hover * {
+:is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group):hover * {
   background-color: transparent;
   color: var(--on-accent);
 }
 
 /* Every row that changes colour does so over a short fade. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(tr, tbody):has(.row-stretch),
-  :is(tr, tbody):has(.row-stretch) *,
+  :is(tr:has(.row-stretch), tbody.row-group),
+  :is(tr:has(.row-stretch), tbody.row-group) *,
   a.row-link,
   a.row-link *,
   a.dir-row {
