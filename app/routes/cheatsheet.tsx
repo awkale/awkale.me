@@ -29,7 +29,7 @@ export default function Cheatsheet({ loaderData }: Route.ComponentProps) {
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
       <div className="mx-auto max-w-[var(--width-wide)]">
         <p className="text-sm">
-          <Link to="/cheatsheets/" className="text-muted-foreground underline hover:text-foreground">
+          <Link to="/cheatsheets/" className="text-muted-foreground no-underline hover:text-foreground">
             ← Cheat sheets
           </Link>
         </p>

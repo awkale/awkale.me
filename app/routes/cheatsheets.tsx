@@ -15,11 +15,14 @@ export default function Cheatsheets() {
 
           <ul className="mt-6 divide-y divide-border-subtle border-y border-border-subtle text-sm">
             {cheatsheets.map((sheet) => (
-              <li key={sheet.slug} className="flex flex-wrap items-baseline gap-x-4 py-3">
-                <Link to={`/cheatsheets/${sheet.slug}/`} className="font-medium underline">
-                  {sheet.title}
+              <li key={sheet.slug}>
+                <Link
+                  to={`/cheatsheets/${sheet.slug}/`}
+                  className="row-link flex flex-wrap items-baseline gap-x-4 px-2 py-3"
+                >
+                  <span className="font-medium">{sheet.title}</span>
+                  <span className="row-link-note">{sheet.note}</span>
                 </Link>
-                <span className="text-muted-foreground">{sheet.note}</span>
               </li>
             ))}
           </ul>

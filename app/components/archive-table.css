@@ -240,6 +240,33 @@
   background-color: var(--color-muted);
 }
 
+/* A row whose link is stretched over all of it: the anchor stays in its cell, so it
+   works without JavaScript and opens in a new tab like any link, and its ::after
+   covers the row. `transform` is for Safari before 27, which ignores `position:
+   relative` on a table row (WebKit bug 240961). */
+.archive-row:has(.archive-row-link) {
+  cursor: pointer;
+  position: relative;
+  transform: translate(0);
+}
+
+.archive-row-link::after {
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+/* The whole row changes colour, as the home page's rows do. */
+.archive-row:has(.archive-row-link):hover {
+  background-color: var(--accent-9);
+  color: var(--on-accent);
+}
+
+.archive-row:has(.archive-row-link):hover :is(.archive-cell, .archive-absent, .archive-row-link) {
+  background-color: transparent;
+  color: var(--on-accent);
+}
+
 .archive-row[data-focus-visible] {
   outline: 2px solid var(--color-ring);
   outline-offset: -2px;

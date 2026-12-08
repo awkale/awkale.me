@@ -489,3 +489,23 @@ a.dir-row:hover {
     grid-column: span 2;
   }
 }
+
+/* A list row that is one link, changing colour as the home page's rows do. */
+a.row-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.row-link-note {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+a.row-link:hover {
+  background: var(--accent-9);
+  color: var(--on-accent);
+}
+
+a.row-link:hover .row-link-note {
+  color: var(--on-accent);
+}
