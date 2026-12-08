@@ -23,7 +23,7 @@ import type { Route } from './+types/concerts'
 /**
  * The dense surface, and the one that decided direction B.
  *
- * Dates are tabular mono so a column of 121 lines up. Facets are conductor and
+ * Dates are tabular figures so a column of 121 lines up. Facets are conductor and
  * hall ONLY (ADR-0006): soloist was rejected because 256 of the 404 programme
  * occasions carry no soloist at all, and season was dropped entirely as an
  * institutional artifact. The chronological spine is the date, grouped by year.

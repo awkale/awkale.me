@@ -4,6 +4,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useNaviga
 import { Fireworks } from './components/fireworks'
 import { SiteFooter } from './components/site-footer'
 import { SiteHeader } from './components/site-header'
+import { accentScript } from './lib/accent'
 import { themeScript } from './lib/mode'
 
 import './app.css'
@@ -44,6 +45,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         */}
         {/* eslint-disable-next-line react/no-danger */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* A module-local constant too (lib/accent.ts). */}
+        {/* eslint-disable-next-line react/no-danger */}
+        <script dangerouslySetInnerHTML={{ __html: accentScript }} />
 
         {/* Futura PT + Harfang Pro, from Adobe Fonts (ADR-0004, 2026 amendment). A plain
             stylesheet link rather than the old blocking Typekit script: the CSS names

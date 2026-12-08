@@ -24,11 +24,13 @@
 export default function ContactSent() {
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="mx-auto max-w-[var(--width-content)]">
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Message sent</h1>
-        <p className="mt-2 max-w-[52ch] text-sm text-muted-foreground">
-          Thanks — that reached me. I read everything and reply to anything that wants a reply.
-        </p>
+      <div className="mx-auto max-w-[var(--width-wide)]">
+        <div className="max-w-[var(--width-content)]">
+          <h1 className="font-display text-2xl font-semibold tracking-tight">Message sent</h1>
+          <p className="mt-2 max-w-[52ch] text-sm text-muted-foreground">
+            Thanks — that reached me. I read everything and reply to anything that wants a reply.
+          </p>
+        </div>
       </div>
     </main>
   )

@@ -58,49 +58,51 @@ import { PROFILES } from '../data/profiles'
 export default function Contact() {
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="mx-auto max-w-[var(--width-content)]">
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Contact</h1>
-        <p className="mt-1 max-w-[52ch] text-sm text-muted-foreground">
-          Send a message and it reaches me directly. For anything public, the profile links below are the faster route.
-        </p>
+      <div className="mx-auto max-w-[var(--width-wide)]">
+        <div className="max-w-[var(--width-content)]">
+          <h1 className="font-display text-2xl font-semibold tracking-tight">Contact</h1>
+          <p className="mt-1 max-w-[52ch] text-sm text-muted-foreground">
+            Send a message and it reaches me directly. For anything public, the profile links below are the faster
+            route.
+          </p>
 
-        <form
-          name="contact"
-          method="POST"
-          action="/contact/sent/"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          className="contact-form mt-6"
-        >
-          <div className="contact-field">
-            <label className="contact-label" htmlFor="contact-name">
-              Name
-            </label>
-            <input className="contact-input" id="contact-name" name="name" type="text" autoComplete="name" required />
-          </div>
+          <form
+            name="contact"
+            method="POST"
+            action="/contact/sent/"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            className="contact-form mt-6"
+          >
+            <div className="contact-field">
+              <label className="contact-label" htmlFor="contact-name">
+                Name
+              </label>
+              <input className="contact-input" id="contact-name" name="name" type="text" autoComplete="name" required />
+            </div>
 
-          <div className="contact-field">
-            <label className="contact-label" htmlFor="contact-email">
-              Email
-            </label>
-            <input
-              className="contact-input"
-              id="contact-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-            />
-          </div>
+            <div className="contact-field">
+              <label className="contact-label" htmlFor="contact-email">
+                Email
+              </label>
+              <input
+                className="contact-input"
+                id="contact-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+              />
+            </div>
 
-          <div className="contact-field">
-            <label className="contact-label" htmlFor="contact-message">
-              Message
-            </label>
-            <textarea className="contact-textarea" id="contact-message" name="message" rows={7} required />
-          </div>
+            <div className="contact-field">
+              <label className="contact-label" htmlFor="contact-message">
+                Message
+              </label>
+              <textarea className="contact-textarea" id="contact-message" name="message" rows={7} required />
+            </div>
 
-          {/*
+            {/*
             The honeypot. Bots complete it, humans never see it, and Netlify
             rejects any submission that arrives with it filled. `aria-hidden` and
             `tabIndex={-1}` so it is unreachable rather than merely invisible —
@@ -108,30 +110,31 @@ export default function Contact() {
             to be left empty. Netlify strips the `netlify-honeypot` attribute
             above during post-processing.
           */}
-          <p className="contact-honeypot" aria-hidden="true">
-            <label>
-              Leave this field empty
-              <input name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
-            </label>
-          </p>
+            <p className="contact-honeypot" aria-hidden="true">
+              <label>
+                Leave this field empty
+                <input name="bot-field" type="text" tabIndex={-1} autoComplete="off" />
+              </label>
+            </p>
 
-          <button className="contact-submit" type="submit">
-            Send
-          </button>
-        </form>
+            <button className="contact-submit" type="submit">
+              Send
+            </button>
+          </form>
 
-        <section className="mt-10 border-t border-border-subtle pt-5">
-          <h2 className="eyebrow">Elsewhere</h2>
-          <ul className="mt-2 grid list-none gap-1 p-0 text-sm">
-            {PROFILES.map((p) => (
-              <li key={p.label}>
-                <a href={p.href} className="no-underline hover:underline">
-                  {p.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <section className="mt-10 border-t border-border-subtle pt-5">
+            <h2 className="eyebrow">Elsewhere</h2>
+            <ul className="mt-2 grid list-none gap-1 p-0 text-sm">
+              {PROFILES.map((p) => (
+                <li key={p.label}>
+                  <a href={p.href} className="no-underline hover:underline">
+                    {p.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </div>
     </main>
   )

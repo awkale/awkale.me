@@ -14,35 +14,39 @@ import { SiteSearch } from './site-search'
  */
 export function SiteHeader() {
   return (
-    <header className="site-header sticky top-0 z-20 flex flex-wrap items-center gap-x-6 gap-y-2 px-[var(--gutter)] py-2.5">
-      <Link to="/" className="site-mark display-caps no-underline">
-        awkale.me
-      </Link>
+    <header className="site-header sticky top-0 z-20 px-[var(--gutter)] py-2.5">
+      {/* The same container as the pages and the footer. The rule under the header
+          still runs the full width. */}
+      <div className="mx-auto flex max-w-[var(--width-wide)] flex-wrap items-center gap-x-6 gap-y-2">
+        <Link to="/" className="site-mark display-caps no-underline">
+          awkale.me
+        </Link>
 
-      {/* NavLink, not Link: aria-current="page" is what draws the accent bar under
+        {/* NavLink, not Link: aria-current="page" is what draws the accent bar under
           the current section (dexel.css). `end` so /cello/ is not also "current"
           on every composer page beneath it. */}
-      <nav className="site-nav mr-auto flex flex-wrap gap-x-5 gap-y-1">
-        <NavLink to="/projects/" end>
-          Projects
-        </NavLink>
-        <NavLink to="/cello/" end>
-          Cello
-        </NavLink>
-        <NavLink to="/cheatsheets/" end>
-          Cheat sheets
-        </NavLink>
-        <NavLink to="/about/" end>
-          About
-        </NavLink>
-      </nav>
+        <nav className="site-nav mr-auto flex flex-wrap gap-x-5 gap-y-1">
+          <NavLink to="/projects/" end>
+            Projects
+          </NavLink>
+          <NavLink to="/cello/" end>
+            Cello
+          </NavLink>
+          <NavLink to="/cheatsheets/" end>
+            Cheat sheets
+          </NavLink>
+          <NavLink to="/about/" end>
+            About
+          </NavLink>
+        </nav>
 
-      {/* ADR-0011: site-wide, in the header of every page — including Projects,
+        {/* ADR-0011: site-wide, in the header of every page — including Projects,
           because a search that cannot find a case study is a site-wide search
           that quietly isn't one. It loads its index on first interaction. */}
-      <SiteSearch />
+        <SiteSearch />
 
-      <ModeToggle />
+        <ModeToggle />
+      </div>
     </header>
   )
 }

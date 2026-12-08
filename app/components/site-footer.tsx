@@ -21,13 +21,15 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[var(--width-wide)] flex-wrap items-center gap-x-6 gap-y-3">
         <nav className="flex flex-wrap gap-4">
           {PROFILES.map((p) => (
-            <a key={p.label} href={p.href}>
+            <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer">
               {p.label}
             </a>
           ))}
         </nav>
 
-        <Link to="/contact/">Contact</Link>
+        <Link to="/contact/" target="_blank" rel="noopener noreferrer">
+          Contact
+        </Link>
       </div>
     </footer>
   )

@@ -144,6 +144,12 @@
     color: var(--link-hover);
   }
 
+  /* A link in running text is underlined, so it does not depend on weight alone.
+     Links that carry a class are chrome or controls and style themselves. */
+  main :is(p, li) a:not([class]) {
+    text-decoration-line: underline;
+  }
+
   a:visited {
     color: var(--link-visited);
   }
@@ -158,9 +164,10 @@
     outline-offset: 2px;
   }
 
-  /* Dates and counts line up down a column of 121 rows. */
+  /* Dates and counts line up down a column of 121 rows. Set in Harfang Pro, whose
+     digits are all one width, so they line up without a monospaced face. */
   .tabular {
-    font-family: var(--face-mono);
+    font-family: var(--face-serif);
     font-variant-numeric: tabular-nums;
   }
 

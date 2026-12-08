@@ -264,11 +264,10 @@
 }
 
 /* The only table-specific rules in the file, keyed on COLUMN ids. `date` is the
-   concerts index's; `performances` is a works table's count and takes the same
-   tabular figures the plain table gave it, minus the mono face — it is a one- or
-   two-digit number, not a date whose columns have to line up. */
+   concerts index's; `performances` is a works table's count. Both take tabular
+   figures in Harfang Pro, the face numbers are set in. */
 .archive-cell-date {
-  font-family: var(--font-mono);
+  font-family: var(--font-serif);
   font-variant-numeric: tabular-nums;
 }
 

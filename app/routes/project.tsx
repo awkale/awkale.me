@@ -39,29 +39,31 @@ export default function Project({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <article className="mx-auto max-w-[var(--width-content)]">
-        <p className="kicker">Case study</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight">{project.title}</h1>
-        {meta ? <p className="mt-1 text-sm text-muted-foreground">{meta}</p> : null}
-        <p className="mt-3 max-w-[52ch] text-base text-muted-foreground">{project.summary}</p>
-        {project.liveUrl || project.repoUrl ? (
-          <p className="mt-3 flex gap-4 text-sm">
-            {project.liveUrl ? (
-              <a href={project.liveUrl} rel="noreferrer">
-                Live site
-              </a>
-            ) : null}
-            {project.repoUrl ? (
-              <a href={project.repoUrl} rel="noreferrer">
-                Repository
-              </a>
-            ) : null}
-          </p>
-        ) : null}
-        <div className="typeset typeset-reading">
-          <RichText node={project.body} media={{ assets: images, groups: imageGroups }} />
-        </div>
-      </article>
+      <div className="mx-auto max-w-[var(--width-wide)]">
+        <article className="max-w-[var(--width-content)]">
+          <p className="kicker">Case study</p>
+          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight">{project.title}</h1>
+          {meta ? <p className="mt-1 text-sm text-muted-foreground">{meta}</p> : null}
+          <p className="mt-3 max-w-[52ch] text-base text-muted-foreground">{project.summary}</p>
+          {project.liveUrl || project.repoUrl ? (
+            <p className="mt-3 flex gap-4 text-sm">
+              {project.liveUrl ? (
+                <a href={project.liveUrl} rel="noreferrer">
+                  Live site
+                </a>
+              ) : null}
+              {project.repoUrl ? (
+                <a href={project.repoUrl} rel="noreferrer">
+                  Repository
+                </a>
+              ) : null}
+            </p>
+          ) : null}
+          <div className="typeset typeset-reading">
+            <RichText node={project.body} media={{ assets: images, groups: imageGroups }} />
+          </div>
+        </article>
+      </div>
     </main>
   )
 }

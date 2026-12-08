@@ -1007,6 +1007,25 @@ amendment that said Adobe Fonts "is out", for these two faces only.
   Monotype/ParaType remains the way out, and is a change to `tokens.css`, `app.css`,
   `root.tsx` and `_headers` only.
 
+### Numbers are set in Harfang Pro (AWK-107)
+
+Alex asked for Harfang for numbers. Dates and counts (`.tabular` and the concerts
+table's date column) move from JetBrains Mono to Harfang Pro. Its digits are all one
+width, so columns still line up. JetBrains Mono remains for code.
+
+### The projects index and /cello/ are posters (AWK-107)
+
+Alex asked for links more interesting than a table, with no counts. `/projects/` and
+`/cello/` use solid cards instead. A project with no case study is a flat outline,
+which keeps ADR-0003's rule that nothing looks clickable unless it is.
+
+### The accent fades, and whole rows are links (AWK-107)
+
+Alex found the stepped colour wheel jumpy. Each scale now holds for 6s and fades into
+the next over 2s. The blend between two steps during a fade is the one exception to
+"stock steps only", accepted by Alex. Rows on the performance and cheat sheet pages
+are one link each and fill with the accent on hover.
+
 ### Not done
 
 Rotating the vertical text on the

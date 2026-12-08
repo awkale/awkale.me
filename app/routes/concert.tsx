@@ -77,7 +77,7 @@ export default function Concert({ loaderData }: Route.ComponentProps) {
           </thead>
           <tbody>
             {concert.program.map((item) => (
-              <tr key={item.id} className="hover:bg-muted">
+              <tr key={item.id}>
                 <td className="tabular border-b border-border-subtle px-2 py-1.5 text-right align-baseline text-muted-foreground">
                   {item.order}
                 </td>
@@ -97,7 +97,7 @@ export default function Concert({ loaderData }: Route.ComponentProps) {
                   {item.composerSlug && item.workSlug ? (
                     <Link
                       to={`/concerts/composers/${item.composerSlug}/works/${item.workSlug}/`}
-                      className="no-underline hover:underline"
+                      className="row-stretch no-underline"
                     >
                       {item.label}
                     </Link>
@@ -126,8 +126,10 @@ export default function Concert({ loaderData }: Route.ComponentProps) {
             <h2 className="eyebrow">Recordings</h2>
             <ul className="m-0 mt-1.5 list-none p-0 text-sm">
               {concert.recordings.map((recording) => (
-                <li key={recording.id} className="py-0.5">
-                  <a href={recording.url}>{recording.label}</a>
+                <li key={recording.id}>
+                  <a href={recording.url} className="row-link block px-2 py-1">
+                    {recording.label}
+                  </a>
                 </li>
               ))}
             </ul>

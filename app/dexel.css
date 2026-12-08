@@ -146,10 +146,12 @@ a:focus-visible {
    longer be a fill — the wheel passes through orange, so a fill would vanish for a
    stretch of the 200s. On this page the accent role is played by ink instead: the
    band, the kicker bar, the nav underline and the hover fill are all ink with
-   orange text, and the wheel is switched off here so nothing else on the page
+   orange text, and the wheel is overridden here so nothing else on the page
    moves either. */
 :root:has(.home-grid) {
-  animation: none;
+  /* !important beats the wheel without stopping it, so it is still in step with the
+     clock on the next page. */
+  --accent-8: var(--orange-8) !important;
   --paper: var(--orange-9);
   --ink: var(--ink-on-solid);
   --n-2: var(--orange-10);
@@ -159,7 +161,10 @@ a:focus-visible {
   --n-7: var(--ink);
   --n-8: var(--ink);
   --n-11: var(--ink);
-  --accent-9: var(--ink);
+  --accent-9: var(--ink) !important;
+  --accent-10: var(--orange-10) !important;
+  --accent-11: var(--orange-11) !important;
+  --accent-12: var(--orange-12) !important;
   --on-accent: var(--orange-9);
 }
 
@@ -379,4 +384,172 @@ a.dir-row:hover {
   border-block-end: 3px solid var(--ink);
   font-weight: 700;
   color: var(--ink);
+}
+
+/* --- the cello page's posters ------------------------------------------------ */
+/* Two Dexel cards side by side, unequal on purpose: one in the accent, one in ink.
+   Each hover swaps in the other's colours. */
+.posters {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (width >= 40rem) {
+  .posters {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.poster {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 17rem;
+  padding: 1.25rem;
+  text-decoration: none;
+}
+
+.poster-title {
+  font-family: var(--face-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.poster-desc {
+  border-block-start: 2px solid;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* The big glyph sits at the top of each card. */
+.poster-arrow,
+.poster-mark {
+  order: -1;
+  margin-block-end: auto;
+  font-family: var(--face-display);
+  font-weight: 800;
+  font-size: 6rem;
+  line-height: 0.8;
+}
+
+.poster-accent,
+.poster-ink:hover {
+  background: var(--accent-9);
+  color: var(--on-accent);
+}
+
+.poster-ink,
+.poster-accent:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The projects index uses the same cards. Case studies take half the row each; a
+   project with no page yet is a shorter outline in thirds, and does not react. */
+.project-posters {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.project-posters .poster {
+  height: 100%;
+}
+
+.poster-meta {
+  margin-block-start: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.poster-flat {
+  justify-content: flex-start;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.project-posters .poster-flat {
+  min-height: 0;
+}
+
+.poster-flat .poster-title {
+  font-size: 1.25rem;
+}
+
+@media (width >= 40rem) {
+  .project-posters {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .project-posters > li {
+    grid-column: span 3;
+  }
+
+  .project-posters > li:has(.poster-flat) {
+    grid-column: span 2;
+  }
+}
+
+/* A list row that is one link, changing colour as the home page's rows do. */
+a.row-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.row-link-note {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+a.row-link:hover {
+  background: var(--accent-9);
+  color: var(--on-accent);
+}
+
+a.row-link:hover .row-link-note {
+  color: var(--on-accent);
+}
+
+/* --- whole-row links in tables ------------------------------------------- */
+/* The link stays in its cell, so it works without JavaScript and opens in a new
+   tab like any link, and its ::after covers the row. A `.row-group` is a tbody
+   holding one record over two rows, and is the target instead of either row.
+   `transform` is for Safari before 27, which ignores `position: relative` on a
+   table row (WebKit bug 240961). */
+:is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group) {
+  cursor: pointer;
+  position: relative;
+  transform: translate(0);
+}
+
+.row-stretch::after {
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+:is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group):hover {
+  background-color: var(--accent-9);
+  color: var(--on-accent);
+}
+
+:is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group):hover * {
+  background-color: transparent;
+  color: var(--on-accent);
+}
+
+/* A row's fill fades in briefly. Its text switches at once: a transition on `color`
+   restarts at every level of nesting as the parent's value moves, which made the
+   text lag well behind. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(tr:has(.row-stretch), tbody.row-group),
+  a.row-link,
+  a.dir-row {
+    transition: background-color 120ms ease;
+  }
 }
