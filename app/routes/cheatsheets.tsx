@@ -16,7 +16,7 @@ export default function Cheatsheets() {
           <ul className="mt-6 divide-y divide-border-subtle border-y border-border-subtle text-sm">
             {cheatsheets.map((sheet) => (
               <li key={sheet.slug} className="flex flex-wrap items-baseline gap-x-4 py-3">
-                <Link to={`/cheatsheets/${sheet.slug}/`} className="font-medium no-underline hover:underline">
+                <Link to={`/cheatsheets/${sheet.slug}/`} className="font-medium underline">
                   {sheet.title}
                 </Link>
                 <span className="text-muted-foreground">{sheet.note}</span>
