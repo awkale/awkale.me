@@ -39,7 +39,7 @@ export default function Project({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <article className="mx-auto max-w-[var(--width-content)]">
+      <article className="max-w-[var(--width-content)]">
         <p className="kicker">Case study</p>
         <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight">{project.title}</h1>
         {meta ? <p className="mt-1 text-sm text-muted-foreground">{meta}</p> : null}

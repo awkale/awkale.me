@@ -222,7 +222,7 @@ export default function Concerts({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="mx-auto max-w-[var(--width-wide)]">
+      <div className="max-w-[var(--width-wide)]">
         <h1 className="font-display text-2xl font-semibold tracking-tight">Performance history</h1>
 
         {/* Career totals, and they do NOT respond to the filter. `121 concerts ·

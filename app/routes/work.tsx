@@ -43,7 +43,7 @@ export default function Work({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="mx-auto max-w-[var(--width-wide)]">
+      <div className="max-w-[var(--width-wide)]">
         <p className="kicker">
           <Link to={`/concerts/composers/${work.composerSlug}/`} className="no-underline hover:underline">
             {work.composerName}

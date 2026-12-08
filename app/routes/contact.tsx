@@ -58,7 +58,7 @@ import { PROFILES } from '../data/profiles'
 export default function Contact() {
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="mx-auto max-w-[var(--width-content)]">
+      <div className="max-w-[var(--width-content)]">
         <h1 className="font-display text-2xl font-semibold tracking-tight">Contact</h1>
         <p className="mt-1 max-w-[52ch] text-sm text-muted-foreground">
           Send a message and it reaches me directly. For anything public, the profile links below are the faster route.

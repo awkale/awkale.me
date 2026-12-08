@@ -29,7 +29,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="home-grid mx-auto max-w-[var(--width-wide)]">
+      <div className="home-grid max-w-[var(--width-wide)]">
         {/* Type turned on its side beside a heavy bar — Dexel's HERBST 1925. Pure
             decoration, so hidden from assistive tech and from narrow screens. */}
         <div className="spine" aria-hidden="true">

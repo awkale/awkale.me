@@ -46,7 +46,7 @@ export default function Composers({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="mx-auto max-w-[var(--width-wide)]">
+      <div className="max-w-[var(--width-wide)]">
         <h1 className="font-display text-2xl font-semibold tracking-tight">Composers A–Z</h1>
         <p className="mt-1 max-w-[56ch] text-sm text-muted-foreground">{total} composers whose work I have played.</p>
 
