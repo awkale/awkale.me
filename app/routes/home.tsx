@@ -61,7 +61,12 @@ function DirRow({ to, path, desc, n }: { to?: string; path: string; desc: string
     </>
   )
 
-  const grid = 'dir-row grid grid-cols-[1fr_auto] items-baseline gap-4 px-2 py-4 sm:grid-cols-[1fr_16rem_4rem]'
+  /* The description column gives way, never the count. From 72rem the rows sit in
+     half the page, where a fixed 16rem beside "PERFORMANCE" pushed the concert
+     count off screen (AWK-107). The name's floor is that word's width, set on
+     every row so the descriptions stay aligned. */
+  const grid =
+    'dir-row grid grid-cols-[1fr_auto] items-baseline gap-4 px-2 py-4 sm:grid-cols-[minmax(14.5rem,1fr)_minmax(0,16rem)_4rem]'
 
   // A row without a destination is rendered flat, never as a dead link, and not
   // dimmed: Music is work in progress, not a disabled control.
