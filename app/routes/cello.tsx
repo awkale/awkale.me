@@ -1,8 +1,5 @@
 import { Link } from 'react-router'
 
-import { loadArchive } from '../lib/archive'
-import type { Route } from './+types/cello'
-
 /**
  * /cello/ — the landing page for Alex playing the cello, and the front door to
  * the Performance history. Home's "Performance history" row points here rather
@@ -13,17 +10,9 @@ import type { Route } from './+types/cello'
  * Symphony Orchestra, and goes to live music around New York. Do not add years,
  * repertoire claims or family details without asking him.
  *
- * Counts come from the sweep, never quoted (ADR-0006).
+ * The two links are posters, not a list, and carry no counts (AWK-107).
  */
-export async function loader() {
-  const { concerts, composers } = await loadArchive()
-
-  return { counts: { concerts: concerts.length, composers: composers.length } }
-}
-
-export default function Cello({ loaderData }: Route.ComponentProps) {
-  const { counts } = loaderData
-
+export default function Cello() {
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
       {/* Left-aligned: the wide wrapper puts the left edge where /concerts/ has it,
@@ -45,22 +34,19 @@ export default function Cello({ loaderData }: Route.ComponentProps) {
             I keep a record of the concerts I played, so I can look up what we performed and who wrote it.
           </p>
 
-          <ul className="mt-4 divide-y divide-border-subtle border-y border-border-subtle text-sm">
-            <li className="flex flex-wrap items-baseline gap-x-4 py-3">
-              <Link to="/concerts/" className="font-medium no-underline hover:underline">
-                Concert index
-              </Link>
-              <span className="text-muted-foreground">Every concert, filterable by conductor and hall</span>
-              <span className="tabular ml-auto">{counts.concerts}</span>
-            </li>
-            <li className="flex flex-wrap items-baseline gap-x-4 py-3">
-              <Link to="/concerts/composers/" className="font-medium no-underline hover:underline">
-                Composers A–Z
-              </Link>
-              <span className="text-muted-foreground">Every composer I played, with their works</span>
-              <span className="tabular ml-auto">{counts.composers}</span>
-            </li>
-          </ul>
+          <nav className="posters mt-6" aria-label="The archive">
+            <Link to="/concerts/" className="poster poster-accent">
+              <span className="poster-arrow" aria-hidden="true">
+                →
+              </span>
+              <span className="poster-title">Concert index</span>
+              <span className="poster-desc">Every concert, filterable by conductor and hall</span>
+            </Link>
+            <Link to="/concerts/composers/" className="poster poster-ink">
+              <span className="poster-title">Composers</span> <span className="poster-mark">A–Z</span>
+              <span className="poster-desc">Every composer I played, with their works</span>
+            </Link>
+          </nav>
         </div>
       </div>
     </main>

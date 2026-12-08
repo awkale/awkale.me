@@ -380,3 +380,65 @@ a.dir-row:hover {
   font-weight: 700;
   color: var(--ink);
 }
+
+/* --- the cello page's posters ------------------------------------------------ */
+/* Two Dexel cards side by side, unequal on purpose: one in the accent, one in ink.
+   Each hover swaps in the other's colours. */
+.posters {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (width >= 40rem) {
+  .posters {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.poster {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 17rem;
+  padding: 1.25rem;
+  text-decoration: none;
+}
+
+.poster-title {
+  font-family: var(--face-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.poster-desc {
+  border-block-start: 2px solid;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* The big glyph sits at the top of each card. */
+.poster-arrow,
+.poster-mark {
+  order: -1;
+  margin-block-end: auto;
+  font-family: var(--face-display);
+  font-weight: 800;
+  font-size: 6rem;
+  line-height: 0.8;
+}
+
+.poster-accent,
+.poster-ink:hover {
+  background: var(--accent-9);
+  color: var(--on-accent);
+}
+
+.poster-ink,
+.poster-accent:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
