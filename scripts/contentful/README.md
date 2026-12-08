@@ -647,7 +647,8 @@ python3 scripts/contentful/seed_period_and_forms.py --apply
 The harvest ends by comparing itself with the `imslp-harvest.json` at `HEAD`
 (AWK-84). It names every Work or Composer that lost a form, style or era, says
 whether the row kept its IMSLP page or stopped matching one, and counts the rows
-that gained. It informs and never aborts, so read it before committing.
+that gained. It informs and never aborts, so read it before committing. A row
+that left scope altogether is not compared.
 
 Seven things are worth knowing before running it.
 

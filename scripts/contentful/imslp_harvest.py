@@ -509,10 +509,11 @@ def compare_harvests(before, after):
     """The closing report's lines on what moved between two harvest documents.
 
     It informs and never aborts: whether a loss is right is a person's call.
-    A row `before` never held is new to scope rather than a loss.
+    A row `before` never held is new to scope rather than a loss, and a row
+    that has left scope since is not compared.
     """
-    losses, lost, gained = [], 0, 0
-    for section, label, name, facts in _COMPARED:
+    loss_lines, lost, gained = [], 0, 0
+    for section, label, title_field, facts in _COMPARED:
         for entry_id, row in after[section].items():
             old = before[section].get(entry_id)
             if old is None:
@@ -529,15 +530,15 @@ def compare_harvests(before, after):
                 page = f"kept its page: {now}"
             else:
                 page = f"changed page: {was} → {now}"
-            losses.append(f"    {label}  {row[name]} — {page}")
-            losses += [
+            loss_lines.append(f"    {label}  {row[title_field]} — {page}")
+            loss_lines += [
                 f"      {fact}: {', '.join(old[fact])} → {', '.join(row[fact]) or 'none'}"
                 for fact in shrunk
             ]
     return [
         "since the committed harvest:",
         f"  rows that lost a fact        {lost}",
-        *losses,
+        *loss_lines,
         f"  rows that gained one         {gained}",
     ]
 

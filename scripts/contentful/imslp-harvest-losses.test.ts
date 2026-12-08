@@ -34,7 +34,6 @@ const archive = {
     { sys: { id: 'pi-1' }, fields: { work: link('wrk-concerto') } },
     { sys: { id: 'pi-2' }, fields: { work: link('wrk-suite') } },
   ],
-  concert: [{ sys: { id: 'cnc-1' }, fields: { attended: true, program: [link('pi-1'), link('pi-2')] } }],
 }
 
 // Without the GIT_* variables a hook exports, which would point at this repository.
@@ -63,8 +62,9 @@ function repository() {
 
   const cache = (name: string, value: unknown) => writeFileSync(join(root, '.imslp-cache', name), JSON.stringify(value))
 
-  function harvest({ eras = [], categories = {}, pages = [CONCERTO, SUITE] }: Imslp) {
-    cache('archive.json', archive)
+  function harvest({ eras = [], categories = {}, pages = [CONCERTO, SUITE] }: Imslp, played = ['pi-1', 'pi-2']) {
+    const concert = { sys: { id: 'cnc-1' }, fields: { attended: true, program: played.map(link) } }
+    cache('archive.json', { ...archive, concert: [concert] })
     cache('composer-index.json', ['Category:Grieg, Edvard'])
     cache('eras.json', { 'Grieg, Edvard': { eras, missing: false } })
     cache('members.json', { 'Grieg, Edvard': pages })
@@ -146,10 +146,8 @@ describe('what a re-harvest lost — AWK-84', () => {
 
   it('does not call a row the committed file never held a loss', () => {
     const repo = repository()
-    archive.concert[0].fields.program = [link('pi-2')]
-    repo.harvest(full)
+    repo.harvest(full, ['pi-2'])
     repo.commit()
-    archive.concert[0].fields.program = [link('pi-1'), link('pi-2')]
 
     const { stdout } = repo.harvest({ ...full, categories: {} })
 
