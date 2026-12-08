@@ -28,6 +28,7 @@ const item = (over: Partial<ProgramEntry> = {}): ProgramEntry => ({
   composerSlug: 'beethoven-ludwig-van',
   composerName: 'Beethoven, Ludwig van',
   arrangerName: null,
+  arrangerSlug: null,
   arrangementType: null,
   conductorName: 'Nicholas Armstrong',
   conductorIsOwn: false,
@@ -124,8 +125,69 @@ describe('/concerts/:date credits (AWK-68)', () => {
   it('leaves the work title a link with the Credits beneath it', () => {
     const container = renderConcert([item({ credits: ['Willis Huang, Violin'] })])
 
-    const link = container.querySelector('tbody a')
+    const link = container.querySelectorAll('tbody td')[2].querySelector('a')
     expect(link?.textContent).toBe('Symphony No. 5')
     expect(link?.getAttribute('href')).toBe('/concerts/composers/beethoven-ludwig-van/works/symphony-no-5-in-c-minor/')
+  })
+})
+
+/** The composer cell of the first programme row. */
+const composerCell = (container: HTMLElement) => container.querySelectorAll('tbody td')[1]
+
+const linksIn = (element: Element) =>
+  [...element.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])
+
+describe('/concerts/:date kicker', () => {
+  afterEach(cleanup)
+
+  it('links back to the concerts overview', () => {
+    const kicker = renderConcert([item()]).querySelector('.kicker')!
+
+    expect(linksIn(kicker)).toEqual([['Concert', '/concerts/']])
+  })
+})
+
+describe('/concerts/:date composer links (AWK-106)', () => {
+  afterEach(cleanup)
+
+  it('links the composer’s name to the composer’s page', () => {
+    const cell = composerCell(renderConcert([item()]))
+
+    expect(linksIn(cell)).toEqual([['Beethoven, Ludwig van', '/concerts/composers/beethoven-ludwig-van/']])
+  })
+
+  it('leaves a composer with no page as plain text', () => {
+    const cell = composerCell(renderConcert([item({ composerSlug: null })]))
+
+    expect(cell.textContent).toBe('Beethoven, Ludwig van')
+    expect(linksIn(cell)).toEqual([])
+  })
+
+  it('links an arranger who has a page, apart from the composer', () => {
+    const cell = composerCell(
+      renderConcert([item({ arrangerName: 'Ravel', arrangerSlug: 'ravel-maurice', arrangementType: 'Orchestration' })])
+    )
+
+    expect(cell.textContent).toBe('Beethoven, Ludwig van, orch. Ravel')
+    expect(linksIn(cell)).toEqual([
+      ['Beethoven, Ludwig van', '/concerts/composers/beethoven-ludwig-van/'],
+      ['Ravel', '/concerts/composers/ravel-maurice/'],
+    ])
+  })
+
+  it('leaves an arranger with no page as plain text', () => {
+    const cell = composerCell(renderConcert([item({ arrangerName: 'Ellington', arrangementType: 'Arrangement' })]))
+
+    expect(cell.textContent).toBe('Beethoven, Ludwig van, arr. Ellington')
+    expect(linksIn(cell)).toHaveLength(1)
+  })
+
+  it('lifts each name above the whole-row link, without nesting one link in another', () => {
+    const container = renderConcert([item({ arrangerName: 'Ravel', arrangerSlug: 'ravel-maurice' })])
+
+    expect(container.querySelectorAll('a a')).toHaveLength(0)
+    for (const link of composerCell(container).querySelectorAll('a')) {
+      expect(link.classList.contains('row-above')).toBe(true)
+    }
   })
 })

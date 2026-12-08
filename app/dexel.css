@@ -540,6 +540,19 @@ a.row-link:hover {
   position: absolute;
 }
 
+/* A second link in such a row, sitting above the stretched one. */
+.row-above {
+  position: relative;
+  z-index: 1;
+}
+
+/* The row is already filled when this is under the pointer, so it inverts to show
+   that it goes somewhere else. */
+tbody > tr:has(.row-stretch) a.row-above:is(:hover, :focus-visible) {
+  background-color: var(--on-accent);
+  color: var(--accent-9);
+}
+
 :is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group):hover {
   --row-fg: var(--on-accent);
   --row-muted: var(--on-accent);
