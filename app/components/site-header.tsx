@@ -17,7 +17,7 @@ export function SiteHeader() {
     <header className="site-header sticky top-0 z-20 px-[var(--gutter)] py-2.5">
       {/* The same container as the pages and the footer. The rule under the header
           still runs the full width. */}
-      <div className="flex max-w-[var(--width-wide)] flex-wrap items-center gap-x-6 gap-y-2">
+      <div className="mx-auto flex max-w-[var(--width-wide)] flex-wrap items-center gap-x-6 gap-y-2">
         <Link to="/" className="site-mark display-caps no-underline">
           awkale.me
         </Link>

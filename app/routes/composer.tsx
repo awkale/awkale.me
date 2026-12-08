@@ -88,7 +88,7 @@ export default function Composer({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="max-w-[var(--width-wide)]">
+      <div className="mx-auto max-w-[var(--width-wide)]">
         <p className="kicker">
           <Link to="/concerts/composers/" className="no-underline hover:underline">
             Composers

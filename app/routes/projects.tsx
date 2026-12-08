@@ -29,7 +29,7 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="max-w-[var(--width-wide)]">
+      <div className="mx-auto max-w-[var(--width-wide)]">
         <h1 className="font-display text-2xl font-semibold tracking-tight">Projects</h1>
         <p className="mt-1 max-w-[56ch] text-sm text-muted-foreground">
           {projects.length === 0 ? 'Nothing published yet.' : `${withBody} of ${projects.length} carry case studies.`}

@@ -18,7 +18,7 @@ import { PROFILES } from '../data/profiles'
 export function SiteFooter() {
   return (
     <footer className="site-footer mt-[var(--space-section)] px-[var(--gutter)] py-6">
-      <div className="flex max-w-[var(--width-wide)] flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="mx-auto flex max-w-[var(--width-wide)] flex-wrap items-center gap-x-6 gap-y-3">
         <nav className="flex flex-wrap gap-4">
           {PROFILES.map((p) => (
             <a key={p.label} href={p.href}>

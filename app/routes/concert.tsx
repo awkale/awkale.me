@@ -43,7 +43,7 @@ export default function Concert({ loaderData }: Route.ComponentProps) {
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
-      <div className="max-w-[var(--width-wide)]">
+      <div className="mx-auto max-w-[var(--width-wide)]">
         <p className="kicker">Concert</p>
         <h1 className="mt-2 font-display text-2xl font-semibold tracking-tight">{formatDate(concert.date)}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
