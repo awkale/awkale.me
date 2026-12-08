@@ -125,7 +125,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :root {
-    animation: accent-wheel 80s linear infinite;
+    animation: accent-wheel 80s linear var(--accent-delay, 0s) infinite;
   }
 }
 

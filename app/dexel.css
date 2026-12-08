@@ -146,10 +146,12 @@ a:focus-visible {
    longer be a fill — the wheel passes through orange, so a fill would vanish for a
    stretch of the 200s. On this page the accent role is played by ink instead: the
    band, the kicker bar, the nav underline and the hover fill are all ink with
-   orange text, and the wheel is switched off here so nothing else on the page
+   orange text, and the wheel is overridden here so nothing else on the page
    moves either. */
 :root:has(.home-grid) {
-  animation: none;
+  /* !important beats the wheel without stopping it, so it is still in step with the
+     clock on the next page. */
+  --accent-8: var(--orange-8) !important;
   --paper: var(--orange-9);
   --ink: var(--ink-on-solid);
   --n-2: var(--orange-10);
@@ -159,7 +161,10 @@ a:focus-visible {
   --n-7: var(--ink);
   --n-8: var(--ink);
   --n-11: var(--ink);
-  --accent-9: var(--ink);
+  --accent-9: var(--ink) !important;
+  --accent-10: var(--orange-10) !important;
+  --accent-11: var(--orange-11) !important;
+  --accent-12: var(--orange-12) !important;
   --on-accent: var(--orange-9);
 }
 
