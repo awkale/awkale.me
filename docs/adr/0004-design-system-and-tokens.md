@@ -1013,6 +1013,12 @@ Alex asked for Harfang for numbers. Dates and counts (`.tabular` and the concert
 table's date column) move from JetBrains Mono to Harfang Pro. Its digits are all one
 width, so columns still line up. JetBrains Mono remains for code.
 
+### The projects index and /cello/ are posters (AWK-107)
+
+Alex asked for links more interesting than a table, with no counts. `/projects/` and
+`/cello/` use solid cards instead. A project with no case study is a flat outline,
+which keeps ADR-0003's rule that nothing looks clickable unless it is.
+
 ### Not done
 
 Rotating the vertical text on the

@@ -442,3 +442,50 @@ a.dir-row:hover {
   background: var(--ink);
   color: var(--paper);
 }
+
+/* The projects index uses the same cards. Case studies take half the row each; a
+   project with no page yet is a shorter outline in thirds, and does not react. */
+.project-posters {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.project-posters .poster {
+  height: 100%;
+}
+
+.poster-meta {
+  margin-block-start: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.poster-flat {
+  justify-content: flex-start;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.project-posters .poster-flat {
+  min-height: 0;
+}
+
+.poster-flat .poster-title {
+  font-size: 1.25rem;
+}
+
+@media (width >= 40rem) {
+  .project-posters {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .project-posters > li {
+    grid-column: span 3;
+  }
+
+  .project-posters > li:has(.poster-flat) {
+    grid-column: span 2;
+  }
+}

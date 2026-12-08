@@ -4,18 +4,14 @@ import { loadArchive } from '../lib/archive'
 import type { Route } from './+types/projects'
 
 /**
- * Direction B renders the index as a table rather than a card grid.
+ * The index is a set of posters, like /cello/'s, with no table and no counts
+ * (AWK-107).
  *
  * The property ADR-0003 protects: a stub graduates to a case study by filling
- * one field — no migration, no new entry, no URL change. So there is ONE row
- * component varying on data presence, not two. The title is a link only when a
- * body exists; otherwise it is flat text. A card that looks clickable but is
- * not is worse than an obviously flat one.
- *
- * The `project` type is EMPTY in Contentful as of AWK-39 — creating the five
- * entries is AWK-43 — so this index legitimately renders no rows today. That is
- * the fail-closed behaviour working: nothing publishes until something is
- * authored.
+ * one field — no migration, no new entry, no URL change. So there is ONE card
+ * component varying on data presence, not two. A card is a link only when a
+ * body exists; otherwise it is an outline with no arrow and no hover. A card
+ * that looks clickable but is not is worse than an obviously flat one.
  */
 export async function loader() {
   const { projects } = await loadArchive()
@@ -25,56 +21,49 @@ export async function loader() {
 
 export default function Projects({ loaderData }: Route.ComponentProps) {
   const { projects } = loaderData
-  const withBody = projects.filter((p) => p.hasBody).length
+  const caseStudies = projects.filter((p) => p.hasBody)
 
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
       <div className="mx-auto max-w-[var(--width-wide)]">
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Projects</h1>
-        <p className="mt-1 max-w-[56ch] text-sm text-muted-foreground">
-          {projects.length === 0 ? 'Nothing published yet.' : `${withBody} of ${projects.length} carry case studies.`}
-        </p>
+        <div className="max-w-[var(--width-content)]">
+          <h1 className="font-display text-2xl font-semibold tracking-tight">Projects</h1>
+          {projects.length === 0 ? <p className="mt-1 text-sm text-muted-foreground">Nothing published yet.</p> : null}
 
-        <table className="mt-6 w-full border-collapse text-sm">
-          <thead>
-            <tr>
-              <Th className="w-12">Rank</Th>
-              <Th>Title</Th>
-              <Th>Organization</Th>
-              <Th>Years</Th>
-              <Th>Page</Th>
-            </tr>
-          </thead>
-          <tbody>
+          <ul className="project-posters mt-6">
             {projects.map((p) => (
-              <tr key={p.id} className="hover:bg-muted">
-                <Td className="tabular text-muted-foreground">{p.featuredRank ?? '—'}</Td>
-                <Td>
-                  {p.hasBody ? (
-                    <Link to={`/projects/${p.slug}/`} className="font-medium no-underline hover:underline">
-                      {p.title}
-                    </Link>
-                  ) : (
-                    <span className="font-medium">{p.title}</span>
-                  )}
-                  <span className="mt-0.5 block text-[0.9em] text-muted-foreground">{p.summary}</span>
-                </Td>
-                <Td>{p.organization}</Td>
-                <Td className="tabular whitespace-nowrap">{p.years}</Td>
-                <Td className="text-[0.9em] text-muted-foreground">{p.hasBody ? 'case study' : '—'}</Td>
-              </tr>
+              <li key={p.id}>
+                {/* The two fills alternate down the case studies. */}
+                <ProjectPoster project={p} fill={caseStudies.indexOf(p) % 2 === 0 ? 'poster-accent' : 'poster-ink'} />
+              </li>
             ))}
-          </tbody>
-        </table>
+          </ul>
+        </div>
       </div>
     </main>
   )
 }
 
-function Th({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <th className={`eyebrow border-b border-border px-2 py-1.5 text-left font-medium ${className}`}>{children}</th>
-}
+type ListedProject = Route.ComponentProps['loaderData']['projects'][number]
 
-function Td({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <td className={`border-b border-border-subtle px-2 py-1.5 align-baseline ${className}`}>{children}</td>
+function ProjectPoster({ project, fill }: { project: ListedProject; fill: string }) {
+  const meta = [project.organization, project.years].filter(Boolean).join(' · ')
+  const body = (
+    <>
+      <span className="poster-title">{project.title}</span>
+      {meta ? <span className="poster-meta">{meta}</span> : null}
+      <span className="poster-desc">{project.summary}</span>
+    </>
+  )
+
+  if (!project.hasBody) return <div className="poster poster-flat">{body}</div>
+
+  return (
+    <Link to={`/projects/${project.slug}/`} className={`poster ${fill}`}>
+      <span className="poster-arrow" aria-hidden="true">
+        →
+      </span>
+      {body}
+    </Link>
+  )
 }
