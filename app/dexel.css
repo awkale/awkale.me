@@ -356,8 +356,10 @@ a:focus-visible {
 }
 
 .dir-row {
+  --row-fg: var(--ink);
+
   border-block-start: 2px solid var(--ink);
-  color: var(--ink);
+  color: var(--row-fg);
   text-decoration: none;
 }
 
@@ -366,8 +368,9 @@ a:focus-visible {
 }
 
 a.dir-row:hover {
+  --row-fg: var(--on-accent);
+
   background: var(--accent-9);
-  color: var(--on-accent);
 }
 
 .dir-row .dir-path {
@@ -497,22 +500,23 @@ a.dir-row:hover {
 
 /* A list row that is one link, changing colour as the home page's rows do. */
 a.row-link {
-  color: var(--ink);
+  --row-fg: var(--ink);
+  --row-muted: var(--muted-foreground);
+
+  color: var(--row-fg);
   text-decoration: none;
 }
 
 .row-link-note {
-  color: var(--muted-foreground);
+  color: var(--row-muted);
   font-weight: 500;
 }
 
 a.row-link:hover {
-  background: var(--accent-9);
-  color: var(--on-accent);
-}
+  --row-fg: var(--on-accent);
+  --row-muted: var(--on-accent);
 
-a.row-link:hover .row-link-note {
-  color: var(--on-accent);
+  background: var(--accent-9);
 }
 
 /* --- whole-row links in tables ------------------------------------------- */
@@ -522,6 +526,9 @@ a.row-link:hover .row-link-note {
    `transform` is for Safari before 27, which ignores `position: relative` on a
    table row (WebKit bug 240961). */
 :is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group) {
+  --row-fg: var(--foreground);
+  --row-muted: var(--muted-foreground);
+
   cursor: pointer;
   position: relative;
   transform: translate(0);
@@ -547,22 +554,53 @@ tbody > tr:has(.row-stretch) a.row-above:is(:hover, :focus-visible) {
 }
 
 :is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group):hover {
+  --row-fg: var(--on-accent);
+  --row-muted: var(--on-accent);
+
   background-color: var(--accent-9);
-  color: var(--on-accent);
 }
 
-:is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group):hover * {
+:is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group) * {
   background-color: transparent;
-  color: var(--on-accent);
+  color: var(--row-fg);
 }
 
-/* A row's fill fades in briefly. Its text switches at once: a transition on `color`
-   restarts at every level of nesting as the parent's value moves, which made the
-   text lag well behind. */
+:is(tbody:not(.row-group) > tr:has(.row-stretch), tbody.row-group)
+  :is(
+    .text-muted-foreground,
+    .text-muted-foreground *,
+    .archive-cell-programme,
+    .archive-cell-programme *,
+    .archive-cell-period,
+    .archive-cell-forms,
+    .archive-absent,
+    .archive-work-credit
+  ) {
+  color: var(--row-muted);
+}
+
+/* The fill and the text fade together. The text colours are registered properties
+   that only the row transitions, and everything inside follows them: a `color`
+   transition on nested elements restarts at every level and lags. */
+@property --row-fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --row-muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :is(tr:has(.row-stretch), tbody.row-group),
   a.row-link,
   a.dir-row {
-    transition: background-color 120ms ease;
+    transition:
+      background-color 120ms ease,
+      --row-fg 120ms ease,
+      --row-muted 120ms ease;
   }
 }
