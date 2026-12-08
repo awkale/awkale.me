@@ -144,6 +144,12 @@
     color: var(--link-hover);
   }
 
+  /* A link in running text is underlined, so it does not depend on weight alone.
+     Links that carry a class are chrome or controls and style themselves. */
+  main :is(p, li) a:not([class]) {
+    text-decoration-line: underline;
+  }
+
   a:visited {
     color: var(--link-visited);
   }
