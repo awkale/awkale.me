@@ -140,6 +140,14 @@ export type ProgramEntry = {
   arrangerName: string | null
   arrangementType: string | null
   /**
+   * The arranger's composer page, when there is one.
+   *
+   * AWK-106. Null for an arranger with no qualifying work of their own, since
+   * that page is never built. `composerSlug` needs no such check: the composer of
+   * a played work always has a page.
+   */
+  arrangerSlug: string | null
+  /**
    * Who conducted THIS item — the concert's conductor unless the item overrides.
    *
    * AWK-60. `concert.conductor` is a single Link, so a shared concert could name
@@ -747,6 +755,9 @@ export async function sweep(config: ContentfulConfig): Promise<Archive> {
         composerName: composer?.fields.sortName ?? null,
         arrangerName: arrangerNameOf(work, composerById),
         arrangementType: work?.fields.arrangementType ?? null,
+        // Provisional: which composers have a page is known only after every
+        // concert has been swept.
+        arrangerSlug: composerById.get(linkId(work?.fields.arranger) ?? '')?.fields.slug ?? null,
         conductorName: ownConductor ?? conductor,
         conductorIsOwn: ownConductor !== null,
         credits,
@@ -833,6 +844,11 @@ export async function sweep(config: ContentfulConfig): Promise<Archive> {
       }
     })
     .sort((a, b) => a.filingName.localeCompare(b.filingName))
+
+  const composerPages = new Set(publishedComposers.map((c) => c.slug))
+  for (const item of publishedConcerts.flatMap((c) => c.program)) {
+    if (item.arrangerSlug && !composerPages.has(item.arrangerSlug)) item.arrangerSlug = null
+  }
 
   const publishedProjects: Project[] = projects
     .map((project) => ({

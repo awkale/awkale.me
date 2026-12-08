@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 
 import { CreditList } from '../components/credit-list'
-import { loadArchive } from '../lib/archive'
-import { byline, formatDate } from '../lib/format'
+import { loadArchive, type ProgramEntry } from '../lib/archive'
+import { arrangerCredit, formatDate } from '../lib/format'
 import type { Route } from './+types/concert'
 
 /**
@@ -28,6 +28,37 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { concert }
 }
 
+/** A composer's name, linked when they have a page (AWK-106). */
+function ComposerName({ name, slug }: { name: string; slug: string | null }) {
+  if (!slug) return name
+
+  // `row-above` keeps this clickable over the work link, which covers the row.
+  return (
+    <Link to={`/concerts/composers/${slug}/`} className="row-above underline">
+      {name}
+    </Link>
+  )
+}
+
+/** `byline` from lib/format, with each of the two people linked separately. */
+function Byline({ item }: { item: ProgramEntry }) {
+  if (!item.composerName) return '—'
+
+  const credit = arrangerCredit({ arranger: item.arrangerName, arrangementType: item.arrangementType })
+
+  return (
+    <>
+      <ComposerName name={item.composerName} slug={item.composerSlug} />
+      {credit && item.arrangerName ? (
+        <>
+          , {credit.slice(0, -item.arrangerName.length)}
+          <ComposerName name={item.arrangerName} slug={item.arrangerSlug} />
+        </>
+      ) : null}
+    </>
+  )
+}
+
 export default function Concert({ loaderData }: Route.ComponentProps) {
   const { concert } = loaderData
 
@@ -44,7 +75,11 @@ export default function Concert({ loaderData }: Route.ComponentProps) {
   return (
     <main className="px-[var(--gutter)] py-[var(--space-section)]">
       <div className="mx-auto max-w-[var(--width-wide)]">
-        <p className="kicker">Concert</p>
+        <p className="kicker">
+          <Link to="/concerts/" className="no-underline hover:underline">
+            Concert
+          </Link>
+        </p>
         <h1 className="mt-2 font-display text-2xl font-semibold tracking-tight">{formatDate(concert.date)}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {/* Hall and location join with a COMMA and count as one segment, so the
@@ -82,13 +117,7 @@ export default function Concert({ loaderData }: Route.ComponentProps) {
                   {item.order}
                 </td>
                 <td className="border-b border-border-subtle px-2 py-1.5 align-baseline">
-                  {item.composerName
-                    ? byline({
-                        composer: item.composerName,
-                        arranger: item.arrangerName,
-                        arrangementType: item.arrangementType,
-                      })
-                    : '—'}
+                  <Byline item={item} />
                 </td>
                 <td className="border-b border-border-subtle px-2 py-1.5 align-baseline">
                   {/* Works are addressed canonically under their composer

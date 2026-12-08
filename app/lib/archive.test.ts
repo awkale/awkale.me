@@ -1024,3 +1024,50 @@ describe('the asset half (ADR-0013)', () => {
     warn.mockRestore()
   })
 })
+
+describe('an arranger’s page address (AWK-106)', () => {
+  const arrangedConcert = () => {
+    space.composer.push(
+      entry('composer', 'cmp-ravel', {
+        firstName: 'Maurice',
+        lastName: 'Ravel',
+        sortName: 'Ravel, Maurice',
+        slug: 'ravel-maurice',
+      })
+    )
+    space.work.push(
+      entry('work', 'wrk-pictures', {
+        title: 'Pictures at an Exhibition',
+        slug: 'pictures-at-an-exhibition',
+        composer: link('cmp-beethoven'),
+        arranger: link('cmp-ravel'),
+        arrangementType: 'Orchestration',
+      })
+    )
+    space.programItem.push(
+      entry('programItem', 'pi-pictures', { label: 'Pictures', order: 2, work: link('wrk-pictures') })
+    )
+    space.concert = [concert('cnc-1', '2012-03-15', { attended: true, program: [link('pi-1'), link('pi-pictures')] })]
+  }
+
+  it('is null for an arranger the archive publishes no page for', async () => {
+    arrangedConcert()
+
+    const archive = await sweepFixture()
+
+    expect(archive.concerts[0].program[1]).toMatchObject({ arrangerName: 'Ravel', arrangerSlug: null })
+  })
+
+  it('is the slug once a work of their own was played', async () => {
+    arrangedConcert()
+    space.work.push(entry('work', 'wrk-bolero', { title: 'Boléro', slug: 'bolero', composer: link('cmp-ravel') }))
+    space.programItem.push(entry('programItem', 'pi-bolero', { label: 'Boléro', order: 1, work: link('wrk-bolero') }))
+    // On an OLDER concert, so the page is known only after the arranged item has
+    // already been swept.
+    space.concert.push(concert('cnc-0', '2011-03-15', { attended: true, program: [link('pi-bolero')] }))
+
+    const archive = await sweepFixture()
+
+    expect(archive.concerts[0].program[1].arrangerSlug).toBe('ravel-maurice')
+  })
+})

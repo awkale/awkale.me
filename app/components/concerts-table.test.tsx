@@ -50,6 +50,7 @@ function blanks() {
     composerSlug: null,
     composerName: null,
     arrangerName: null,
+    arrangerSlug: null,
     arrangementType: null,
     conductorName: null,
     conductorIsOwn: false,
