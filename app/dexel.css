@@ -543,15 +543,13 @@ a.row-link:hover .row-link-note {
   color: var(--on-accent);
 }
 
-/* Every row that changes colour does so over a short fade. */
+/* A row's fill fades in briefly. Its text switches at once: a transition on `color`
+   restarts at every level of nesting as the parent's value moves, which made the
+   text lag well behind. */
 @media (prefers-reduced-motion: no-preference) {
   :is(tr:has(.row-stretch), tbody.row-group),
-  :is(tr:has(.row-stretch), tbody.row-group) *,
   a.row-link,
-  a.row-link *,
   a.dir-row {
-    transition:
-      background-color 150ms ease,
-      color 150ms ease;
+    transition: background-color 120ms ease;
   }
 }

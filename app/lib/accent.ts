@@ -1,5 +1,5 @@
 /** One turn of the accent wheel. hue-cycle.css declares the same duration. */
-export const ACCENT_PERIOD_MS = 80_000
+export const ACCENT_PERIOD_MS = 64_000
 
 /**
  * Inline in <head>. Ties the wheel to the clock, so a reload, a new tab or the next
