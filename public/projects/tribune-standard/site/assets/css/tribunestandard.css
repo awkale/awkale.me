@@ -438,3 +438,15 @@ ul.dropdown ul a.dir {
 		opacity: 1;
 	}
 }
+
+/* One page dissolves into the next, so stepping through the looks does not
+   blink. Browsers without cross-document view transitions just load the page. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 0.4s;
+	}
+}

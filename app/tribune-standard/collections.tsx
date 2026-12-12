@@ -77,6 +77,10 @@ export function LookPage({ season, index }: { season: Season; index: number }) {
       title={`Tribune Standard ${season.name} - ${look.name}`}
       keywords="tribune standard, Tawfik Mounayer"
       credits={season.lookCredits}
+      // Fetched ahead, so an arrow dissolves into a picture and not a blank.
+      head={[next, previous].map((neighbour) => (
+        <link rel="preload" as="image" href={proxyUrl(neighbour.image)} fetchPriority="low" key={neighbour.slug} />
+      ))}
     >
       <div className="span-24 collection last">
         <div className="span-20">

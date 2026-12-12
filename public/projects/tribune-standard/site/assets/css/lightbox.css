@@ -19,6 +19,17 @@ dialog.lightbox[open] {
 	max-width: 100%;
 	object-fit: contain;
 	cursor: pointer;
+	transition: opacity 0.4s ease;
+}
+/* The next picture stays clear until it has arrived, then fades in. */
+.lightbox img.loading {
+	opacity: 0;
+	transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.lightbox img {
+		transition: none;
+	}
 }
 .lightbox button {
 	padding: 4px 12px;

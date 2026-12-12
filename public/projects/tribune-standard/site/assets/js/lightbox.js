@@ -21,9 +21,14 @@ let index = 0
 function show(next) {
   index = (next + group.length) % group.length
   const { href, title } = group[index]
+  image.classList.add('loading')
   image.src = href
   image.alt = title
   caption.textContent = [`${index + 1} / ${group.length}`, title].filter(Boolean).join(' · ')
+}
+
+for (const settled of ['load', 'error']) {
+  image.addEventListener(settled, () => image.classList.remove('loading'))
 }
 
 for (const link of links) {
