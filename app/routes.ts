@@ -40,6 +40,10 @@ export default [
   route('projects', 'routes/projects.tsx'),
   route('projects/:slug', 'routes/project.tsx'),
 
+  /* The old Tribune Standard site, rebuilt as plain HTML documents: a resource
+     route, not a page of this site. See app/tribune-standard/. */
+  route('projects/tribune-standard/site/*', 'routes/tribune-standard.ts'),
+
   route('cello', 'routes/cello.tsx'),
 
   route('concerts', 'routes/concerts.tsx'),

@@ -126,6 +126,15 @@ export function imageUrl(source: string, width: number): string {
     throw new Error(`A transform width must be a positive integer; got ${width}.`)
   }
 
+  return `${proxyUrl(source)}&w=${width}`
+}
+
+/**
+ * The same address with no resize: the source at its own size, still served from
+ * this origin. The Tribune Standard archive (app/tribune-standard/) uses it, its
+ * images having been prepared at their display sizes by the original site.
+ */
+export function proxyUrl(source: string): string {
   // The CDA returns `//images.ctfassets.net/…`, and netlify.toml's allowlist is
   // anchored on `https://`. Passing the field through as it arrives matches no
   // pattern, so EVERY image 400s — invisibly, per the note at the top of this file.
@@ -147,7 +156,7 @@ export function imageUrl(source: string, width: number): string {
     )
   }
 
-  return `${ENDPOINT}?url=${encodeURIComponent(absolute)}&w=${width}`
+  return `${ENDPOINT}?url=${encodeURIComponent(absolute)}`
 }
 
 /**

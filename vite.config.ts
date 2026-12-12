@@ -63,8 +63,8 @@ const OLD_SITE = '/projects/tribune-standard/site'
 
 /**
  * DEV ONLY. The host serves a folder's `index.html` for the folder's URL and
- * Vite does not, so the Tribune Standard site (AWK-110) would 404 on the dev
- * server at its own folder URL.
+ * the dev server does not, so the Tribune Standard site (AWK-110) would 404
+ * there at its own folder URL.
  */
 const oldSiteIndexDevServer: Plugin = {
   name: 'awkale-old-site-index-dev',

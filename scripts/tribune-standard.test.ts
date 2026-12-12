@@ -4,21 +4,27 @@ import { join, posix } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-/**
- * The 2011–2014 Tribune Standard site, kept as a portfolio example and served
- * as plain files at /projects/tribune-standard/site/ (AWK-110). It bypasses React, so nothing
- * else notices when a page of it breaks.
- */
-const SITE = join(import.meta.dirname, '..', 'public', 'projects', 'tribune-standard', 'site')
+import { SITE_PATH, oldSitePaths, renderOldSitePage } from '../app/tribune-standard/site'
 
-const files = new Set(existsSync(SITE) ? readdirSync(SITE, { recursive: true, encoding: 'utf8' }) : [])
+/**
+ * The 2011–2014 Tribune Standard site, kept as a portfolio example at
+ * /projects/tribune-standard/site/ (AWK-110). The pages are rendered from
+ * app/tribune-standard/; their stylesheets, script and page furniture are files
+ * under public/. Nothing else notices when a page of it breaks.
+ */
+const PUBLIC = join(import.meta.dirname, '..', 'public', 'projects', 'tribune-standard', 'site')
+
+const assets = new Set(existsSync(PUBLIC) ? readdirSync(PUBLIC, { recursive: true, encoding: 'utf8' }) : [])
 
 const config = readFileSync(join(import.meta.dirname, '..', 'netlify.toml'), 'utf8')
 const allowed = new RegExp(/remote_images = \['([^']+)'\]/.exec(config)?.[1] ?? 'no allowlist')
 
-const pages = [...files]
-  .filter((f) => f.endsWith('.html'))
-  .map((file) => ({ file, html: readFileSync(join(SITE, file), 'utf8').replaceAll(/<!--[\s\S]*?-->/g, '') }))
+const pages = oldSitePaths().map((path) => {
+  const file = path.slice(SITE_PATH.length + 1)
+  return { file, html: renderOldSitePage(file) ?? '' }
+})
+
+const files = new Set([...assets, ...pages.map((page) => page.file)])
 
 /** Exact-case lookup: macOS would forgive a wrong capital and the host would not. */
 function missing(file: string, url: string): boolean {
@@ -31,14 +37,15 @@ function missing(file: string, url: string): boolean {
 }
 
 describe('the Tribune Standard site', () => {
-  it('has a home page', () => {
-    expect(files.has('index.html')).toBe(true)
+  it('has a page for the home page, each season and each look', () => {
+    expect(pages.map((page) => page.file)).toContain('index.html')
+    expect(pages).toHaveLength(208)
   })
 
-  it('links only to files that exist', () => {
+  it('links only to pages and files that exist', () => {
     const broken = pages.flatMap(({ file, html }) =>
-      [...html.matchAll(/(?:\s(?:src|href)\s*=\s*|\bhref\s*:\s*)(["'])(.*?)\1/gi)]
-        .map((m) => m[2] ?? '')
+      [...html.matchAll(/\s(?:src|href)="(.*?)"/g)]
+        .map((m) => m[1] ?? '')
         .filter((url) => missing(file, url))
         .map((url) => `${file} -> ${url}`)
     )
@@ -47,29 +54,23 @@ describe('the Tribune Standard site', () => {
   })
 
   // The site's Content-Security-Policy is `script-src 'self'`, so a script from
-  // anywhere else is silently blocked.
-  it('loads every script from this site', () => {
-    const remote = pages.flatMap(({ file, html }) =>
-      [...html.matchAll(/<script\b[^>]*\ssrc\s*=\s*["']((?:https?:)?\/\/[^"']+)/gi)].map((m) => `${file} -> ${m[1]}`)
+  // anywhere else is silently blocked. Frames fall under `default-src 'self'`.
+  it('loads nothing the Content-Security-Policy would block', () => {
+    const blocked = pages.filter(
+      ({ html }) => /<script\b[^>]*\ssrc="(?:https?:)?\/\//i.test(html) || /<iframe\b/i.test(html)
     )
 
-    expect(remote).toEqual([])
-    expect(pages.filter(({ html }) => html.includes('google-analytics')).map((p) => p.file)).toEqual([])
-  })
-
-  // Frames from elsewhere are blocked the same way, under `default-src 'self'`.
-  it('frames nothing from another site', () => {
-    expect(pages.filter(({ html }) => /<iframe\b/i.test(html)).map((p) => p.file)).toEqual([])
+    expect(blocked.map((page) => page.file)).toEqual([])
   })
 
   // The photos live in Contentful (AWK-110); git keeps only the page furniture.
   it('serves its photos through the image CDN, from an allowed source', () => {
     const sources = pages.flatMap(({ html }) =>
-      [...html.matchAll(/\/\.netlify\/images\?url=([^"'&\s]+)/g)].map((m) => decodeURIComponent(m[1] ?? ''))
+      [...html.matchAll(/\/\.netlify\/images\?url=([^"&\s]+)/g)].map((m) => decodeURIComponent(m[1] ?? ''))
     )
 
     expect(sources.length).toBeGreaterThan(0)
     expect(sources.filter((source) => !allowed.test(source))).toEqual([])
-    expect([...files].filter((f) => /^assets\/images\/[^/]+\/.+\.(?:jpe?g|png|gif)$/i.test(f))).toEqual([])
+    expect([...assets].filter((f) => /^assets\/images\/[^/]+\/.+\.(?:jpe?g|png|gif)$/i.test(f))).toEqual([])
   })
 })

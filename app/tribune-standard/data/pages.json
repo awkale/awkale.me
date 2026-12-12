@@ -1,0 +1,49 @@
+{
+  "home": {
+    "slides": [
+      "https://images.ctfassets.net/3iiyvj5u5c9h/ts-c506cd0bb56fc2f30cab66b0/7689d73077fe0e9301eae3412d78c459/ss14-home-1.jpg",
+      "https://images.ctfassets.net/3iiyvj5u5c9h/ts-65978885a902d6ffe1639e07/debe426c57fc1a16d74241ae65229215/ss14-home-2.jpg",
+      "https://images.ctfassets.net/3iiyvj5u5c9h/ts-23a34ff3d81f78f1d7399905/dac321bb41de4236b26e22db7142cd25/ss14-home-3.jpg"
+    ],
+    "looks": [
+      "https://images.ctfassets.net/3iiyvj5u5c9h/ts-de0ca67e47318f8bea01dbff/ea938f8372d83803184ae46fab1ce378/look_1_078.jpg",
+      "https://images.ctfassets.net/3iiyvj5u5c9h/ts-a5a6b718a281a203cb4e8b04/37d57837cece03f8a7dc2b2ebe42643c/look_8_067.jpg",
+      "https://images.ctfassets.net/3iiyvj5u5c9h/ts-5be5fcfceabe749a9cfc3cb0/aaa416c965daab3ef1e6deb186a1293b/look_9_095.jpg"
+    ]
+  },
+  "contact": "https://images.ctfassets.net/3iiyvj5u5c9h/ts-df1c8c04090988c3b1ce191c/3a8f469af0a74d18333893947a09d3b2/AFREUND017U1053.jpg",
+  "ourStory": {
+    "labels": "https://images.ctfassets.net/3iiyvj5u5c9h/ts-c381d83415749718a57e5933/1ad71b5d8b981e348b73f21c1591bbd3/muslin.jpg",
+    "portraits": [
+      "https://images.ctfassets.net/3iiyvj5u5c9h/ts-149f8c926bed62d46ae2aef3/0b446f0e982d8ed756cfdfc48dc9a771/tawfik-portrait-d.jpg",
+      "https://images.ctfassets.net/3iiyvj5u5c9h/ts-8f4829dd7da889abb9067755/a0c7233e5ada1072025a9fea48399a41/tawfik-portrait-c.jpg"
+    ]
+  },
+  "collaborations": {
+    "illustrations": {
+      "cover": "https://images.ctfassets.net/3iiyvj5u5c9h/ts-60029d5f1b7a74b00518b4d8/3345f6eebaf4809446372012daab52fa/home-page-SS12-1.jpg",
+      "gallery": [
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-53a825822de46b4a0d2393d8/bf4ea16b2aba34602efcb23632c85123/home-page-SS12-1.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-30e92984b80c775eb42ebf65/08471ca3e1482c93657eebdca60f03af/home-page-SS12-2.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-ba2e4838eee674c92f9c5525/cdd7e46c1a066af1be8ce902a2a3dfe6/home-page-SS12-3.jpg"
+      ]
+    },
+    "blahnik": {
+      "cover": "https://images.ctfassets.net/3iiyvj5u5c9h/ts-711d1784c6e5158426b3c515/0242b6c885e8d03c07c824675f12990a/TS-MB_SS12_08.jpg",
+      "gallery": [
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-759f50c6bf12308a2742076d/4613e5bfb2071aad599841135242f9fc/TS-MB_SS12_08.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-4307143e28a669f7561b91a9/5a08e9b4ebfb5bb4df2b1d631665dfa8/TS-MB_SS12_04.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-e3c1c9019694a3ab6b5f3cc5/a3ed4725c958a12fbe6abf171f54f1bf/TS-MB_SS12_05.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-cea157642b371daabe053cb8/b1feb4f52f91d55d45c8447953d332e0/TS-MB_SS12_07.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-2cf1102f6aab38f509118628/5699dceb428af39ac1fb78a0510287e3/TS-MB_SS12_11.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-bf04eb4f8356840c90e39c20/9e9097dcce9382eab918f0c51976a0c9/TS-MB_SS12_12.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-287faac7381d37c7f68a3810/baf7dd8ccac06b44cce62c84a9ee7e91/TS-MB_SS12_14.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-59f7708d8dd48129b917b577/eb7684dfcf0f4630e47bfcf507dca103/TS-MB_SS12_15.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-906a6879dbe0f01650b90912/4ac87a3b25b368d721adaf64babf7f89/TS-MB_SS12_17.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-0139b27eb74aa0107f961ddf/5571e8663d76d83b5fd2c48277bfa712/TS-MB_SS12_18.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-4db8a7b812c2f0fa5eb50b57/4bce564b62f12dfb9d209cd37d1f80eb/TS-MB_SS12_20.jpg",
+        "https://images.ctfassets.net/3iiyvj5u5c9h/ts-d02bea242c85a8dcc4e96e7a/628e9422da506267bec259ed4cbd4b12/TS-MB_SS12_22.jpg"
+      ]
+    }
+  }
+}

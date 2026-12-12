@@ -5,6 +5,7 @@ import type { Config } from '@react-router/dev/config'
 
 import { loadArchive } from './app/lib/archive'
 import { prerenderPaths } from './app/lib/prerender-paths'
+import { oldSitePaths } from './app/tribune-standard/site'
 
 /**
  * ADR-0002 / AWK-8: React Router framework mode, `ssr: false` + `prerender`.
@@ -132,7 +133,9 @@ function bridgeTrailingSlashData(paths: string[]): number {
 
 export default {
   ssr: false,
-  prerender: prerenderPaths,
+  /* The old Tribune Standard site's files are listed apart from the sweep's: they
+     are not pages of this site, so they stay out of the page manifest. */
+  prerender: async () => [...(await prerenderPaths()), ...oldSitePaths()],
 
   /**
    * Runs once the build is on disk. Both files come from the SAME memoized sweep
