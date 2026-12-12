@@ -4,7 +4,7 @@
 # effect. Vite copies public/* to the output root, which is why it lives here and
 # not at the repo root, where it would be silently ignored.
 #
-# Seven rules now (six paths plus the staging-host redirect); ADR-0001's thirteen minus the seven cheatsheet URLs that became pages — ADR-0001 as corrected by
+# Eight rules now (seven paths plus the staging-host redirect); ADR-0001's thirteen minus the seven cheatsheet URLs that became pages — ADR-0001 as corrected by
 # AWK-21. Real 301s are the reason this site is on Netlify at all: ADR-0002 rejected
 # GitHub Pages primarily because it cannot issue one, and its closest approximation
 # (a stub page carrying <meta http-equiv="refresh">) returns 200 and, for the nine
@@ -24,8 +24,8 @@
 # trailing slashes when matching, so one rule catches both forms. That assumption
 # is not taken on trust: scripts/curl-sweep.sh tests every source in both forms.
 #
-# Rules are exact paths, not splats, so order does not affect matching. The one
-# exception is /Tribune-Standard/*, at the bottom of this file. The two
+# Rules are exact paths, not splats, so order does not affect matching. The
+# exceptions are the two Tribune Standard rules, at the bottom of this file. The two
 # /portfolios/ entries are listed individually rather than as /portfolios/* on
 # purpose: a splat would also swallow paths that never existed, and those should
 # 404 like anything else.
@@ -95,8 +95,9 @@ https://awkale.netlify.app/*     https://awkale.me/:splat                       
 
 # --- the Tribune Standard site -----------------------------------------------
 #
-# AWK-110: the old address of the portfolio example, which moved under /projects/.
-# A splat because the site is some 250 plain files. It is not a catch-all: it only
-# matches inside this one folder.
+# AWK-110: the old address of the portfolio example, which moved under /projects/,
+# and the same address in lower case, which is easier to type. Splats because the
+# site is some 250 files. Neither is a catch-all: each only matches inside one folder.
 
 /Tribune-Standard/*              /projects/tribune-standard/site/:splat                      301
+/tribune-standard/*              /projects/tribune-standard/site/:splat                      301

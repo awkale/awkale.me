@@ -119,6 +119,7 @@ done <"$REDIRECTS"
 echo
 echo "== the old Tribune Standard address =="
 expect_redirect "$BASE/Tribune-Standard/press.html" "/projects/tribune-standard/site/press.html" 301
+expect_redirect "$BASE/tribune-standard/" "/projects/tribune-standard/site/" 301
 
 # The host-qualified rule (AWK-46) is skipped above because its source is a whole URL,
 # not a path. It is only meaningful against the production host, so test it directly.
