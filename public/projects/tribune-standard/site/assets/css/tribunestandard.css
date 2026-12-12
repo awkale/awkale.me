@@ -101,6 +101,13 @@ hr.thick {
 	margin-bottom: 20px;
 	height: 3px;
 }
+/* The header's rules and the one above the footer run the width of the window.
+   A shadow draws past the column without adding a horizontal scrollbar. */
+header hr,
+hr:has(+ footer) {
+	box-shadow: 0 0 0 100vmax currentColor;
+	clip-path: inset(0 -100vmax);
+}
 hr.collabdivider {
 	margin-top: 25px;
 	margin-bottom: 20px;
