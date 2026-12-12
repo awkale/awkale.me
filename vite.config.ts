@@ -79,7 +79,9 @@ const oldSiteIndexDevServer: Plugin = {
         return
       }
       if (path === `${OLD_SITE}/`) {
+        // React Router reads `originalUrl`, everything else `url`.
         request.url = `${OLD_SITE}/index.html`
+        Object.assign(request, { originalUrl: request.url })
       }
       next()
     })
