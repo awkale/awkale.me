@@ -169,6 +169,11 @@ a, a:visited {
 a:hover {
 	color: #fff;
 }
+/* Said outright: the footer menu sets a plain cursor on its items. */
+nav a,
+footer a {
+	cursor: pointer;
+}
 footer {
 	font-size: 12px;
 	height: 280px;
