@@ -207,6 +207,7 @@ nav ul ul {
 	border-color: #62532a;
 	border-width: 3px 0 0;
 	border-style: solid;
+	text-align: left;
 }
 nav ul li ul li {
 	width: 100%;
