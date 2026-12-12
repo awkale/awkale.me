@@ -22,11 +22,11 @@ export type PageFrame = {
 }
 
 const NAV = [
-  ['ourstory.html', 'OUR STORY'],
-  ['stores.html', 'STORES'],
-  ['collaborations.html', 'COLLABORATIONS'],
-  ['press.html', 'PRESS'],
-  ['contact.html', 'CONTACT'],
+  ['ourstory.html', 'OUR STORY', 'Our Story'],
+  ['stores.html', 'STORES', 'Stores'],
+  ['collaborations.html', 'COLLABORATIONS', 'Collaborations'],
+  ['press.html', 'PRESS', 'Press'],
+  ['contact.html', 'CONTACT', 'Contact'],
 ] as const
 
 const DESCRIPTION = 'Tribune Standard strikes a balance between utilitarian design and crafted flourishes. '
@@ -106,60 +106,58 @@ function Header({ file, root }: { file: string; root: string }) {
 }
 
 function Footer({ root, creditSet }: { root: string; creditSet: number }) {
+  // Each set of credits opens with its season, which heads the column.
+  const [season, ...crew] = credits[creditSet]!
+
   return (
     <>
       <hr className="thick" />
       <footer className="span-24 footer last">
-        <div className="span-18">
-          <ul className="dropdown dropdown-horizontal">
-            <li>
-              <a href={`${root}index.html`} title="HOMEPAGE">
-                HOME
-              </a>
-            </li>
-            <li>
-              {/* Only opens its menu on hover, as the original did. */}
-              {/* oxlint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a href="#" title="COLLECTIONS">
-                COLLECTIONS
-              </a>
-              <Collections root={root} />
-            </li>
-            {NAV.map(([page, label]) => (
-              <li key={page}>
-                <a href={`${root}${page}`} title={label}>
-                  {label}
+        <div className="span-18 sitemap">
+          <div>
+            <h5>Collections</h5>
+            <Collections root={root} />
+          </div>
+          <div>
+            <h5>Tribune Standard</h5>
+            <ul>
+              <li>
+                <a href={`${root}index.html`} title="HOMEPAGE">
+                  Home
                 </a>
               </li>
-            ))}
-            <li className="dir">
-              {/* Only opens its menu on hover, as the original did. */}
-              {/* oxlint-disable-next-line jsx-a11y/anchor-is-valid */}
-              <a href="#" title="CREDITS">
-                CREDITS
-              </a>
-              <ul>
-                {credits[creditSet]!.map((credit) => (
-                  <li key={`${credit.text}${'link' in credit ? credit.link?.href : ''}`}>
-                    {credit.text}
-                    {'link' in credit && credit.link && (
-                      <>
-                        {credit.text && ' '}
-                        <a href={credit.link.href} title={credit.link.title} target="_blank" rel="noreferrer">
-                          {credit.link.label}
-                        </a>
-                      </>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </li>
-            <li>
-              <a target="_blank" rel="noreferrer" href={FACEBOOK} title="Tribune Standard Facebook">
-                <img src={`${root}assets/images/f_logo.png`} alt="Facebook" />
-              </a>
-            </li>
-          </ul>
+              {NAV.map(([page, label, name]) => (
+                <li key={page}>
+                  <a href={`${root}${page}`} title={label}>
+                    {name}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a target="_blank" rel="noreferrer" href={FACEBOOK} title="Tribune Standard Facebook">
+                  <img src={`${root}assets/images/f_logo.png`} alt="Facebook" />
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h5>{season!.text}</h5>
+            <ul>
+              {crew.map((credit) => (
+                <li key={`${credit.text}${'link' in credit ? credit.link?.href : ''}`}>
+                  {credit.text}
+                  {'link' in credit && credit.link && (
+                    <>
+                      {credit.text && ' '}
+                      <a href={credit.link.href} title={credit.link.title} target="_blank" rel="noreferrer">
+                        {credit.link.label}
+                      </a>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <div className="span-6 credit last">
           <span dangerouslySetInnerHTML={mailLink('info', 'info {at} tribunestandard.com')} />

@@ -162,14 +162,14 @@ a, a:visited {
 a:hover {
 	color: #fff;
 }
-/* Said outright: the footer menu sets a plain cursor on its items. */
+/* Said outright, so every menu link shows a hand. */
 nav a,
 footer a {
 	cursor: pointer;
 }
 footer {
 	font-size: 12px;
-	height: 280px;
+	margin-bottom: 30px;
 }
 nav {
   	z-index: 100;
@@ -243,148 +243,34 @@ li:hover li a:hover {
 }
 
 
-ul.dropdown,
-ul.dropdown li,
-ul.dropdown ul {
- list-style: none;
- margin: 0;
- padding: 0;
- font-style: italic;
- color: #62532a;
+/* The footer lists every page in columns, as a newspaper's sitemap does. */
+.sitemap {
+	display: flex;
+	gap: 30px;
 }
-
-ul.dropdown {
- position: relative;
- z-index: 597;
- float: left;
+.sitemap > div {
+	flex: 0 0 150px;
 }
-
-ul.dropdown li {
- float: left;
- font-size: 13px;
- padding-right: 15px;
+.sitemap > div:last-child {
+	flex: 1;
 }
-
-ul.dropdown li.hover,
-ul.dropdown li:hover {
- position: relative;
- z-index: 599;
- cursor: default;
+.sitemap h5 {
+	margin-bottom: 8px;
+	font-weight: bold;
+	text-transform: uppercase;
 }
-
-ul.dropdown ul {
- visibility: hidden;
- position: absolute;
- top: 100%;
- left: 0;
- z-index: 598;
+.sitemap ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-style: italic;
 }
-
-ul.dropdown ul li {
- float: none;
+.sitemap li {
+	margin-bottom: 4px;
+	font-size: 13px;
 }
-
-ul.dropdown ul ul {
- top: 1px;
-}
-
-ul.dropdown li:hover > ul {
- visibility: visible;
-}
-
-/* default */
-	ul.dropdown li {
-		padding-bottom: 7px;
-	}
-
-	ul.dropdown li.hover,
-	ul.dropdown li:hover {
-	 color: #fff;
-	}
-
-	ul.dropdown a:link,
-	ul.dropdown a:visited	{ color: #62532a; text-decoration: none; }
-	ul.dropdown a:hover		{ color: #fff; }
-	ul.dropdown a:active	{ color: #62532a; }
-
-
-	/* -- level mark -- */
-
-	ul.dropdown ul {
-	 width: 360px;
-	 margin-top: 1px;
-	 background-color: #D4C3B7;
-	}
-
-
-
-/*-------------------------------------------------/
- * @section		Support Class `dir`
- * @level sep	ul, .class
- */
-
-
-ul.dropdown *.dir {
- padding-right: 20px;
-}
-
-
-/* -- Components override -- */
-
-ul.dropdown-horizontal ul *.dir {
- padding-right: 15px;
-}
-
-
-/* advanced */
-
-/*-------------------------------------------------/
- * @section		Base Style Extension
- */
-
-ul.dropdown li a {
- display: block;
-}
-
-
-/*-------------------------------------------------/
- * @section		Base Style Override
- */
-
-ul.dropdown li {
- padding-right: 15px;
- background-color: #D4C3B7;
-}
-
-
-/*-------------------------------------------------/
- * @section		Base Style Reinitiate: post-override activities
- */
-
-ul.dropdown li.dir {
-	padding-left: 0;
-	padding-bottom: 0;
-	padding-right: 15px;
-	padding-top: 0;
-}
-
-ul.dropdown ul li.dir {
- padding-right: 15px;
-}
-
-
-/*-------------------------------------------------/
- * @section		Custom
- */
-
-ul.dropdown ul a {
- width: 129px;
-}
-
-ul.dropdown ul a:hover {}
-
-ul.dropdown ul a.dir {
- width: 124px;
+.sitemap a {
+	text-decoration: none;
 }
 
 
