@@ -44,7 +44,10 @@ function emittedPages(dir: string): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name)
     if (entry.isDirectory()) {
-      out.push(...emittedPages(full))
+      // A finished static site copied out of public/, not a route (AWK-110).
+      if (full !== join(CLIENT, 'projects', 'tribune-standard', 'site')) {
+        out.push(...emittedPages(full))
+      }
     } else if (entry.name === 'index.html') {
       const rel = relative(CLIENT, full).split(sep).slice(0, -1).join('/')
       out.push(rel === '' ? '/' : `/${rel}`)

@@ -24,7 +24,8 @@
 # trailing slashes when matching, so one rule catches both forms. That assumption
 # is not taken on trust: scripts/curl-sweep.sh tests every source in both forms.
 #
-# All rules are EXACT paths, not splats, so order does not affect matching. The two
+# Rules are exact paths, not splats, so order does not affect matching. The one
+# exception is /Tribune-Standard/*, at the bottom of this file. The two
 # /portfolios/ entries are listed individually rather than as /portfolios/* on
 # purpose: a splat would also swallow paths that never existed, and those should
 # 404 like anything else.
@@ -91,3 +92,11 @@ https://awkale.netlify.app/*     https://awkale.me/:splat                       
 # organic audience.
 
 /user-story-best-practice        https://github.com/awkale/user-story-best-practice            301
+
+# --- the Tribune Standard site -----------------------------------------------
+#
+# AWK-110: the old address of the portfolio example, which moved under /projects/.
+# A splat because the site is some 250 plain files. It is not a catch-all: it only
+# matches inside this one folder.
+
+/Tribune-Standard/*              /projects/tribune-standard/site/:splat                      301

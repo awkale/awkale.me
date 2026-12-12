@@ -59,7 +59,7 @@ describe('public/_redirects', () => {
   })
 
   it("holds ADR-0001's ledger less the seven cheatsheet URLs that became pages", () => {
-    expect(rules).toHaveLength(6)
+    expect(rules).toHaveLength(7)
   })
 
   it('adds no catch-all, which would turn every 404 into an empty shell', () => {
@@ -67,12 +67,21 @@ describe('public/_redirects', () => {
     // of any kind is the thing to keep out; `/*` is only its most common spelling.
     const splats = rules.filter((r) => r.from.includes('*'))
 
-    expect(splats).toEqual([])
+    // One exception, held to its own folder (AWK-110).
+    expect(splats.map((r) => r.from)).toEqual(['/Tribune-Standard/*'])
   })
 
   it('issues real 301s on every rule', () => {
     // 301 is the whole reason this site is not on GitHub Pages (ADR-0002).
-    expect(rules.map((r) => r.status)).toEqual(Array(6).fill('301'))
+    expect(rules.map((r) => r.status)).toEqual(Array(7).fill('301'))
+  })
+
+  it('keeps the old Tribune Standard address working', () => {
+    expect(rules).toContainEqual({
+      from: '/Tribune-Standard/*',
+      to: '/projects/tribune-standard/site/:splat',
+      status: '301',
+    })
   })
 
   it('writes every source slash-free and absolute', () => {

@@ -59,6 +59,33 @@ const searchIndexDevServer: Plugin = {
   },
 }
 
+const OLD_SITE = '/projects/tribune-standard/site'
+
+/**
+ * DEV ONLY. The host serves a folder's `index.html` for the folder's URL and
+ * Vite does not, so the Tribune Standard site (AWK-110) would 404 on the dev
+ * server at its own folder URL.
+ */
+const oldSiteIndexDevServer: Plugin = {
+  name: 'awkale-old-site-index-dev',
+  apply: 'serve',
+  configureServer(server) {
+    server.middlewares.use((request, response, next) => {
+      const [path] = (request.url ?? '').split('?')
+      if (path === OLD_SITE) {
+        // The pages link relatively, so the slash has to be there.
+        response.writeHead(301, { Location: `${OLD_SITE}/` })
+        response.end()
+        return
+      }
+      if (path === `${OLD_SITE}/`) {
+        request.url = `${OLD_SITE}/index.html`
+      }
+      next()
+    })
+  },
+}
+
 /**
  * `defineConfig` comes from `vitest/config`, not `vite`, purely so the `test` key
  * below typechecks. It re-exports Vite's own, so the build is unaffected.
@@ -137,6 +164,7 @@ export default defineConfig({
   plugins: [
     { ...optimizeLocales.vite({ locales: ['en-US'] }), enforce: 'pre' },
     searchIndexDevServer,
+    oldSiteIndexDevServer,
     tailwindcss(),
     // Edge function emulation is off: this site has no edge functions (ADR-0011),
     // and it crashes the dev server because it passes `--allow-scripts` to

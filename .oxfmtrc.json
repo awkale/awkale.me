@@ -18,6 +18,7 @@
     ".react-router",
     "coverage",
     "preview",
+    "public/projects/tribune-standard/site",
     "**/*.md",
     "scripts/contentful/bso-graph.json"
   ]

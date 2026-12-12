@@ -542,6 +542,7 @@
     ".react-router/**/*",
     "coverage/**/*",
     "preview/**/*",
+    "public/projects/tribune-standard/site/**/*",
     "**/*.css",
     "**/*.svg"
   ],

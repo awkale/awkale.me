@@ -103,7 +103,7 @@ echo "== every rule, slash-free (as written) =="
 # `want_code`, not `status`: `status` is READ-ONLY in zsh, so naming it that breaks the
 # script anywhere /bin/sh is zsh.
 while read -r from to want_code; do
-  case "$from" in '' | \#* | http://* | https://*) continue ;; esac
+  case "$from" in '' | \#* | http://* | https://* | *\**) continue ;; esac
   expect_redirect "$BASE$from" "$to" "$want_code"
 done <"$REDIRECTS"
 
@@ -112,9 +112,13 @@ echo "== every rule again, WITH a trailing slash =="
 echo "   (the live URLs all had one: the old site was Jekyll with permalink: pretty."
 echo "    _redirects writes sources slash-free and relies on Netlify normalizing.)"
 while read -r from to want_code; do
-  case "$from" in '' | \#* | http://* | https://*) continue ;; esac
+  case "$from" in '' | \#* | http://* | https://* | *\**) continue ;; esac
   expect_redirect "$BASE$from/" "$to" "$want_code"
 done <"$REDIRECTS"
+
+echo
+echo "== the old Tribune Standard address =="
+expect_redirect "$BASE/Tribune-Standard/press.html" "/projects/tribune-standard/site/press.html" 301
 
 # The host-qualified rule (AWK-46) is skipped above because its source is a whole URL,
 # not a path. It is only meaningful against the production host, so test it directly.
